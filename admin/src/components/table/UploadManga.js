@@ -61,7 +61,10 @@ export default function AdminOriginal({
       dataIndex: "originalName",
       key: "originalName",
       render: (text, item) => (
-        <a target="_blank" href={process.env.REACT_APP_CLIENT_URL + `/manga/${item.key}`}>
+        <a
+          target="_blank"
+          href={process.env.REACT_APP_CLIENT_URL + `/manga/${item.key}`}
+        >
           {text}
         </a>
       ),

@@ -6,6 +6,6 @@ import { UserModule } from 'src/user/user.module';
 @Module({
   imports: [UserModule],
   controllers: [CommentController],
-  providers: [CommentService]
+  providers: [CommentService],
 })
-export class CommentModule { }
+export class CommentModule {}

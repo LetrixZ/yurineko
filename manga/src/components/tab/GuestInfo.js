@@ -1,23 +1,13 @@
-import { Modal } from 'antd'
-import React, { useState } from 'react'
+import { teamLink } from '@/utils/generateLink'
+import imgLink from '@/utils/imgLink'
+import parseGender from '@/utils/parseGender'
+import { getDate } from '@/utils/timeUpdate'
+import Link from 'next/link'
 import ReactImageFallback from 'react-image-fallback'
 import { connect } from 'react-redux'
 import UserBadge from '../list/UserBadge'
-import { AdminTag, PremiumTag, UploadTag } from '../tag/UserTag'
-import Link from 'next/link'
-import { teamLink } from '@/utils/generateLink'
-import { getDate } from '@/utils/timeUpdate'
-import parseGender from '@/utils/parseGender'
-import FormEditUser from '../form/FormEditUser'
 
-function GuestInfo({ user, ...props }) {
-  const [isVisibleModal, setIsVisibleModal] = useState(false)
-  const hanldeOpenModal = () => {
-    setIsVisibleModal(true)
-  }
-  const handleCloseModal = () => {
-    setIsVisibleModal(false)
-  }
+function GuestInfo({ user }) {
   if (user)
     return (
       <div className="dark:text-dark-text mx-auto">
@@ -27,7 +17,7 @@ function GuestInfo({ user, ...props }) {
               className="max-w-full max-h-full flex-shrink-0"
               src={user.cover}
               alt="cover"
-              fallbackImage={process.env.BANNER_PROFILE}
+              fallbackImage={imgLink(process.env.NEXT_PUBLIC_BANNER_PROFILE)}
             />
           </div>
           <div className="flex pl-8 transform -translate-y-8 ">

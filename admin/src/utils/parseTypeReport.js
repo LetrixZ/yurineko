@@ -1,24 +1,24 @@
 export default function parseTypeReport(type) {
-  let text = ''
+  let text = "";
   switch (type) {
     case 1:
-      text = 'Lỗi ảnh, không load được ảnh'
-      break
+      text = "Lỗi ảnh, không load được ảnh";
+      break;
     case 2:
-      text = 'Sai thứ tự chapter'
-      break
+      text = "Sai thứ tự chapter";
+      break;
     case 3:
-      text = 'Chapter bị trùng'
-      break
+      text = "Chapter bị trùng";
+      break;
     case 4:
-      text = 'Up sai truyện'
-      break
+      text = "Up sai truyện";
+      break;
     case 5:
-      text = 'Chapter chưa dịch (RAW)'
-      break
+      text = "Chapter chưa dịch (RAW)";
+      break;
     case 6:
-      text = 'Lỗi khác'
-      break
+      text = "Lỗi khác";
+      break;
   }
-  return text
+  return text;
 }

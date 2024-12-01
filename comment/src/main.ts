@@ -5,14 +5,14 @@ import helmet from 'helmet';
 import { AppModule } from './app.module';
 import { AuthenticationGuard } from './auth/guards/auth.guard';
 import { ExtendsPaginationWithSkipPipe } from './pipes';
+import { config } from 'dotenv';
+
+config();
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   app.enableCors({
-    origin: [
-      'https://yurineko-v3-manga.vercel.app',
-      /(^|^[^:]+:\/\/|[^\.]+\.)yurineko\.moe/,
-    ],
+    origin: process.env.CORS_ORIGIN.split(',').map((s) => s.trim()),
   });
   app.enableVersioning();
   app.use(helmet());
@@ -35,8 +35,5 @@ async function bootstrap() {
   }
   app.useGlobalInterceptors(new ClassSerializerInterceptor(app.get(Reflector)));
   await app.listen(process.env.PORT || 3300);
-
-  // Telling PM2 that the process is ready to receive requests
-  // process.send('ready');
 }
 bootstrap();

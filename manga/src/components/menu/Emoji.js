@@ -7,7 +7,7 @@ const QooBee_number = 50
 const Mdq_number = 24
 const Emoji_number = 64
 const Emoji2_number = 99
-const BASE_STORAGE = process.env.BASE_STORAGE
+const BASE_STORAGE = process.env.NEXT_PUBLIC_STORAGE_URL
 
 const { TabPane } = Tabs
 export default function Emoji({ handleEmoji }) {

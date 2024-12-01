@@ -1,1 +1,1 @@
-export * from './user-push.schema'
+export * from './user-push.schema';

@@ -2,10 +2,10 @@ const Joi = require("joi");
 
 const queryWithOnlyParamsId = {
   params: Joi.object({
-    id: Joi.number().integer().positive().required()
-  })
-}
+    id: Joi.number().integer().positive().required(),
+  }),
+};
 
 module.exports = {
-  queryWithOnlyParamsId
-}
+  queryWithOnlyParamsId,
+};

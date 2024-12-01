@@ -7,6 +7,7 @@ import React, { useEffect, useState } from 'react'
 import ReactImageFallback from 'react-image-fallback'
 import { connect } from 'react-redux'
 import { getProfile } from '../../redux/actions'
+import imgLink from '@/utils/imgLink'
 
 function FormEditUser({ user, handleCloseModal, ...props }) {
   const [cover, setCover] = useState('')
@@ -149,13 +150,13 @@ function FormEditUser({ user, handleCloseModal, ...props }) {
                 listType={false}
                 beforeUpload={beforeUpload}
                 accept="image/png, image/jpeg"
-              // disabled={isLoading}
+                // disabled={isLoading}
               >
                 <ReactImageFallback
                   className="hover:opacity-70 max-w-full max-h-full flex-shrink-0"
                   src={cover ? cover : user.cover}
                   alt="cover"
-                  fallbackImage={process.env.BANNER_PROFILE}
+                  fallbackImage={imgLink(process.env.NEXT_PUBLIC_BANNER_PROFILE)}
                 />
               </Upload>
             </ImgCrop>
@@ -173,7 +174,7 @@ function FormEditUser({ user, handleCloseModal, ...props }) {
                 listType={false}
                 beforeUpload={beforeUpload}
                 accept="image/png, image/jpeg"
-              // disabled={isLoading}
+                // disabled={isLoading}
               >
                 <ReactImageFallback
                   className="hover:opacity-70 min-w-full min-h-full flex-shrink-0"

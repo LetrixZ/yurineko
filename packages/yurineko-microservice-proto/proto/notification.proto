@@ -1,0 +1,65 @@
+syntax = "proto3";
+
+package notification;
+
+service NotificationService {
+  rpc GetNotification(GetNotificationRequest) returns (GetNotificationResponse) {}
+  rpc ReadNotification(ReadNotificationRequest) returns (ReadNotificationResponse) {}
+  rpc ReadAllNotification(ReadAllNotificationRequest) returns (ReadAllNotificationResponse) {}
+  rpc ViewAllNotification(ViewNotificationRequest) returns (ViewNotificationResponse) {}
+}
+
+message GetNotificationRequest {
+  int32 mUserId = 1;
+  string cursor = 2;
+}
+
+message Notification {
+  string mId = 1;
+  string mTitle = 2;
+  string mBody = 3;
+  string mImage = 4;
+  string mUrl = 5;
+  string mIcon = 6;
+  string mCreatedAt = 7;
+  bool mIsRead = 8;
+}
+
+message GetNotificationResponseData {
+  repeated Notification notification = 1;
+  int32 countMissed = 2;
+}
+
+message GetNotificationResponse {
+  int32 status = 1;
+  repeated string error = 2;
+  GetNotificationResponseData data = 3;
+}
+
+message ReadNotificationRequest {
+  int32 mUserId = 1;
+  string mNotificationId = 2;
+}
+
+message ReadNotificationResponse {
+  int32 status = 1;
+  repeated string error = 2;
+}
+
+message ViewNotificationRequest {
+  int32 mUserId = 1;
+}
+
+message ViewNotificationResponse {
+  int32 status = 1;
+  repeated string error = 2;
+}
+
+message ReadAllNotificationRequest {
+  int32 mUserId = 1;
+}
+
+message ReadAllNotificationResponse {
+  int32 status = 1;
+  repeated string error = 2;
+}

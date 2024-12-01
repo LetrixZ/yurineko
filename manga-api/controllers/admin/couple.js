@@ -16,7 +16,7 @@ const listCouple = AsyncCatch(async (req, res, next) => {
   //logic
   const result = await db.queryPlaceholdersAsync(
     "SELECT * FROM couple ORDER BY id DESC LIMIT ?, ?",
-    [SKIP, PAGE_SIZE]
+    [SKIP, PAGE_SIZE],
   );
 
   await Promise.all(
@@ -24,15 +24,15 @@ const listCouple = AsyncCatch(async (req, res, next) => {
       const id = e.id;
       const mangaCount = await db.queryPlaceholdersAsync(
         "SELECT COUNT(1) AS mangaCount FROM manga_couple WHERE coupleID = ?",
-        [id]
+        [id],
       );
       e.mangaCount = mangaCount[0].mangaCount;
-    })
+    }),
   );
 
   // count rows
   const resultCount = await db.queryPlaceholdersAsync(
-    "SELECT COUNT(1) AS resultCount FROM couple"
+    "SELECT COUNT(1) AS resultCount FROM couple",
   );
 
   // send result
@@ -45,18 +45,18 @@ const listCouple = AsyncCatch(async (req, res, next) => {
 const addCouple = AsyncCatch(async (req, res, next) => {
   const { name, url, description } = validator(
     coupleValidator(["name", "url", "description"]),
-    req.body
+    req.body,
   );
 
   const checkUrl = await db.queryPlaceholdersAsync(
     "SELECT * FROM couple WHERE url = ?",
-    [url]
+    [url],
   );
   if (checkUrl.length != 0) throw BadRequest("URL vừa nhập đã bị trùng!");
 
   await db.queryPlaceholdersAsync(
     "INSERT INTO couple (url, name, description) VALUES (?, ?, ?)",
-    [url, name, description]
+    [url, name, description],
   );
   res.send("Success!");
 });
@@ -66,7 +66,7 @@ const editCouple = AsyncCatch(async (req, res, next) => {
 
   const currentCouple = await db.queryPlaceholdersAsync(
     "SELECT name, description, url FROM couple WHERE id = ?",
-    [id]
+    [id],
   );
   if (currentCouple.length === 0) throw new BadRequest("Couple không tồn tại!");
 
@@ -77,19 +77,19 @@ const editCouple = AsyncCatch(async (req, res, next) => {
 
   const { name, url, description } = validator(
     coupleValidator(["name", "url", "description"]),
-    body
+    body,
   );
 
   const checkUrl = await db.queryPlaceholdersAsync(
     "SELECT id FROM couple WHERE url = ?",
-    [url]
+    [url],
   );
   if (checkUrl.length > 1 || (checkUrl.length === 1 && checkUrl[0].id !== id))
     throw new BadRequest("Url đã bị trùng!");
   console.log(description);
   await db.queryPlaceholdersAsync(
     "UPDATE couple SET url = ?, name = ?, description = ? WHERE id = ?",
-    [url, name, description, id]
+    [url, name, description, id],
   );
 
   res.send("Success!");
@@ -110,9 +110,12 @@ const deleteCouple = AsyncCatch(async (req, res, next) => {
 });
 
 const findCouple = AsyncCatch(async (req, res, next) => {
-  const query = req.query.query.concat('%') ?? "";
-    const result = await db.queryPlaceholdersAsync("SELECT c.*, COUNT(mc.mangaID) mangaCount FROM couple c LEFT JOIN manga_couple mc ON mc.coupleID = c.id WHERE name LIKE ? GROUP BY c.id", [query]);
-    res.send(result);
+  const query = req.query.query.concat("%") ?? "";
+  const result = await db.queryPlaceholdersAsync(
+    "SELECT c.*, COUNT(mc.mangaID) mangaCount FROM couple c LEFT JOIN manga_couple mc ON mc.coupleID = c.id WHERE name LIKE ? GROUP BY c.id",
+    [query],
+  );
+  res.send(result);
 });
 
 module.exports = {

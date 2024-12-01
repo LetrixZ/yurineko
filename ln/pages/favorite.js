@@ -33,7 +33,6 @@ function favorite() {
       <Helmet>
         <title>Yêu thích</title>
         <meta property="og:image" content="https://yurineko.moe/icons/icon-144.png" />
-
       </Helmet>
       <div className="container mx-auto xl:px-40">
         <p className="p-2 text-pink text-center text-2xl font-semibold mt-2">Yêu thích</p>

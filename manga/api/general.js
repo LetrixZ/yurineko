@@ -1,8 +1,7 @@
 import callApi, { search, callApiWithCapcha, callLightnovelApi, callApiGateway } from 'api'
-const BASE_API = process.env.BASE_API
-import Cookies from 'universal-cookie'
 
-const cookies = new Cookies()
+const apiUrl = process.env.NEXT_PUBLIC_API_URL
+const commentUrl = process.env.NEXT_PUBLIC_COMMENT_URL
 
 export async function getRanking(type) {
   return callApi({ url: `/ranking/${type}`, method: 'get', data: {} })
@@ -59,11 +58,7 @@ export async function loginFB({ facebookID, accessToken }) {
 }
 
 export async function searchByKeywork(query, page = 1) {
-  // return callApi({
-  //   url: `/search?query=${query}`,
-  //   method: 'get',
-  // })
-  return search(`${BASE_API}/search?query=${String(query).toLocaleLowerCase()}&page=${page}`)
+  return search(`${apiUrl}/search?query=${String(query).toLocaleLowerCase()}&page=${page}`)
 }
 
 export async function searchByKeyworkPage(query, page = 1) {
@@ -81,12 +76,6 @@ export async function searchByType({ type, id }, page = 1) {
 }
 
 export async function getProfile() {
-  // const cookies = new Cookies()
-  // const user = cookies.get('user') ?? {}
-
-  // if (!user.username && !username) {
-  //   return new Error('Unauthication!')
-  // }
   return callApi({
     url: `/user/me`,
     method: 'get',
@@ -335,11 +324,7 @@ export async function readAllNotify() {
 }
 
 export async function getYurilist(type, page = 1) {
-  // return callApi({
-  //   url: ,
-  //   method: 'get',
-  // })
-  return search(`${BASE_API}/user/list/${type}?page=${page}`)
+  return search(`${apiUrl}/user/list/${type}?page=${page}`)
 }
 
 export async function getHistory(page = 1) {
@@ -347,7 +332,6 @@ export async function getHistory(page = 1) {
     url: `/user/history?page=${page}`,
     method: 'get',
   })
-  // return search(`${BASE_API}/user/list/${type}?page=${page}`)
 }
 
 export async function getTag(query = '') {
@@ -575,7 +559,7 @@ export async function createCommentV1(data) {
     url: `/v1/comment`,
     method: 'post',
     data: { ...data },
-    baseUrl: process.env.BASE_API_COMMENT,
+    baseUrl: commentUrl,
   })
 }
 
@@ -585,7 +569,7 @@ export async function getCommentV1({ mangaID, chapterID, page = 1 }) {
       chapterID != null ? `&chapterId=${chapterID}` : ''
     }&page=${page}`,
     method: 'get',
-    baseUrl: process.env.BASE_API_COMMENT,
+    baseUrl: commentUrl,
   })
 }
 
@@ -593,7 +577,7 @@ export async function getHighlightComments(commentID) {
   return callApi({
     url: `/v1/comment/highlight?commentId=${commentID}`,
     method: 'get',
-    baseUrl: process.env.BASE_API_COMMENT,
+    baseUrl: commentUrl,
   })
 }
 
@@ -601,7 +585,7 @@ export async function getSubCommentV1({ commentID, cursor = null }) {
   return callApi({
     url: `/v1/comment/${commentID}?cursor=${cursor}`,
     method: 'get',
-    baseUrl: process.env.BASE_API_COMMENT,
+    baseUrl: commentUrl,
   })
 }
 
@@ -609,7 +593,7 @@ export async function deleteCommentV1({ commentID }) {
   return callApi({
     url: `/v1/comment/${commentID}`,
     method: 'delete',
-    baseUrl: process.env.BASE_API_COMMENT,
+    baseUrl: commentUrl,
   })
 }
 
@@ -617,7 +601,7 @@ export async function getCommentReactionV1({ commentID, type, page = 1, size }) 
   return callApi({
     url: `/v1/comment/${commentID}/reaction-count?type=${type}&page=${page}&pageSize=${size}`,
     method: 'get',
-    baseUrl: process.env.BASE_API_COMMENT,
+    baseUrl: commentUrl,
   })
 }
 
@@ -626,7 +610,7 @@ export async function toggleCommentReactionV1({ commentID, type }) {
     url: `/v1/comment/${commentID}/reaction`,
     method: 'post',
     data: { type },
-    baseUrl: process.env.BASE_API_COMMENT,
+    baseUrl: commentUrl,
   })
 }
 
@@ -634,7 +618,7 @@ export async function pinCommentV1({ commentID }) {
   return callApi({
     url: `/v1/comment/${commentID}/pin`,
     method: 'patch',
-    baseUrl: process.env.BASE_API_COMMENT,
+    baseUrl: commentUrl,
   })
 }
 
@@ -648,7 +632,6 @@ export async function uploadImage(formData) {
         'Content-Type': 'multipart/form-data',
       },
     },
-    // baseUrl: process.env.BASE_API_COMMENT,
   })
 }
 
@@ -657,7 +640,7 @@ export async function updateCommentV1({ commentID, data }) {
     url: `/v1/comment/${commentID}`,
     method: 'patch',
     data: data,
-    baseUrl: process.env.BASE_API_COMMENT,
+    baseUrl: commentUrl,
   })
 }
 
@@ -665,7 +648,7 @@ export async function getCommentEditHistoryV1({ commentID }) {
   return callApi({
     url: `/v1/comment/${commentID}/edit-history`,
     method: 'get',
-    baseUrl: process.env.BASE_API_COMMENT,
+    baseUrl: commentUrl,
   })
 }
 
@@ -673,6 +656,6 @@ export async function getMentionSearchAhead({ query }) {
   return callApiGateway({
     url: `/v1/comment/mention-search-ahead?q=${query}`,
     method: 'get',
-    baseUrl: process.env.BASE_API_COMMENT,
+    baseUrl: commentUrl,
   })
 }

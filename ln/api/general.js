@@ -1,12 +1,8 @@
-import callApi, { search, callApiWithCapcha } from 'api'
-const BASE_API = process.env.BASE_API
-import Cookies from 'universal-cookie'
-
-const cookies = new Cookies()
+import callApi, { callApiWithCapcha, search } from 'api'
 
 export async function getRanking(type) {
   return callApi({
-    url: `${process.env.BASE_URL_LN}/lightnovel/ranking?type=${type}`,
+    url: `${process.env.NEXT_PUBLIC_LN_API_URL}/lightnovel/ranking?type=${type}`,
     method: 'get',
     data: {},
   })
@@ -42,7 +38,7 @@ export async function getNewMangaList(page = 1) {
 
 export async function getRandomMangaList(page = 1) {
   return callApi({
-    url: `${process.env.BASE_URL_LN}/lightnovel/random`,
+    url: `${process.env.NEXT_PUBLIC_LN_API_URL}/lightnovel/random`,
     method: 'get',
   })
 }
@@ -68,13 +64,15 @@ export async function searchByKeywork(query, page = 1) {
   //   method: 'get',
   // })
   return search(
-    `${process.env.BASE_URL_LN}/lightnovel?query=${String(query).toLocaleLowerCase()}&page=${page}`
+    `${process.env.NEXT_PUBLIC_LN_API_URL}/lightnovel?query=${String(
+      query
+    ).toLocaleLowerCase()}&page=${page}`
   )
 }
 
 export async function searchByKeyworkPage(query, page = 1) {
   return callApi({
-    url: `${process.env.BASE_URL_LN}/lightnovel?query=${String(
+    url: `${process.env.NEXT_PUBLIC_LN_API_URL}/lightnovel?query=${String(
       query
     ).toLocaleLowerCase()}&page=${page}`,
     method: 'get',
@@ -83,14 +81,14 @@ export async function searchByKeyworkPage(query, page = 1) {
 
 export async function searchByType({ type, id }, page = 1) {
   return callApi({
-    url: `${process.env.BASE_URL_LN}/lightnovel/searchByType?type=${type}&query=${id}&page=${page}`,
+    url: `${process.env.NEXT_PUBLIC_LN_API_URL}/lightnovel/searchByType?type=${type}&query=${id}&page=${page}`,
     method: 'get',
   })
 }
 
 export async function searchMangaByType({ type, id }, page = 1) {
   return callApi({
-    url: `https://api.yurineko.moe/searchType?type=${type}&id=${id}&page=${page}`,
+    url: `${process.env.NEXT_PUBLIC_API_URL}/searchType?type=${type}&id=${id}&page=${page}`,
     method: 'get',
   })
 }
@@ -166,14 +164,14 @@ export async function addPush(data) {
 
 export async function getComment({ mangaID, chapterID, page = 1 }) {
   return callApi({
-    url: `${process.env.BASE_URL_LN}/comment?lightnovelID=${mangaID}&chapterID=${chapterID}&page=${page}`,
+    url: `${process.env.NEXT_PUBLIC_LN_API_URL}/comment?lightnovelID=${mangaID}&chapterID=${chapterID}&page=${page}`,
     method: 'get',
   })
 }
 
 export async function postComment(formData) {
   return callApi({
-    url: `${process.env.BASE_URL_LN}/comment`,
+    url: `${process.env.NEXT_PUBLIC_LN_API_URL}/comment`,
     data: formData,
     method: 'post',
     option: { headers: { 'Content-Type': 'multipart/form-data' } },
@@ -182,42 +180,42 @@ export async function postComment(formData) {
 
 export async function likeComment(id) {
   return callApi({
-    url: `${process.env.BASE_URL_LN}/comment/${id}/like`,
+    url: `${process.env.NEXT_PUBLIC_LN_API_URL}/comment/${id}/like`,
     method: 'post',
   })
 }
 
 export async function unLikeComment(id) {
   return callApi({
-    url: `${process.env.BASE_URL_LN}/comment/${id}/unlike`,
+    url: `${process.env.NEXT_PUBLIC_LN_API_URL}/comment/${id}/unlike`,
     method: 'delete',
   })
 }
 
 export async function deleteComment(id) {
   return callApi({
-    url: `${process.env.BASE_URL_LN}/comment/${id}`,
+    url: `${process.env.NEXT_PUBLIC_LN_API_URL}/comment/${id}`,
     method: 'delete',
   })
 }
 
 export async function likeManga(id) {
   return callApi({
-    url: `${process.env.BASE_URL_LN}/lightnovel/${id}/like`,
+    url: `${process.env.NEXT_PUBLIC_LN_API_URL}/lightnovel/${id}/like`,
     method: 'post',
   })
 }
 
 export async function unlikeManga(id) {
   return callApi({
-    url: `${process.env.BASE_URL_LN}/lightnovel/${id}/unlike`,
+    url: `${process.env.NEXT_PUBLIC_LN_API_URL}/lightnovel/${id}/unlike`,
     method: 'delete',
   })
 }
 
 export async function addToList(mangaId, listKey) {
   return callApi({
-    url: `${process.env.BASE_URL_LN}/lightnovel/${mangaId}/addToList`,
+    url: `${process.env.NEXT_PUBLIC_LN_API_URL}/lightnovel/${mangaId}/addToList`,
     data: { listKey },
     method: 'put',
   })
@@ -225,14 +223,14 @@ export async function addToList(mangaId, listKey) {
 
 export async function removeFromList(mangaId, listKey) {
   return callApi({
-    url: `${process.env.BASE_URL_LN}/lightnovel/${mangaId}/removeFromList`,
+    url: `${process.env.NEXT_PUBLIC_LN_API_URL}/lightnovel/${mangaId}/removeFromList`,
     method: 'delete',
   })
 }
 
 export async function changeList(mangaId, listKey, oldListKey) {
   return callApi({
-    url: `${process.env.BASE_URL_LN}/lightnovel/${mangaId}/addToList`,
+    url: `${process.env.NEXT_PUBLIC_LN_API_URL}/lightnovel/${mangaId}/addToList`,
     data: { listKey },
     method: 'put',
   })
@@ -247,14 +245,14 @@ export async function getTeam(id) {
 
 export async function subscribeManga(id) {
   return callApi({
-    url: `${process.env.BASE_URL_LN}/lightnovel/${id}/subscribe`,
+    url: `${process.env.NEXT_PUBLIC_LN_API_URL}/lightnovel/${id}/subscribe`,
     method: 'post',
   })
 }
 
 export async function unSubscribeManga(id) {
   return callApi({
-    url: `${process.env.BASE_URL_LN}/lightnovel/${id}/unsubscribe`,
+    url: `${process.env.NEXT_PUBLIC_LN_API_URL}/lightnovel/${id}/unsubscribe`,
     data: { id },
     method: 'delete',
   })
@@ -294,14 +292,14 @@ export async function unFollowTeam(id) {
 
 export async function likeChapter(id) {
   return callApi({
-    url: `${process.env.BASE_URL_LN}/chapter/${id}/like`,
+    url: `${process.env.NEXT_PUBLIC_LN_API_URL}/chapter/${id}/like`,
     method: 'post',
   })
 }
 
 export async function unlikeChapter(id) {
   return callApi({
-    url: `${process.env.BASE_URL_LN}/chapter/${id}/unlike`,
+    url: `${process.env.NEXT_PUBLIC_LN_API_URL}/chapter/${id}/unlike`,
     method: 'delete',
   })
 }
@@ -334,7 +332,6 @@ export async function readAllNotify() {
   })
 }
 
-
 export async function seenNotify() {
   return callApi({
     url: `/user/notification/seen`,
@@ -344,14 +341,14 @@ export async function seenNotify() {
 
 export async function getYurilist(type, page = 1) {
   return callApi({
-    url: `${process.env.BASE_URL_LN}/lightnovel/list?type=${type}&page=${page}`,
+    url: `${process.env.NEXT_PUBLIC_LN_API_URL}/lightnovel/list?type=${type}&page=${page}`,
     method: 'get',
   })
 }
 
 export async function getHistory(page = 1) {
   return callApi({
-    url: `${process.env.BASE_URL_LN}/lightnovel/history?page=${page}`,
+    url: `${process.env.NEXT_PUBLIC_LN_API_URL}/lightnovel/history?page=${page}`,
     method: 'get',
   })
 }
@@ -390,7 +387,7 @@ export async function getDoujin() {
 
 export async function advSearch({ genre, notGenre, sort, minChapter, status, page = 1 }) {
   return callApi({
-    url: `${process.env.BASE_URL_LN}/lightnovel/advancedSearch?genre=${genre}&notGenre=${notGenre}&sort=${sort}&minChapter=${minChapter}&status=${status}&page=${page}`,
+    url: `${process.env.NEXT_PUBLIC_LN_API_URL}/lightnovel/advancedSearch?genre=${genre}&notGenre=${notGenre}&sort=${sort}&minChapter=${minChapter}&status=${status}&page=${page}`,
     method: 'get',
   })
 }
@@ -458,21 +455,21 @@ export async function setNotificationConfig({ ...data }) {
 
 export async function getNewR18MangaList(page = 1) {
   return callApi({
-    url: `${process.env.BASE_URL_LN}/lightnovel/latestR18?page=${page}`,
+    url: `${process.env.NEXT_PUBLIC_LN_API_URL}/lightnovel/latestR18?page=${page}`,
     method: 'get',
   })
 }
 
 export async function getR18Random(page = 1) {
   return callApi({
-    url: `${process.env.BASE_URL_LN}/lightnovel/r18Random`,
+    url: `${process.env.NEXT_PUBLIC_LN_API_URL}/lightnovel/r18Random`,
     method: 'get',
   })
 }
 
 export async function getR18Ranking(type) {
   return callApi({
-    url: `${process.env.BASE_URL_LN}/lightnovel/r18Ranking?type=${type}`,
+    url: `${process.env.NEXT_PUBLIC_LN_API_URL}/lightnovel/r18Ranking?type=${type}`,
     method: 'get',
     data: {},
   })
@@ -488,7 +485,7 @@ export async function deposit(money) {
 
 export async function report({ chapterID, mangaID, type, detail }) {
   return callApiWithCapcha({
-    url: `${process.env.BASE_URL_LN}/report`,
+    url: `${process.env.NEXT_PUBLIC_LN_API_URL}/report`,
     data: { chapterId: chapterID, lightnovelId: mangaID, type, detail },
     method: 'post',
   })
@@ -518,35 +515,35 @@ export async function getCoupleDirectory() {
 
 export async function getFavorite(page = 1) {
   return callApi({
-    url: `${process.env.BASE_URL_LN}/lightnovel/like?page=${page}`,
+    url: `${process.env.NEXT_PUBLIC_LN_API_URL}/lightnovel/like?page=${page}`,
     method: 'get',
   })
 }
 
 export async function getOriginalDirectory() {
   return callApi({
-    url: `${process.env.BASE_URL_LN}/lightnovel/directory`,
+    url: `${process.env.NEXT_PUBLIC_LN_API_URL}/lightnovel/directory`,
     method: 'get',
   })
 }
 
 export async function getNewNovelList(page = 1) {
   return callApi({
-    url: `${process.env.BASE_URL_LN}/lightnovel/latest?page=${page}`,
+    url: `${process.env.NEXT_PUBLIC_LN_API_URL}/lightnovel/latest?page=${page}`,
     method: 'get',
   })
 }
 
-export async function getTeamMangaRanking(type, teamId){
+export async function getTeamMangaRanking(type, teamId) {
   return callApi({
-    url:`https://api.yurineko.moe/team/${teamId}/rank?type=${type}`,
-    method: 'GET'
+    url: `${process.env.NEXT_PUBLIC_API_URL}/team/${teamId}/rank?type=${type}`,
+    method: 'GET',
   })
 }
 
-export async function getTeamLightnovelRanking(type, teamId){
+export async function getTeamLightnovelRanking(type, teamId) {
   return callApi({
-    url:`${process.env.BASE_URL_LN}/lightnovel/teamRanking/${teamId}?type=${type}`,
-    method: 'GET'
+    url: `${process.env.NEXT_PUBLIC_LN_API_URL}/lightnovel/teamRanking/${teamId}?type=${type}`,
+    method: 'GET',
   })
 }

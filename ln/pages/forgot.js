@@ -27,15 +27,13 @@ function Forgot() {
       handleErrorApi(err)
     }
   }
-  const onCapchaChange = (e) => {
-  }
+  const onCapchaChange = (e) => {}
   return (
     <LayoutHome>
       <GoogleAd />
       <Helmet>
         <title>Quên mật khẩu</title>
         <meta property="og:image" content="https://yurineko.moe/icons/icon-144.png" />
-
       </Helmet>
       <PageLoading isLoading={isLoading} />
       <div className="container mx-auto xl:px-40 mt-4">

@@ -26,17 +26,7 @@ function SignUpForm({ responseFacebook, callback, ...props }) {
   return (
     <>
       <FBLogin responseFacebook={responseFacebook} />
-      <FormWithCaptcha
-        onSubmitCapture={handleLogin}
-        action={
-          <button
-            htmlType="submit"
-            className="bg-pink w-full block p-2 uppercase text-xl font-semibold text-white rounded flex items-center justify-center"
-          >
-            Đăng ký
-          </button>
-        }
-      >
+      <Form onSubmitCapture={handleLogin}>
         <Divider orientation="center">hoặc</Divider>
         <div className="my-4">
           <p className="text-gray text-md font-semibold">Email</p>
@@ -115,7 +105,14 @@ function SignUpForm({ responseFacebook, callback, ...props }) {
             />
           </div>
         </Form.Item>
-      </FormWithCaptcha>
+
+        <button
+          htmlType="submit"
+          className="bg-pink w-full block p-2 uppercase text-xl font-semibold text-white rounded flex items-center justify-center"
+        >
+          Đăng ký
+        </button>
+      </Form>
     </>
   )
 }

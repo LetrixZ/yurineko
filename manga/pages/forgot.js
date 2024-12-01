@@ -26,14 +26,12 @@ function Forgot() {
       handleErrorApi(err)
     }
   }
-  const onCapchaChange = (e) => {
-  }
+  const onCapchaChange = (e) => {}
   return (
     <LayoutHome>
       <Helmet>
         <title>Quên mật khẩu</title>
         <meta property="og:image" content="https://yurineko.moe/icons/icon-144.png" />
-
       </Helmet>
       <PageLoading isLoading={isLoading} />
       <div className="container mx-auto xl:px-40 mt-4">
@@ -58,18 +56,7 @@ function Forgot() {
                 {/* <p className="text-red-500 border-l-2 border-red-500 px-2 py-1 leading-none">
                   Vui lòng nhập email của bạn
                 </p> */}
-                <FormWithCaptcha
-                  onSubmitCapture={handleSubmit}
-                  action={
-                    <button
-                      disabled={isLoading}
-                      htmlType="submit"
-                      className=" bg-pink w-full block p-2 uppercase text-xl font-semibold text-white rounded flex items-center justify-center"
-                    >
-                      Xác nhận
-                    </button>
-                  }
-                >
+                <Form onSubmitCapture={handleSubmit}>
                   <p className="text-gray text-md font-semibold">Email</p>
                   <Input
                     type="email"
@@ -77,7 +64,15 @@ function Forgot() {
                     className="p-2 rounded focus:border-pink hover:border-pink focus:shadow-none"
                     onChange={(e) => setEmail(e.target.value)}
                   />
-                </FormWithCaptcha>
+
+                  <button
+                    disabled={isLoading}
+                    htmlType="submit"
+                    className=" bg-pink w-full block p-2 uppercase text-xl font-semibold text-white rounded flex items-center justify-center"
+                  >
+                    Xác nhận
+                  </button>
+                </Form>
               </div>
             </div>
           </Col>

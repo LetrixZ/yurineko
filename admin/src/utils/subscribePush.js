@@ -1,12 +1,14 @@
-import urlB64ToUint8Array from './urlB64ToUint8Array'
+import urlB64ToUint8Array from "./urlB64ToUint8Array";
 
 export default function subscribePush() {
-  if ('serviceWorker' in navigator) {
+  if ("serviceWorker" in navigator) {
     navigator.serviceWorker
-      .register('sw.js')
+      .register("sw.js")
       .then(function (reg) {
         // console.log('Service Worker Registered!', reg)
-        const applicationServerKey = urlB64ToUint8Array(process.env.NEXT_PUBLIC_WEB_PUSH_PUBLIC_KEY)
+        const applicationServerKey = urlB64ToUint8Array(
+          process.env.NEXT_PUBLIC_WEB_PUSH_PUBLIC_KEY,
+        );
         reg.pushManager
           .subscribe({
             userVisibleOnly: true,
@@ -14,14 +16,14 @@ export default function subscribePush() {
           })
           .then(function (subscription) {
             // console.log('User is subscribed.')
-            console.log(JSON.stringify(subscription))
+            console.log(JSON.stringify(subscription));
           })
           .catch(function (err) {
-            console.log('Failed to subscribe the user: ', err)
-          })
+            console.log("Failed to subscribe the user: ", err);
+          });
       })
       .catch(function (err) {
-        console.log('Service Worker registration failed: ', err)
-      })
+        console.log("Service Worker registration failed: ", err);
+      });
   }
 }

@@ -42,7 +42,7 @@ const r18Ranking = require("../controllers/yurineko/r18Ranking");
 const payment = require("../controllers/user/payment");
 
 router.get("/cover/:place", getCover);
-router.get("/ranking/:type",ranking);
+router.get("/ranking/:type", ranking);
 
 //may cai cu cac dung :id phai dem xuong duoi cung
 router.get("/manga/:id", manga.info);

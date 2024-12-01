@@ -1,15 +1,22 @@
 import { Controller, HttpStatus } from '@nestjs/common';
 import { GrpcMethod, MessagePattern, Payload } from '@nestjs/microservices';
 import { PushService } from './push.service';
-import { AddPushEndpointRequest, AddPushEndpointResponse, PUSH_SERVICE_NAME, PushServiceController } from './push.pb';
+import {
+  AddPushEndpointRequest,
+  AddPushEndpointResponse,
+  PUSH_SERVICE_NAME,
+  PushServiceController,
+} from './push.pb';
 import { PushPayload } from './dto';
 
 @Controller()
 export class PushController implements PushServiceController {
-  constructor(private readonly pushService: PushService) { }
+  constructor(private readonly pushService: PushService) {}
 
   @GrpcMethod(PUSH_SERVICE_NAME, 'AddPushEndpoint')
-  async addPushEndpoint(request: AddPushEndpointRequest): Promise<AddPushEndpointResponse> {
+  async addPushEndpoint(
+    request: AddPushEndpointRequest,
+  ): Promise<AddPushEndpointResponse> {
     await this.pushService.addPushEndpoint(request.mUserId, request.mData);
 
     return {
@@ -20,7 +27,9 @@ export class PushController implements PushServiceController {
 
   @MessagePattern({ cmd: 'web-push-notification' })
   async push(@Payload() payload: PushPayload) {
-    const pushEndpoint = await this.pushService.getPushEndpoint(payload.mUserId);
+    const pushEndpoint = await this.pushService.getPushEndpoint(
+      payload.mUserId,
+    );
 
     if (!pushEndpoint) {
       return;

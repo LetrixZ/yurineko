@@ -17,5 +17,7 @@ export default function Editor({ onChange, value }) {
     onChange(value);
     // console.log(text)
   }
-  return <ReactQuill value={text} onChange={handleChange} className="bg-white"/>;
+  return (
+    <ReactQuill value={text} onChange={handleChange} className="bg-white" />
+  );
 }

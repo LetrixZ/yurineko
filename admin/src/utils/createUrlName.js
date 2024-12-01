@@ -1,11 +1,11 @@
 export default function createUrlName(name) {
   return String(name)
     .trim()
-    .split(' ')
+    .split(" ")
     .map((word) => upperFirstLetter(word))
-    .join('')
+    .join("");
 }
 
 function upperFirstLetter(string) {
-  return string.charAt(0).toUpperCase() + string.slice(1)
+  return string.charAt(0).toUpperCase() + string.slice(1);
 }

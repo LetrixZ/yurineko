@@ -55,23 +55,6 @@ export interface FindByNameResponse {
   data: FindByNameUserData[];
 }
 
-export interface FindByIdsRequest {
-  mIds: number[];
-}
-
-export interface FindByIdsData {
-  mId: number;
-  mName: string;
-  mUsername: string;
-  avatar: string;
-}
-
-export interface FindByIdsResponse {
-  status: number;
-  error: string[];
-  data: FindByIdsData[];
-}
-
 export const USER_PACKAGE_NAME = "user";
 
 export interface UserServiceClient {
@@ -80,8 +63,6 @@ export interface UserServiceClient {
   findByIdsForMention(request: FindByIdsForMentionRequest): Observable<FindByIdsForMentionResponse>;
 
   findByName(request: FindByNameRequest): Observable<FindByNameResponse>;
-
-  findByIds(request: FindByIdsRequest): Observable<FindByIdsResponse>;
 }
 
 export interface UserServiceController {
@@ -96,13 +77,11 @@ export interface UserServiceController {
   findByName(
     request: FindByNameRequest,
   ): Promise<FindByNameResponse> | Observable<FindByNameResponse> | FindByNameResponse;
-
-  findByIds(request: FindByIdsRequest): Promise<FindByIdsResponse> | Observable<FindByIdsResponse> | FindByIdsResponse;
 }
 
 export function UserServiceControllerMethods() {
   return function (constructor: Function) {
-    const grpcMethods: string[] = ["findByIdForAuth", "findByIdsForMention", "findByName", "findByIds"];
+    const grpcMethods: string[] = ["findByIdForAuth", "findByIdsForMention", "findByName"];
     for (const method of grpcMethods) {
       const descriptor: any = Reflect.getOwnPropertyDescriptor(constructor.prototype, method);
       GrpcMethod("UserService", method)(constructor.prototype[method], method, descriptor);

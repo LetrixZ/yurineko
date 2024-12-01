@@ -26,6 +26,7 @@ import { createNovel, editNovel } from "../../redux/actions/upload";
 import { connect } from "react-redux";
 import { useForm } from "antd/lib/form/Form";
 import MultiSelect from "./MultiSelect";
+import imgLink from "utils/imgLink";
 
 function FormEditNovel({ isLoading, data, closeDrawer, getData, ...props }) {
   const [form] = useForm();
@@ -280,9 +281,7 @@ function FormEditNovel({ isLoading, data, closeDrawer, getData, ...props }) {
                     />
                   </p>
                 )}
-                {imgData && (
-                  <img src={process.env.REACT_APP_STORAGE_URL + imgData} />
-                )}
+                {imgData && <img src={imgLink(imgData)} />}
               </div>
             </Upload>
           </ImgCrop>
@@ -294,7 +293,7 @@ function FormEditNovel({ isLoading, data, closeDrawer, getData, ...props }) {
           size="middle"
           htmlType="submit"
           className="bg-green-400 border-green-500"
-        // disabled={isLoading}
+          // disabled={isLoading}
         >
           {isEdit ? "Cập nhật" : "Thêm"}
         </Button>

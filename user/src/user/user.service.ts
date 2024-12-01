@@ -8,23 +8,22 @@ export class UserService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly configService: ConfigService,
-  ) { }
+  ) {}
 
   async findById(id: number) {
     return this.prisma.user.findUnique({
       where: {
-        mId: id
+        mId: id,
       },
     });
   }
 
   async findByIdsForMentions(ids: number[]) {
-
     return this.prisma.user.findMany({
       where: {
         mId: {
           in: ids,
-        }
+        },
       },
       select: {
         mId: true,
@@ -39,7 +38,7 @@ export class UserService {
       where: {
         mName: {
           search: `*${name}*`,
-        }
+        },
       },
       select: {
         mId: true,
@@ -47,7 +46,7 @@ export class UserService {
         mAvatar: true,
       },
       take: 5,
-    })
+    });
   }
 
   async findByIds(ids: number[]) {
@@ -55,14 +54,14 @@ export class UserService {
       where: {
         mId: {
           in: ids,
-        }
+        },
       },
       select: {
         mId: true,
         mName: true,
         mUsername: true,
         mAvatar: true,
-      }
+      },
     });
   }
 
@@ -80,24 +79,8 @@ export class UserService {
     delete user.mPremiumTime;
   }
 
-  _compute_UserAvatar(user: any) {
-    user.mAvatar = `${this.configService.getOrThrow('IMAGE_STORAGE_HOST')}/${user.mAvatar}`;
-  }
-
-  _compute_UserCover(user: any) {
-    user.mCover = `${this.configService.getOrThrow('IMAGE_STORAGE_HOST')}/${user.mCover}`;
-  }
-
   _compute_User(user: any) {
     this._compute_UserBannedTime(user);
     this._compute_UserPremiumTime(user);
-  }
-
-  _compute_MinUser(user: any) {
-    this._compute_UserAvatar(user);
-  }
-
-  _batchCompute_MinUser(users: any[]) {
-    users.forEach(user => this._compute_MinUser(user));
   }
 }

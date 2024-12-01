@@ -6,7 +6,8 @@ export default function GroupPlatformButton() {
       <div className="flex flex-wrap -mx-2 overflow-hidden">
         <div className="my-2 px-2 w-1/2 overflow-hidden sm:w-1/2 md:w-1/4">
           <a
-            target="_blank" rel="noreferrer"
+            target="_blank"
+            rel="noreferrer"
             href="https://yurineko.moe"
             style={{ fontFamily: "'Staatliches', cursive" }}
             className="flex items-center justify-center mx-2 bg-button-manga px-4 py-2 rounded-full font-normal md:text-2xl text-md text-white hover:text-white tracking-widest"
@@ -17,7 +18,8 @@ export default function GroupPlatformButton() {
 
         <div className="my-2 px-2 w-1/2 overflow-hidden sm:w-1/2 md:w-1/4">
           <a
-            target="_blank" rel="noreferrer"
+            target="_blank"
+            rel="noreferrer"
             href="https://ln.yurineko.moe"
             style={{ fontFamily: "'Staatliches', cursive" }}
             className="flex items-center justify-center mx-2 bg-button-ln px-4 py-2 rounded-full font-normal md:text-2xl text-md text-white hover:text-white tracking-widest"

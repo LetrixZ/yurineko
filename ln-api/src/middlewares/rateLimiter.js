@@ -12,5 +12,5 @@ const shortSingleTimeLimiter = rateLimit({
 
 module.exports = {
   singleTimeLimiter,
-  shortSingleTimeLimiter
+  shortSingleTimeLimiter,
 };

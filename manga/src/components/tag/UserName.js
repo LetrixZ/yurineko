@@ -12,7 +12,6 @@ export function TeamName(name) {
   return <span className="text-base text-blue">@{name}</span>
 }
 
-export function CommentName(name){
-    <p className="text-pink text-md font-semibold leading-tight">{name}</p>
+export function CommentName(name) {
+  ;<p className="text-pink text-md font-semibold leading-tight">{name}</p>
 }
-

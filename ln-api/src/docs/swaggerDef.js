@@ -25,13 +25,15 @@ const swaggerDef = {
         type: 'http',
         scheme: 'bearer',
         bearerFormat: 'JWT',
-      }
-    }
+      },
+    },
   },
-  security: [{
-    bearerAuth: []
-  }],
-  schemes: ['http']
+  security: [
+    {
+      bearerAuth: [],
+    },
+  ],
+  schemes: ['http'],
 };
 
 module.exports = swaggerDef;

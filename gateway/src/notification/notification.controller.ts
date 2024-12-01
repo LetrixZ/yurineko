@@ -1,11 +1,18 @@
-import { Controller, Get, Param, Patch, Query, UseGuards } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Param,
+  Patch,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation } from '@nestjs/swagger';
 import { AuthUser, Roles, RolesGuard, User, UserRole } from 'src/auth';
 import { NotificationService } from './notification.service';
 
 @Controller({ version: '1', path: 'notification' })
 export class NotificationController {
-  constructor(private readonly notificationService: NotificationService) { }
+  constructor(private readonly notificationService: NotificationService) {}
 
   @Get()
   @ApiOperation({ summary: 'Lấy thông báo' })
@@ -21,7 +28,10 @@ export class NotificationController {
   @ApiBearerAuth()
   @UseGuards(RolesGuard)
   @Roles(UserRole.USER, UserRole.UPLOADER, UserRole.ADMIN)
-  readNotification(@User() user: AuthUser, @Param('id') notificationId: string) {
+  readNotification(
+    @User() user: AuthUser,
+    @Param('id') notificationId: string,
+  ) {
     return this.notificationService.readNotification(user.mId, notificationId);
   }
 

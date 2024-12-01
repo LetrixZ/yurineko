@@ -1,5 +1,5 @@
 const express = require("express");
-const uploadMidlleware = require('../../helpers/upload');
+const uploadMidlleware = require("../../helpers/upload");
 const blacklist = require("../../controllers/user/blacklist");
 const chapter = require("../../controllers/user/chapter");
 const comment = require("../../controllers/user/comment");
@@ -14,14 +14,17 @@ const renew = require("../../controllers/user/renew");
 const limiter = require("../../middlewares/limiter");
 const captcha = require("../../middlewares/captcha");
 const validate = require("../../middlewares/validate");
-const { reaction, unReaction, listUserReaction } = require("../../validators/reaction.validator");
+const {
+  reaction,
+  unReaction,
+  listUserReaction,
+} = require("../../validators/reaction.validator");
 const temporaryImageUpload = require("../../controllers/image");
-const commentUploadImageMiddleware = uploadMidlleware.single('image');
-const avatarUploadMiddleware = uploadMidlleware.single('avatar');
-const coverUploadMiddleware = uploadMidlleware.single('cover');
+const commentUploadImageMiddleware = uploadMidlleware.single("image");
+const avatarUploadMiddleware = uploadMidlleware.single("avatar");
+const coverUploadMiddleware = uploadMidlleware.single("cover");
 
 const router = express.Router();
-
 
 router.get("/me", profile.me);
 router.post("/profile", limiter(), profile.updateProfile);
@@ -30,7 +33,6 @@ router.post("/avatar", limiter(), avatarUploadMiddleware, profile.updateAvatar);
 router.post("/cover", limiter(), coverUploadMiddleware, profile.updateCover);
 router.post("/report", captcha, limiter(), report.add);
 router.get("/renew", renew);
-
 
 router.get("/notification", notification.list);
 router.get("/notification/seen", notification.seen);
@@ -41,7 +43,6 @@ router.patch("/changePassword", profile.changePassword);
 
 router.get("/notificationOption", profile.getNotificationOption);
 router.patch("/notificationOption", profile.setNotificationOption);
-
 
 router.get("/like", yurilist.likeList);
 router.get("/list/:param", yurilist.getList);
@@ -57,9 +58,18 @@ router.get("/history", yurilist.history);
 // router.post("/comment/unlike", limiter(1, 1.5), validate(unReaction), comment.unlike);
 
 /*              CHAPTER                 */
-router.get("/chapter/:id/reaction", validate(listUserReaction), chapter.getListUserReaction);
+router.get(
+  "/chapter/:id/reaction",
+  validate(listUserReaction),
+  chapter.getListUserReaction,
+);
 router.post("/chapter/like", limiter(1, 1.5), validate(reaction), chapter.like);
-router.post("/chapter/unlike", limiter(1, 1.5), validate(unReaction), chapter.unlike);
+router.post(
+  "/chapter/unlike",
+  limiter(1, 1.5),
+  validate(unReaction),
+  chapter.unlike,
+);
 
 /*              MANGA                 */
 router.post("/manga/like", limiter(), validate(reaction), manga.like);
@@ -77,12 +87,17 @@ router.post("/team/unsubscribe", limiter(), team.unsubscribe);
 /*              BLACKLIST                 */
 router.get("/blacklist", blacklist.get);
 router.post("/blacklist", blacklist.add);
-router.delete("/blacklist/:id", blacklist.remove)
+router.delete("/blacklist/:id", blacklist.remove);
 
 /*              PREMIUM                 */
 router.post("/order", captcha, limiter(), payment.placeOrder);
 router.post("/premium", payment.reg);
 
-router.post("/image", limiter(20, 1800), commentUploadImageMiddleware, temporaryImageUpload)
+router.post(
+  "/image",
+  limiter(20, 1800),
+  commentUploadImageMiddleware,
+  temporaryImageUpload,
+);
 
 module.exports = router;

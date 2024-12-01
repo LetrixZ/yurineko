@@ -5,7 +5,7 @@ import { timeFromNow } from '@/utils/timeUpdate'
 import { linkParser, readLinkParser } from '@/utils/generateLink'
 import parseListText from '@/utils/parseListText'
 import parseListColor from '@/utils/parseListColor'
-export default function MangaBoxGrid({ manga, list = null, type="lightnovel" }) {
+export default function MangaBoxGrid({ manga, list = null, type = 'lightnovel' }) {
   return (
     <Link href={linkParser(type, manga.id)}>
       <div className="mx-auto h-box-sm md:h-box mangaBoxfull relative flex flex-col cursor-pointer group">
@@ -21,8 +21,9 @@ export default function MangaBoxGrid({ manga, list = null, type="lightnovel" }) 
           <span
             className={`text-xs ${parseListColor(
               manga.listKey
-            )} text-white p-1 leading-none absolute ${manga.type == 2 ? 'top-12' : 'top-6'
-              } left-0 rounded-md`}
+            )} text-white p-1 leading-none absolute ${
+              manga.type == 2 ? 'top-12' : 'top-6'
+            } left-0 rounded-md`}
           >
             {parseListText(manga.listKey)}
           </span>
@@ -37,7 +38,9 @@ export default function MangaBoxGrid({ manga, list = null, type="lightnovel" }) 
             {manga.originalName}
           </p>
           {manga.lastChapter && (
-            <Link href={readLinkParser(type, { mangaID: manga.id, chapterID: manga.lastChapter.id })}>
+            <Link
+              href={readLinkParser(type, { mangaID: manga.id, chapterID: manga.lastChapter.id })}
+            >
               <p className="text-base text-gray dark:text-dark-text clamp-1 hover:text-blue">
                 » {manga.lastChapter?.name ?? 'Last chapter'}
               </p>

@@ -1,8 +1,8 @@
 /* eslint-disable */
-import { GrpcMethod, GrpcStreamMethod } from "@nestjs/microservices";
-import { Observable } from "rxjs";
+import { GrpcMethod, GrpcStreamMethod } from '@nestjs/microservices';
+import { Observable } from 'rxjs';
 
-export const protobufPackage = "user";
+export const protobufPackage = 'user';
 
 export interface AuthUserData {
   mId: number;
@@ -82,12 +82,16 @@ export interface FindByIdResponse {
   data: FindUserData | undefined;
 }
 
-export const USER_PACKAGE_NAME = "user";
+export const USER_PACKAGE_NAME = 'user';
 
 export interface UserServiceClient {
-  findByIdForAuth(request: FindByIdForAuthRequest): Observable<FindByIdForAuthResponse>;
+  findByIdForAuth(
+    request: FindByIdForAuthRequest,
+  ): Observable<FindByIdForAuthResponse>;
 
-  findByIdsForMention(request: FindByIdsForMentionRequest): Observable<FindByIdsForMentionResponse>;
+  findByIdsForMention(
+    request: FindByIdsForMentionRequest,
+  ): Observable<FindByIdsForMentionResponse>;
 
   findByName(request: FindByNameRequest): Observable<FindByNameResponse>;
 
@@ -99,34 +103,73 @@ export interface UserServiceClient {
 export interface UserServiceController {
   findByIdForAuth(
     request: FindByIdForAuthRequest,
-  ): Promise<FindByIdForAuthResponse> | Observable<FindByIdForAuthResponse> | FindByIdForAuthResponse;
+  ):
+    | Promise<FindByIdForAuthResponse>
+    | Observable<FindByIdForAuthResponse>
+    | FindByIdForAuthResponse;
 
   findByIdsForMention(
     request: FindByIdsForMentionRequest,
-  ): Promise<FindByIdsForMentionResponse> | Observable<FindByIdsForMentionResponse> | FindByIdsForMentionResponse;
+  ):
+    | Promise<FindByIdsForMentionResponse>
+    | Observable<FindByIdsForMentionResponse>
+    | FindByIdsForMentionResponse;
 
   findByName(
     request: FindByNameRequest,
-  ): Promise<FindByNameResponse> | Observable<FindByNameResponse> | FindByNameResponse;
+  ):
+    | Promise<FindByNameResponse>
+    | Observable<FindByNameResponse>
+    | FindByNameResponse;
 
-  findByIds(request: FindByIdsRequest): Promise<FindByIdsResponse> | Observable<FindByIdsResponse> | FindByIdsResponse;
+  findByIds(
+    request: FindByIdsRequest,
+  ):
+    | Promise<FindByIdsResponse>
+    | Observable<FindByIdsResponse>
+    | FindByIdsResponse;
 
-  findById(request: FindByIdRequest): Promise<FindByIdResponse> | Observable<FindByIdResponse> | FindByIdResponse;
+  findById(
+    request: FindByIdRequest,
+  ):
+    | Promise<FindByIdResponse>
+    | Observable<FindByIdResponse>
+    | FindByIdResponse;
 }
 
 export function UserServiceControllerMethods() {
   return function (constructor: Function) {
-    const grpcMethods: string[] = ["findByIdForAuth", "findByIdsForMention", "findByName", "findByIds", "findById"];
+    const grpcMethods: string[] = [
+      'findByIdForAuth',
+      'findByIdsForMention',
+      'findByName',
+      'findByIds',
+      'findById',
+    ];
     for (const method of grpcMethods) {
-      const descriptor: any = Reflect.getOwnPropertyDescriptor(constructor.prototype, method);
-      GrpcMethod("UserService", method)(constructor.prototype[method], method, descriptor);
+      const descriptor: any = Reflect.getOwnPropertyDescriptor(
+        constructor.prototype,
+        method,
+      );
+      GrpcMethod('UserService', method)(
+        constructor.prototype[method],
+        method,
+        descriptor,
+      );
     }
     const grpcStreamMethods: string[] = [];
     for (const method of grpcStreamMethods) {
-      const descriptor: any = Reflect.getOwnPropertyDescriptor(constructor.prototype, method);
-      GrpcStreamMethod("UserService", method)(constructor.prototype[method], method, descriptor);
+      const descriptor: any = Reflect.getOwnPropertyDescriptor(
+        constructor.prototype,
+        method,
+      );
+      GrpcStreamMethod('UserService', method)(
+        constructor.prototype[method],
+        method,
+        descriptor,
+      );
     }
   };
 }
 
-export const USER_SERVICE_NAME = "UserService";
+export const USER_SERVICE_NAME = 'UserService';

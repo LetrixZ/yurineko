@@ -155,7 +155,7 @@ export const getProfile = (username, callback) => {
   }
 }
 
-export const getNotification = (cursor = "") => {
+export const getNotification = (cursor = '') => {
   return async (dispatch) => {
     api
       .getNotify(cursor)

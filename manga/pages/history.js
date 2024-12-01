@@ -33,7 +33,6 @@ function yurilist() {
       <Helmet>
         <title>Lịch sử</title>
         <meta property="og:image" content="https://yurineko.moe/icons/icon-144.png" />
-
       </Helmet>
       <div className="container mx-auto xl:px-40">
         <div className="px-2 md:px-0"></div>

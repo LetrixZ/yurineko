@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package push;
+
+service PushService {
+  rpc AddPushEndpoint(AddPushEndpointRequest) returns (AddPushEndpointResponse) {}
+}
+
+message AddPushEndpointRequest {
+  int32 mUserId = 1;
+  string mData = 2;
+}
+
+message AddPushEndpointResponse {
+  int32 status = 1;
+  repeated string error = 2;
+}

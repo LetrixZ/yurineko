@@ -1,11 +1,16 @@
-import { Prop, Schema, SchemaFactory } from "@nestjs/mongoose";
-import { HydratedDocument } from "mongoose";
-import { UserNotificationPreference as GrpcUserNotificationPreference, UserPreference as GrpcUserPreference } from "../user-preference.pb";
+import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import { HydratedDocument } from 'mongoose';
+import {
+  UserNotificationPreference as GrpcUserNotificationPreference,
+  UserPreference as GrpcUserPreference,
+} from '../user-preference.pb';
 
 export type UserPreferenceDocument = HydratedDocument<UserPreference>;
 
 @Schema({ _id: false })
-export class UserNotificationPreference implements GrpcUserNotificationPreference {
+export class UserNotificationPreference
+  implements GrpcUserNotificationPreference
+{
   @Prop({ default: true })
   generalMessage: boolean;
   @Prop({ default: true })
@@ -33,4 +38,5 @@ export class UserPreference implements GrpcUserPreference {
   notification: GrpcUserNotificationPreference;
 }
 
-export const UserPreferenceSchema = SchemaFactory.createForClass(UserPreference)
+export const UserPreferenceSchema =
+  SchemaFactory.createForClass(UserPreference);

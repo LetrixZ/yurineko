@@ -8,6 +8,7 @@ import ScrollToTop from '@/components/toggle/ScrollToTop'
 import Banner from '@/components/banner/Banner'
 import RowAds from '@/components/ads/RowAds'
 import { searchByType } from 'api/general'
+import imgLink from '@/utils/imgLink'
 
 function Show({ ...props }) {
   const route = useRouter()
@@ -43,13 +44,14 @@ function Show({ ...props }) {
     return (
       <LayoutHome>
         <ScrollToTop />
-        <Banner url={process.env.BANNER_HOMEPAGE} />
+        <Banner url={imgLink(process.env.NEXT_PUBLIC_BANNER_HOMEPAGE)} />
         <RowAds top />
         <div className="container mx-auto xl:px-40 mt-2">
           {typeDetail && (
             <div>
               <p style={{ fontSize: '1.4rem' }} className=" font-semibold dark:text-dark-text pl-2">
-                {`${type == 'tag'
+                {`${
+                  type == 'tag'
                     ? 'Tag'
                     : type == 'author'
                       ? 'Author'
@@ -58,7 +60,7 @@ function Show({ ...props }) {
                         : type == 'origin'
                           ? 'Doujin'
                           : ''
-                  } > ${typeDetail.name}`}
+                } > ${typeDetail.name}`}
               </p>
               <p
                 style={{ fontSize: '1.2 rem' }}

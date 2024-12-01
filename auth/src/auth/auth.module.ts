@@ -20,9 +20,9 @@ import { AuthService } from './auth.service';
       }),
       inject: [ConfigService],
     }),
-    ConfigModule
+    ConfigModule,
   ],
   controllers: [AuthController],
-  providers: [AuthService]
+  providers: [AuthService],
 })
-export class AuthModule { }
+export class AuthModule {}

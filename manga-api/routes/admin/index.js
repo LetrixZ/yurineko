@@ -1,23 +1,23 @@
-const express = require('express');
+const express = require("express");
 
 const router = express.Router();
 
 /*           MIDDLEWARES              */
-const auth = require('../../middlewares/auth');
-const adminAuth = require('../../middlewares/admin');
+const auth = require("../../middlewares/auth");
+const adminAuth = require("../../middlewares/admin");
 
 /*            CONTROLLER              */
-const user = require('../../controllers/admin/user');
-const manga = require('../../controllers/admin/manga');
-const team = require('../../controllers/admin/team');
-const tag = require('../../controllers/admin/tag');
-const couple = require('../../controllers/admin/couple');
-const origin = require('../../controllers/admin/origin');
-const author = require('../../controllers/admin/author');
-const donate = require('../../controllers/admin/donate');
-const comment = require('../../controllers/admin/comment');
-const dashboard = require('../../controllers/admin/dashboard');
-const setting = require('../../controllers/admin/web');
+const user = require("../../controllers/admin/user");
+const manga = require("../../controllers/admin/manga");
+const team = require("../../controllers/admin/team");
+const tag = require("../../controllers/admin/tag");
+const couple = require("../../controllers/admin/couple");
+const origin = require("../../controllers/admin/origin");
+const author = require("../../controllers/admin/author");
+const donate = require("../../controllers/admin/donate");
+const comment = require("../../controllers/admin/comment");
+const dashboard = require("../../controllers/admin/dashboard");
+const setting = require("../../controllers/admin/web");
 //const registerController = require('../../controllers/auth/register');
 
 /*               ADMIN                */
@@ -32,17 +32,14 @@ router.post("/team/remove", team.rmMember);
 router.post("/team/changeOwner", team.changeOwner);
 router.get("/team/list-manga/:id", team.listManga);
 
-
-
 /*               FIND                 */
 router.get("/tag/find", tag.find);
 router.get("/origin/find", origin.find);
 router.get("/couple/find", couple.find);
 router.get("/author/find", author.find);
 
-
 /*               USER                 */
-router.get("/user/find", user.find)
+router.get("/user/find", user.find);
 router.post("/user/ban", user.ban);
 
 /*               LIST                 */

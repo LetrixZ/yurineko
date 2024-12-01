@@ -41,7 +41,7 @@ function manga({ banner, ...props }) {
 
   return (
     <LayoutHome>
-      <Banner url={process.env.BANNER_MANGA} />
+      <Banner url={imgLink(process.env.NEXT_PUBLIC_BANNER_MANGA)} />
       <RowAds top />
 
       {isLoading ? (

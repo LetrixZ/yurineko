@@ -3,14 +3,12 @@ import { PrismaClient } from '@prisma/client';
 
 @Injectable()
 export class PrismaService extends PrismaClient implements OnModuleInit {
-
   /**
    * For debugging query
    */
   constructor() {
-    super(
-      // { log: ['query'] }
-    );
+    super();
+    // { log: ['query'] }
   }
 
   async onModuleInit() {

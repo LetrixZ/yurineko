@@ -1,9 +1,9 @@
-import { Form, Select } from 'antd'
-import React, { useEffect, useState } from 'react'
+import { Form, Select } from "antd";
+import React, { useEffect, useState } from "react";
 const mapDataToSelect = (data) => {
-  if (!data || data.length == 0) return []
-  return data.map((item) => item.id)
-}
+  if (!data || data.length == 0) return [];
+  return data.map((item) => item.id);
+};
 
 export default function MultiSelect({
   placeholder,
@@ -17,7 +17,9 @@ export default function MultiSelect({
 }) {
   return (
     <Form.Item
-      initialValue={[...(defaultData ? defaultData.map((item) => item.id) : [])]}
+      initialValue={[
+        ...(defaultData ? defaultData.map((item) => item.id) : []),
+      ]}
       name={name}
       label={label}
       rules={[{ required }]}
@@ -25,7 +27,7 @@ export default function MultiSelect({
       <Select
         mode="multiple"
         onSearch={handleSearch}
-        style={{ width: '100%' }}
+        style={{ width: "100%" }}
         placeholder={placeholder}
         notFoundContent={null}
         defaultActiveFirstOption={false}
@@ -46,5 +48,5 @@ export default function MultiSelect({
         ]}
       ></Select>
     </Form.Item>
-  )
+  );
 }

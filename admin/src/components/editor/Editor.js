@@ -89,7 +89,7 @@ function Editor({ data, ...props }) {
          */
         data: initData.content ? JSON.parse(initData.content) : {},
         onReady: () => {},
-      })
+      }),
     );
   };
 
@@ -139,7 +139,7 @@ function Editor({ data, ...props }) {
           if (editor) editor.destroy();
         };
       })(),
-    []
+    [],
   );
 
   useEffect(
@@ -151,7 +151,7 @@ function Editor({ data, ...props }) {
           setNovelName(res.originalName);
         }
       })(),
-    []
+    [],
   );
 
   const handleUpdateEditor = (data) => {

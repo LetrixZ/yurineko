@@ -13,7 +13,6 @@ export function timeFromNow(time) {
   return moment.utc(time).local().fromNow()
 }
 
-
 export function getDate(time) {
   const dateTime = new Date(time)
 

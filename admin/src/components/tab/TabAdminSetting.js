@@ -1,6 +1,6 @@
-import { Button, Divider } from 'antd'
-import React, { Component } from 'react'
-import UploadBanner from '../form/UploadBanner'
+import { Button, Divider } from "antd";
+import React, { Component } from "react";
+import UploadBanner from "../form/UploadBanner";
 
 export default class TabAdminSetting extends Component {
   render() {
@@ -24,6 +24,6 @@ export default class TabAdminSetting extends Component {
           <UploadBanner name="manga" />
         </div>
       </div>
-    )
+    );
   }
 }

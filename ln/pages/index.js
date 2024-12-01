@@ -1,4 +1,4 @@
-import React, {  useState } from 'react'
+import React, { useState } from 'react'
 import { Row, Col } from 'antd'
 import Rank from '@/components/menu/Rank'
 import Banner from '@/components/banner/Banner'
@@ -14,7 +14,7 @@ import GoogleAd from '@/components/ads/GGAds'
 import DiscordBanner from '@/components/ads/DiscordAds'
 import CustomBanner from '@/components/ads/CustomAds'
 import GroupPlatformButton from '@/components/button/GroupPlatformButton'
-
+import imgLink from '@/utils/imgLink'
 
 function index({ rankData, data, ...props }) {
   const [isLoading, setIsloading] = useState(false)
@@ -51,7 +51,7 @@ function index({ rankData, data, ...props }) {
       <Helmet>
         <meta property="og:image" content="https://yurineko.moe/icons/icon-144.png" />
       </Helmet>
-      <Banner url={process.env.BANNER_HOMEPAGE} />
+      <Banner url={imgLink(process.env.NEXT_PUBLIC_BANNER_HOMEPAGE)} />
       <GroupPlatformButton />
       <div className="mb-3">
         <div className="container mx-auto xl:px-40">
@@ -68,7 +68,7 @@ function index({ rankData, data, ...props }) {
         {/* <FrameAds />
         <PremiumAds /> */}
         <DiscordBanner />
-        <CustomBanner url="https://ln.yurineko.moe" image="/img/banner_novel_homepage.jpg"/>
+        <CustomBanner url="https://ln.yurineko.moe" image="/img/banner_novel_homepage.jpg" />
         <Row className="mx-auto" gutter={[20, 16]}>
           <Col xs={24} xl={16} className="py-2">
             <MangaSection

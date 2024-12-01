@@ -1,8 +1,8 @@
 /* eslint-disable */
-import { GrpcMethod, GrpcStreamMethod } from '@nestjs/microservices';
-import { Observable } from 'rxjs';
+import { GrpcMethod, GrpcStreamMethod } from "@nestjs/microservices";
+import { Observable } from "rxjs";
 
-export const protobufPackage = 'user_preference';
+export const protobufPackage = "user_preference";
 
 export interface InitUserPreferenceRequest {
   mUserId: number;
@@ -63,40 +63,26 @@ export interface BatchGetUserPreferenceResponse_DataEntry {
   value: UserPreference | undefined;
 }
 
-export const USER_PREFERENCE_PACKAGE_NAME = 'user_preference';
+export const USER_PREFERENCE_PACKAGE_NAME = "user_preference";
 
 export interface UserPreferenceServiceClient {
-  initUserPreference(
-    request: InitUserPreferenceRequest,
-  ): Observable<InitUserPreferenceResponse>;
+  initUserPreference(request: InitUserPreferenceRequest): Observable<InitUserPreferenceResponse>;
 
-  getUserPreference(
-    request: GetUserPreferenceRequest,
-  ): Observable<GetUserPreferenceResponse>;
+  getUserPreference(request: GetUserPreferenceRequest): Observable<GetUserPreferenceResponse>;
 
-  batchGetUserPreference(
-    request: BatchGetUserPreferenceRequest,
-  ): Observable<BatchGetUserPreferenceResponse>;
+  batchGetUserPreference(request: BatchGetUserPreferenceRequest): Observable<BatchGetUserPreferenceResponse>;
 
-  setUserPreference(
-    request: SetUserPreferenceRequest,
-  ): Observable<SetUserPreferenceResponse>;
+  setUserPreference(request: SetUserPreferenceRequest): Observable<SetUserPreferenceResponse>;
 }
 
 export interface UserPreferenceServiceController {
   initUserPreference(
     request: InitUserPreferenceRequest,
-  ):
-    | Promise<InitUserPreferenceResponse>
-    | Observable<InitUserPreferenceResponse>
-    | InitUserPreferenceResponse;
+  ): Promise<InitUserPreferenceResponse> | Observable<InitUserPreferenceResponse> | InitUserPreferenceResponse;
 
   getUserPreference(
     request: GetUserPreferenceRequest,
-  ):
-    | Promise<GetUserPreferenceResponse>
-    | Observable<GetUserPreferenceResponse>
-    | GetUserPreferenceResponse;
+  ): Promise<GetUserPreferenceResponse> | Observable<GetUserPreferenceResponse> | GetUserPreferenceResponse;
 
   batchGetUserPreference(
     request: BatchGetUserPreferenceRequest,
@@ -107,44 +93,27 @@ export interface UserPreferenceServiceController {
 
   setUserPreference(
     request: SetUserPreferenceRequest,
-  ):
-    | Promise<SetUserPreferenceResponse>
-    | Observable<SetUserPreferenceResponse>
-    | SetUserPreferenceResponse;
+  ): Promise<SetUserPreferenceResponse> | Observable<SetUserPreferenceResponse> | SetUserPreferenceResponse;
 }
 
 export function UserPreferenceServiceControllerMethods() {
   return function (constructor: Function) {
     const grpcMethods: string[] = [
-      'initUserPreference',
-      'getUserPreference',
-      'batchGetUserPreference',
-      'setUserPreference',
+      "initUserPreference",
+      "getUserPreference",
+      "batchGetUserPreference",
+      "setUserPreference",
     ];
     for (const method of grpcMethods) {
-      const descriptor: any = Reflect.getOwnPropertyDescriptor(
-        constructor.prototype,
-        method,
-      );
-      GrpcMethod('UserPreferenceService', method)(
-        constructor.prototype[method],
-        method,
-        descriptor,
-      );
+      const descriptor: any = Reflect.getOwnPropertyDescriptor(constructor.prototype, method);
+      GrpcMethod("UserPreferenceService", method)(constructor.prototype[method], method, descriptor);
     }
     const grpcStreamMethods: string[] = [];
     for (const method of grpcStreamMethods) {
-      const descriptor: any = Reflect.getOwnPropertyDescriptor(
-        constructor.prototype,
-        method,
-      );
-      GrpcStreamMethod('UserPreferenceService', method)(
-        constructor.prototype[method],
-        method,
-        descriptor,
-      );
+      const descriptor: any = Reflect.getOwnPropertyDescriptor(constructor.prototype, method);
+      GrpcStreamMethod("UserPreferenceService", method)(constructor.prototype[method], method, descriptor);
     }
   };
 }
 
-export const USER_PREFERENCE_SERVICE_NAME = 'UserPreferenceService';
+export const USER_PREFERENCE_SERVICE_NAME = "UserPreferenceService";

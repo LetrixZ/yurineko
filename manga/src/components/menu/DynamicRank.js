@@ -35,7 +35,7 @@ const type = {
   },
 }
 
-export default function DynamicRank({apiType, getRanking, teamId, ...props }) {
+export default function DynamicRank({ apiType, getRanking, teamId, ...props }) {
   const [selectedType, setType] = useState('view')
   const [selectedTime, setTime] = useState('day')
   const [isLoading, setIsLoading] = useState(false)
@@ -77,7 +77,7 @@ export default function DynamicRank({apiType, getRanking, teamId, ...props }) {
         setTime(Object.keys(type[tab].child)[0])
         setIsLoading(false)
       })
-      .catch((e) => { })
+      .catch((e) => {})
   }
 
   const handleChangeTime = (time) => setTime(time)
@@ -154,7 +154,13 @@ export default function DynamicRank({apiType, getRanking, teamId, ...props }) {
             data.map((item, index) => {
               return (
                 <>
-                  <MangaRank item={item} index={index} key={`manga-${index}`} type={selectedType} mangaType={apiType}/>
+                  <MangaRank
+                    item={item}
+                    index={index}
+                    key={`manga-${index}`}
+                    type={selectedType}
+                    mangaType={apiType}
+                  />
                   <Divider key={`devider-${index}`} className="my-1" />
                 </>
               )
@@ -164,4 +170,3 @@ export default function DynamicRank({apiType, getRanking, teamId, ...props }) {
     </div>
   )
 }
-

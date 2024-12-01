@@ -1,30 +1,30 @@
 import { teamLink, userLink } from '@/utils/generateLink'
 import handleErrorApi from '@/utils/handleErrorApi'
+import imgLink from '@/utils/imgLink'
 import parseComment from '@/utils/parseComment'
 import { timeFromNow } from '@/utils/timeUpdate'
 import {
   CheckOutlined,
   DeleteOutlined,
   DisconnectOutlined,
+  EditOutlined,
   EllipsisOutlined,
   PushpinOutlined,
   StopOutlined,
-  EditOutlined,
 } from '@ant-design/icons'
 import { Dropdown, Image, message, Pagination } from 'antd'
 import {
   banUser,
-  deleteComment,
   deleteCommentV1,
   getCommentV1,
   getHighlightComments,
   getSubCommentV1,
-  pinComment,
   pinCommentV1,
 } from 'api/general'
 import _ from 'lodash'
 import Link from 'next/link'
-import { useEffect, useRef, useState } from 'react'
+import { useRouter } from 'next/router'
+import { useEffect, useState } from 'react'
 import ReactImageFallback from 'react-image-fallback'
 import { connect } from 'react-redux'
 import InputComment from '../form/InputComment'
@@ -32,7 +32,6 @@ import BanUserModal from '../modal/BanUserModal'
 import CommentEditHistory from '../modal/CommentEditHistory'
 import Reaction from '../reaction/Reaction'
 import { RoleName } from '../tag/Text'
-import { useRouter } from 'next/router'
 
 const MAX_COMMENT_DEPTH = 3
 
@@ -227,9 +226,10 @@ function Comment({ mangaID, chapterID, user, ...props }) {
   }
 
   const comments = _.uniqBy(
-    (data.results ? data.results : [])
-      .concat(highlightComments.filter((item) => item.parentId == null)), 
-      'id'
+    (data.results ? data.results : []).concat(
+      highlightComments.filter((item) => item.parentId == null)
+    ),
+    'id'
   )
 
   return (
@@ -472,7 +472,7 @@ export function MainComment({
                     <Image
                       preview={false}
                       className="max-w-full max-h-full"
-                      src={item.image}
+                      src={imgLink(item.image)}
                       alt="image"
                     />
                   )}
@@ -699,7 +699,7 @@ export function AnswerComment({
                         <Image
                           preview={false}
                           className="max-w-full max-h-full"
-                          src={item.image}
+                          src={imgLink(item.image)}
                           alt="image"
                         />
                       )}

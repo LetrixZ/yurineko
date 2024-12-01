@@ -1,11 +1,7 @@
 const Manga = require("../../class/manga");
-const { PAGE_SIZE, AWS_S3_HOST_NAME } = require("../../configs/env");
+const { PAGE_SIZE } = require("../../configs/env");
 const db = require("../../db");
-const {
-  Unauthorized,
-  BadRequest,
-  NotFound,
-} = require("../../helpers/response");
+const { BadRequest, NotFound } = require("../../helpers/response");
 const {
   AsyncCatch,
   validator,
@@ -22,7 +18,7 @@ const getList = AsyncCatch(async (req, res, next) => {
   if (param != "all") {
     getListName = await db.queryPlaceholdersAsync(
       "SELECT id FROM yurilist y WHERE y.listKey = ?",
-      [param]
+      [param],
     );
     if (getListName.length == 0) throw new NotFound("List không tồn tại!");
   } else flagAll = true;
@@ -34,19 +30,18 @@ const getList = AsyncCatch(async (req, res, next) => {
       getListName.length == 0 ? 1 : getListName[0].id,
       SKIP,
       PAGE_SIZE,
-    ]
+    ],
   );
 
   const resultCount = await db.queryPlaceholdersAsync(
     "SELECT COUNT(1) AS resultCount FROM manga m, user_list ul WHERE m.id = ul.mangaID AND ul.userID = ? AND (? OR listKey = ?)",
-    [req.userData.id, flagAll, getListName.length == 0 ? 1 : getListName[0].id]
+    [req.userData.id, flagAll, getListName.length == 0 ? 1 : getListName[0].id],
   );
 
   await Promise.all(
     result.map(async (e) => {
       const id = e.id;
       const manga = new Manga(id);
-      e.thumbnail = `${AWS_S3_HOST_NAME}/${e.thumbnail}`;
       if (e.type === 1) {
         e.origin = [];
         e.couple = [];
@@ -58,7 +53,7 @@ const getList = AsyncCatch(async (req, res, next) => {
       e.team = await manga.getTeam();
       e.tag = await manga.getTag();
       e.lastChapter = await manga.lastChapter();
-    })
+    }),
   );
 
   const data = {};
@@ -72,17 +67,16 @@ const likeList = AsyncCatch(async (req, res, next) => {
   const uid = req.userData.id;
   const result = await db.queryPlaceholdersAsync(
     "SELECT m.id, m.originalName, m.otherName, m.thumbnail, m.type, m.lastUpdate FROM manga m JOIN manga_like ml ON m.id = ml.mangaID WHERE ml.userID = ? ORDER BY ml.createAt DESC",
-    [uid]
+    [uid],
   );
   const resultCount = await db.queryPlaceholdersAsync(
     "SELECT COUNT(*) resultCount FROM manga m JOIN manga_like ml ON m.id = ml.mangaID WHERE ml.userID = ?",
-    [uid]
+    [uid],
   );
   await Promise.all(
     result.map(async (e) => {
       const id = e.id;
       const manga = new Manga(id);
-      e.thumbnail = `${AWS_S3_HOST_NAME}/${e.thumbnail}`;
       if (e.type === 1) {
         e.origin = [];
         e.couple = [];
@@ -94,14 +88,14 @@ const likeList = AsyncCatch(async (req, res, next) => {
       e.team = await manga.getTeam();
       e.tag = await manga.getTag();
       e.lastChapter = await manga.lastChapter();
-    })
+    }),
   );
 
   const data = {};
   data.result = result;
   data.resultCount = resultCount[0].resultCount;
   res.send(data);
-})
+});
 
 const addToList = AsyncCatch(async (req, res, next) => {
   try {
@@ -111,20 +105,23 @@ const addToList = AsyncCatch(async (req, res, next) => {
     if (userID && mangaID && listKey) {
       const list = await db.queryPlaceholdersAsync(
         "SELECT id from yurilist y where y.listKey = ?",
-        [listKey]
+        [listKey],
       );
 
-      if (list.length == 0 && oldList.length == 0) throw BadRequest("List không tồn tại!");
+      if (list.length == 0 && oldList.length == 0)
+        throw BadRequest("List không tồn tại!");
 
       const id = list[0].id;
       if (id) {
         await db.queryPlaceholdersAsync(
           "INSERT INTO user_list (userID, mangaID, listKey) VALUES (?, ?, ?)",
-          [userID, mangaID, id]
+          [userID, mangaID, id],
         );
         const col = `${listKey}List`;
-        db.queryPlaceholdersAsync(`UPDATE manga SET totalFollow = totalFollow + 1, ${col} = ${col} + 1 WHERE id = ?`,
-          [mangaID]);
+        db.queryPlaceholdersAsync(
+          `UPDATE manga SET totalFollow = totalFollow + 1, ${col} = ${col} + 1 WHERE id = ?`,
+          [mangaID],
+        );
         res.send("Success!");
       }
     } else {
@@ -143,7 +140,7 @@ const removeFromList = AsyncCatch(async (req, res, next) => {
     if (userID && mangaID && listKey) {
       const list = await db.queryPlaceholdersAsync(
         "SELECT id from yurilist y where y.listKey = ?",
-        [listKey]
+        [listKey],
       );
       const id = list[0].id;
 
@@ -151,11 +148,13 @@ const removeFromList = AsyncCatch(async (req, res, next) => {
 
       await db.queryPlaceholdersAsync(
         "DELETE from user_list where userID = ? AND mangaID = ? AND listKey = ?",
-        [userID, mangaID, id]
+        [userID, mangaID, id],
       );
       const col = `${listKey}List`;
-      db.queryPlaceholdersAsync(`UPDATE manga SET totalFollow = totalFollow - 1, ${col} = ${col} - 1 WHERE id = ?`,
-        [mangaID]);
+      db.queryPlaceholdersAsync(
+        `UPDATE manga SET totalFollow = totalFollow - 1, ${col} = ${col} - 1 WHERE id = ?`,
+        [mangaID],
+      );
       res.send("Success!");
     } else {
       next(new BadRequest("Lỗi không xác định"));
@@ -175,25 +174,28 @@ const changeList = AsyncCatch(async (req, res, next) => {
     if (userID && mangaID && listKey) {
       const list = await db.queryPlaceholdersAsync(
         "SELECT id from yurilist y where y.listKey = ?",
-        [listKey]
+        [listKey],
       );
       const oldList = await db.queryPlaceholdersAsync(
         "SELECT id from yurilist y where y.listKey = ?",
-        [oldListKey]
+        [oldListKey],
       );
 
-      if (list.length == 0 && oldList.length == 0) throw BadRequest("List không tồn tại!");
+      if (list.length == 0 && oldList.length == 0)
+        throw BadRequest("List không tồn tại!");
 
       const id = list[0].id;
       const oldID = oldList[0].id;
       await db.queryPlaceholdersAsync(
         "UPDATE user_list set listKey = ? where userID = ? AND mangaID = ? AND listKey = ?",
-        [id, userID, mangaID, oldID]
+        [id, userID, mangaID, oldID],
       );
       const oldCol = `${oldListKey}List`;
       const col = `${listKey}List`;
-      db.queryPlaceholdersAsync(`UPDATE manga SET ${col} = ${col} + 1, ${oldCol} = ${oldCol} - 1 WHERE id = ?`,
-        [mangaID]);
+      db.queryPlaceholdersAsync(
+        `UPDATE manga SET ${col} = ${col} + 1, ${oldCol} = ${oldCol} - 1 WHERE id = ?`,
+        [mangaID],
+      );
       res.send("Success!");
     } else {
       next(new BadRequest("Lỗi không xác định"));
@@ -208,19 +210,18 @@ const history = AsyncCatch(async (req, res, next) => {
 
   const result = await db.queryPlaceholdersAsync(
     "SELECT m.id, m.originalName, m.otherName, m.thumbnail, m.type, m.lastUpdate FROM manga m JOIN history h ON m.id = h.mangaID WHERE h.userID = ? ORDER BY lastRead DESC LIMIT ?, ?",
-    [req.userData.id, SKIP, PAGE_SIZE]
+    [req.userData.id, SKIP, PAGE_SIZE],
   );
 
   const resultCount = await db.queryPlaceholdersAsync(
     "SELECT COUNT(1) AS resultCount FROM manga m JOIN history h ON m.id = h.mangaID WHERE h.userID = ?",
-    [req.userData.id]
+    [req.userData.id],
   );
 
   await Promise.all(
     result.map(async (e) => {
       const id = e.id;
       const manga = new Manga(id);
-      e.thumbnail = `${AWS_S3_HOST_NAME}/${e.thumbnail}`;
       if (e.type === 1) {
         e.origin = [];
         e.couple = [];
@@ -232,7 +233,7 @@ const history = AsyncCatch(async (req, res, next) => {
       e.team = await manga.getTeam();
       e.tag = await manga.getTag();
       e.lastChapter = await manga.lastChapter();
-    })
+    }),
   );
 
   const data = {};
@@ -248,5 +249,5 @@ module.exports = {
   removeFromList,
   changeList,
   history,
-  likeList
+  likeList,
 };

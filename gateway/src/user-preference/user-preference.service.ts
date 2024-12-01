@@ -1,7 +1,11 @@
 import { Inject, Injectable, OnModuleInit } from '@nestjs/common';
 import { ClientGrpc } from '@nestjs/microservices';
 import { firstValueFrom } from 'rxjs';
-import { UserPreference, UserPreferenceServiceClient, USER_PREFERENCE_SERVICE_NAME } from './user-preference.pb';
+import {
+  UserPreference,
+  UserPreferenceServiceClient,
+  USER_PREFERENCE_SERVICE_NAME,
+} from './user-preference.pb';
 
 @Injectable()
 export class UserPreferenceService implements OnModuleInit {
@@ -11,7 +15,9 @@ export class UserPreferenceService implements OnModuleInit {
   private readonly client: ClientGrpc;
 
   onModuleInit() {
-    this.svc = this.client.getService<UserPreferenceServiceClient>(USER_PREFERENCE_SERVICE_NAME);
+    this.svc = this.client.getService<UserPreferenceServiceClient>(
+      USER_PREFERENCE_SERVICE_NAME,
+    );
   }
 
   public async initUserPreference(userId: number) {
@@ -19,11 +25,16 @@ export class UserPreferenceService implements OnModuleInit {
   }
 
   public async getUserPreference(userId: number) {
-    const response = await firstValueFrom(this.svc.getUserPreference({ mUserId: userId }));
+    const response = await firstValueFrom(
+      this.svc.getUserPreference({ mUserId: userId }),
+    );
     return response.data;
   }
 
   public async setUserPreference(userId: number, data: UserPreference) {
-    return this.svc.setUserPreference({ mUserId: userId, mUserReference: data });
+    return this.svc.setUserPreference({
+      mUserId: userId,
+      mUserReference: data,
+    });
   }
 }

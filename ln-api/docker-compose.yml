@@ -1,4 +1,4 @@
-version: "3"
+version: '3'
 
 services:
   yurineko-ln-be:
@@ -10,12 +10,12 @@ services:
       - .:/usr/src/yurineko-ln-be
       - ~/yuri-storage/public/ln_comment:/usr/src/node-app/src/storage/ln_comment
       - ~/yuri-storage/public/storage:/usr/src/node-app/src/storage/storage
-      - "/etc/localtime:/etc/localtime:ro"
-      - "/etc/timezone:/etc/timezone:ro"
+      - '/etc/localtime:/etc/localtime:ro'
+      - '/etc/timezone:/etc/timezone:ro'
     networks:
       - ln-network
     environment:
-      TZ: "Asia/Ho_Chi_Minh"
+      TZ: 'Asia/Ho_Chi_Minh'
 
 volumes:
   dbdata:

@@ -2,7 +2,6 @@ import React, { useEffect } from 'react'
 import { connect } from 'react-redux'
 
 function BlockLoading({ isLoading }) {
- 
   if (isLoading)
     return (
       <div className="w-full h-full bg-white dark:bg-dark bg-opacity flex items-center justify-center overflow-hidden min-h-xl">

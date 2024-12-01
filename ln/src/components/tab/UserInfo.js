@@ -9,6 +9,7 @@ import { teamLink } from '@/utils/generateLink'
 import { getDate } from '@/utils/timeUpdate'
 import FormEditUser from '../form/FormEditUser'
 import parseGender from '@/utils/parseGender'
+import imgLink from '@/utils/imgLink'
 
 function UserInfo({ user, ...props }) {
   const [isVisibleModal, setIsVisibleModal] = useState(false)
@@ -26,7 +27,7 @@ function UserInfo({ user, ...props }) {
             className="max-w-full max-h-full flex-shrink-0"
             src={user.cover}
             alt="cover"
-            fallbackImage={process.env.BANNER_PROFILE}
+            fallbackImage={imgLink(process.env.NEXT_PUBLIC_BANNER_PROFILE)}
           />
         </div>
         <div className="flex pl-8 transform -translate-y-8 ">

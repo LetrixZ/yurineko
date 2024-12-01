@@ -5,14 +5,14 @@ import { AppModule } from './app.module';
 import { AuthGuard } from './auth';
 import { AuthService } from './auth/auth.service';
 import { UserService } from './user/user.service';
+import { config } from 'dotenv';
+
+config();
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   app.enableCors({
-    origin: [
-      'https://yurineko-v3-manga.vercel.app',
-      /(^|^[^:]+:\/\/|[^\.]+\.)yurineko\.moe/
-    ]
+    origin: process.env.CORS_ORIGIN.split(',').map((s) => s.trim()),
   });
   app.enableVersioning();
   app.use(helmet());
@@ -30,11 +30,9 @@ async function bootstrap() {
     SwaggerModule.setup('explorer', app, document, {
       swaggerOptions: {
         persistAuthorization: true,
-      }
+      },
     });
   }
-  await app.listen(process.env.PORT || 50050);
-
-  // process.send('ready');
+  await app.listen(process.env.PORT || 4500);
 }
 bootstrap();

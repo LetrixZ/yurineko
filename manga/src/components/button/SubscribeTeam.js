@@ -42,25 +42,25 @@ export default function SubscribeTeam({
     }
   }
   return (
-    <div
-      className="mt-2"
-    >
+    <div className="mt-2">
       <button
         onClick={handleFollow}
-        className={`${follow == true
+        className={`${
+          follow == true
             ? 'bg-button-active text-white border-button-active'
             : 'bg-button-disable text-white dark:bg-dark-black dark:text-dark-text border-button-disable'
-          } mb-1 mr-2 px-2 py-1 rounded text-base items-center justify-center border-2 text-black font-semibold`}
+        } mb-1 mr-2 px-2 py-1 rounded text-base items-center justify-center border-2 text-black font-semibold`}
       >
         <i className="fas fa-star mr-2"></i>
         {follow ? 'Đang t.dõi' : 'Theo dõi'}
       </button>
       <button
         onClick={handleSubscribe}
-        className={`${subscribe == true
+        className={`${
+          subscribe == true
             ? 'bg-button-active text-white border-button-active'
             : 'bg-button-disable text-white dark:bg-dark-black dark:text-dark-text border-button-disable'
-          } mb-1 mr-2 px-2 py-1 rounded text-base items-center justify-center border-2 text-black font-semibold`}
+        } mb-1 mr-2 px-2 py-1 rounded text-base items-center justify-center border-2 text-black font-semibold`}
       >
         <i className="fas fa-bell"></i>
       </button>

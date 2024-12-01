@@ -9,7 +9,7 @@ import { ConfigModule } from '@nestjs/config';
       isGlobal: true,
     }),
     UserModule,
-    PrismaModule
-  ]
+    PrismaModule,
+  ],
 })
-export class AppModule { }
+export class AppModule {}

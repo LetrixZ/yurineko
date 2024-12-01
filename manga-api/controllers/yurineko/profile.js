@@ -1,14 +1,12 @@
 const { NotFound } = require("../../helpers/response");
-const { AsyncCatch, validator } = require("../../helpers/utilities");
-const userValidator = require("../../validators/user.validator");
+const { AsyncCatch } = require("../../helpers/utilities");
 const db = require("../../db");
-const { AWS_S3_HOST_NAME } = require("../../configs/env");
 
 const getProfile = AsyncCatch(async (req, res, next) => {
   let column, val;
-  
+
   val = req.params.username;
-  
+
   // if (req.query && req.query.id) {
   //   const { id } = validator(userValidator(["id"]), req.query);
   //   val = id;
@@ -20,18 +18,16 @@ const getProfile = AsyncCatch(async (req, res, next) => {
 
   const profile = await db.queryPlaceholdersAsync(
     `SELECT id, name, email, username, phone, gender, shortBio, dob, place_of_birth, love, bio, role, teamID, avatar, cover, money, createAt, premiumTime, (premiumTime > CURRENT_TIMESTAMP()) AS isPremium FROM user WHERE id = ? OR username = ? LIMIT 1`,
-    [val, val]
+    [val, val],
   );
 
   if (profile.length == 0)
     throw new NotFound("Trang cá nhân bạn tìm kiếm không tồn tại!");
 
   const result = profile[0];
-  result.avatar = `${AWS_S3_HOST_NAME}/${result.avatar}`;
-  result.cover = `${AWS_S3_HOST_NAME}/${result.cover}`;
   const team = await db.queryPlaceholdersAsync(
     "SELECT id, name, url FROM team WHERE id = ?",
-    [result.teamID]
+    [result.teamID],
   );
   delete result.teamID;
   result.edit = false;
@@ -51,7 +47,7 @@ const addPush = AsyncCatch(async (req, res, next) => {
   ) {
     await db.queryPlaceholdersAsync(
       "INSERT INTO user_push (userID, pushData) VALUES (?, ?)",
-      [id, JSON.stringify(pushData)]
+      [id, JSON.stringify(pushData)],
     );
 
     res.send("Success!");

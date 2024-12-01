@@ -53,7 +53,7 @@ export default function LiveSearchMobile() {
     }
   }
 
-  const size = useWindowSize();
+  const size = useWindowSize()
 
   return (
     <>
@@ -126,17 +126,25 @@ export default function LiveSearchMobile() {
                                 </p>
                                 <p className="text-blue font-semibold leading-tight text-xs italic clamp-1">
                                   {item.author?.map((item) => (
-                                    <span key={item.name} className="text-blue">{item.name}</span>
+                                    <span key={item.name} className="text-blue">
+                                      {item.name}
+                                    </span>
                                   )) ?? ''}
                                 </p>
                                 <div className="clamp-1">
                                   {item.tag?.map((item) => (
-                                    <span key={item.name} className="mr-1 italic text-xs text-gray leading-tight">
+                                    <span
+                                      key={item.name}
+                                      className="mr-1 italic text-xs text-gray leading-tight"
+                                    >
                                       {item.name}
                                     </span>
                                   )) ?? ''}
                                   {item.couple?.map((item) => (
-                                    <span key={item.name} className="mr-1 italic text-xs text-pink leading-tight">
+                                    <span
+                                      key={item.name}
+                                      className="mr-1 italic text-xs text-pink leading-tight"
+                                    >
                                       {item.name}
                                     </span>
                                   )) ?? ''}

@@ -17,7 +17,7 @@ const envVarsSchema = Joi.object()
     DB_PORT: Joi.number().port().required(),
     STORAGE_HOST: Joi.string().required(),
     R18: Joi.number().integer().equal(1),
-    PAGE_SIZE: Joi.number().integer().positive().required()
+    PAGE_SIZE: Joi.number().integer().positive().required(),
   })
   .unknown();
 
@@ -42,14 +42,14 @@ module.exports = {
     user: envVars.DB_USER,
     password: envVars.DB_PASS,
     name: envVars.DB_NAME,
-    port: envVars.DB_PORT
+    port: envVars.DB_PORT,
   },
-  host:{
-    storage: envVars.STORAGE_HOST
+  host: {
+    storage: envVars.STORAGE_HOST,
   },
   r18: envVars.R18,
   pageSize: envVars.PAGE_SIZE,
   dir: {
     storage: resolve(`${__dirname}/../storage`),
-  }
+  },
 };

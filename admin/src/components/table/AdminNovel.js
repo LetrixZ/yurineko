@@ -35,7 +35,7 @@ export default function AdminOriginal({
 }) {
   const onSearch = async (text) => {
     if (text.length > 0) {
-      const res = await getNovelList({query: text});
+      const res = await getNovelList({ query: text });
       setSearchData(mapFromResultToData(res.result));
     } else setSearchData([]);
   };
@@ -61,7 +61,10 @@ export default function AdminOriginal({
       dataIndex: "originalName",
       key: "originalName",
       render: (text, item) => (
-        <a target="_blank" href={process.env.REACT_APP_LN_URL + `/novel/${item.key}`}>
+        <a
+          target="_blank"
+          href={process.env.REACT_APP_LN_URL + `/novel/${item.key}`}
+        >
           {text}
         </a>
       ),

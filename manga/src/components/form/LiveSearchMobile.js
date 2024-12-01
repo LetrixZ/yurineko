@@ -53,7 +53,7 @@ export default function LiveSearchMobile() {
     }
   }
 
-  const size = useWindowSize();
+  const size = useWindowSize()
 
   return (
     <>

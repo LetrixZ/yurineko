@@ -53,23 +53,7 @@ export default function Deposit({ visible, setShowReportModal }) {
           </div>
         </>
       ) : (
-        <FormWithCaptcha
-          onSubmitCapture={handleSubmit}
-          action={
-            <Form.Item className="flex items-center justify-end text-right">
-              <Button
-                htmlType="submit"
-                type="primary"
-                className="bg-pink text-white border-none hover:bg-pink-dark ml-auto "
-              >
-                Đồng ý
-              </Button>
-              <Button htmlType="button" onClick={handleCancel} style={{ margin: '0 8px' }}>
-                Hủy
-              </Button>
-            </Form.Item>
-          }
-        >
+        <Form onSubmitCapture={handleSubmit}>
           <Form.Item>
             <label>Số tiền:</label>
             <Input
@@ -80,7 +64,20 @@ export default function Deposit({ visible, setShowReportModal }) {
               onChange={(e) => setMoney(e.target.value)}
             />
           </Form.Item>
-        </FormWithCaptcha>
+
+          <Form.Item className="flex items-center justify-end text-right">
+            <Button
+              htmlType="submit"
+              type="primary"
+              className="bg-pink text-white border-none hover:bg-pink-dark ml-auto "
+            >
+              Đồng ý
+            </Button>
+            <Button htmlType="button" onClick={handleCancel} style={{ margin: '0 8px' }}>
+              Hủy
+            </Button>
+          </Form.Item>
+        </Form>
       )}
     </Modal>
   )

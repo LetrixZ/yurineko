@@ -11,10 +11,9 @@ const router = express.Router();
 
 // uploader
 router
-    .route('/')
-    .get(validate(queryValidation.queryWithFinding), lightnovelController.searchByName)
-    .post(uploaderAuth, validate(lightnovelValidation.create), lightnovelController.create);
-
+  .route('/')
+  .get(validate(queryValidation.queryWithFinding), lightnovelController.searchByName)
+  .post(uploaderAuth, validate(lightnovelValidation.create), lightnovelController.create);
 
 router.get('/latest', validate(queryValidation.queryWithOnlyPagination), lightnovelController.lastest);
 router.get('/latestR18', validate(queryValidation.queryWithOnlyPagination), lightnovelController.lastestR18);
@@ -33,21 +32,57 @@ router.get('/admin', adminAuth, validate(queryValidation.queryWithFinding), ligh
 router.get('/teamRanking/:id', validate(lightnovelValidation.teamRanking), lightnovelController.teamRanking);
 
 router
-    .route('/:id')
-    .get(validate(lightnovelValidation.getInfo), lightnovelController.getInfo)
-    .patch(uploaderAuth, validate(lightnovelValidation.edit), lightnovelController.edit)
-    .delete(uploaderAuth, validate(lightnovelValidation.delete), lightnovelController.delete);
+  .route('/:id')
+  .get(validate(lightnovelValidation.getInfo), lightnovelController.getInfo)
+  .patch(uploaderAuth, validate(lightnovelValidation.edit), lightnovelController.edit)
+  .delete(uploaderAuth, validate(lightnovelValidation.delete), lightnovelController.delete);
 
 router
-    .route('/:id/chapter')
-    .get(uploaderAuth, validate(lightnovelValidation.listChapterLightnovel), lightnovelController.listChapter)
+  .route('/:id/chapter')
+  .get(uploaderAuth, validate(lightnovelValidation.listChapterLightnovel), lightnovelController.listChapter);
 
-router.post('/:id/like', rateLimiter.shortSingleTimeLimiter, userAuth, validate(queryValidation.queryWithOnlyParamId), lightnovelController.like);
-router.delete('/:id/unlike', rateLimiter.shortSingleTimeLimiter, userAuth, validate(queryValidation.queryWithOnlyParamId), lightnovelController.unlike);
-router.post('/:id/subscribe', rateLimiter.shortSingleTimeLimiter, userAuth, validate(queryValidation.queryWithOnlyParamId), lightnovelController.subscribe);
-router.delete('/:id/unsubscribe', rateLimiter.shortSingleTimeLimiter, userAuth, validate(queryValidation.queryWithOnlyParamId), lightnovelController.unsubscribe);
-router.put('/:id/addToList', rateLimiter.shortSingleTimeLimiter, userAuth, validate(lightnovelValidation.addTolist), lightnovelController.addToList);
-router.delete('/:id/removeFromList', rateLimiter.shortSingleTimeLimiter, userAuth, validate(queryValidation.queryWithOnlyParamId), lightnovelController.removeFromList);
+router.post(
+  '/:id/like',
+  rateLimiter.shortSingleTimeLimiter,
+  userAuth,
+  validate(queryValidation.queryWithOnlyParamId),
+  lightnovelController.like
+);
+router.delete(
+  '/:id/unlike',
+  rateLimiter.shortSingleTimeLimiter,
+  userAuth,
+  validate(queryValidation.queryWithOnlyParamId),
+  lightnovelController.unlike
+);
+router.post(
+  '/:id/subscribe',
+  rateLimiter.shortSingleTimeLimiter,
+  userAuth,
+  validate(queryValidation.queryWithOnlyParamId),
+  lightnovelController.subscribe
+);
+router.delete(
+  '/:id/unsubscribe',
+  rateLimiter.shortSingleTimeLimiter,
+  userAuth,
+  validate(queryValidation.queryWithOnlyParamId),
+  lightnovelController.unsubscribe
+);
+router.put(
+  '/:id/addToList',
+  rateLimiter.shortSingleTimeLimiter,
+  userAuth,
+  validate(lightnovelValidation.addTolist),
+  lightnovelController.addToList
+);
+router.delete(
+  '/:id/removeFromList',
+  rateLimiter.shortSingleTimeLimiter,
+  userAuth,
+  validate(queryValidation.queryWithOnlyParamId),
+  lightnovelController.removeFromList
+);
 router.patch('/:id/status', uploaderAuth, validate(lightnovelValidation.changeStatus), lightnovelController.changeStatus);
 
 /**

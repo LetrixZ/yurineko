@@ -1,7 +1,7 @@
 import axios from 'axios'
 import Cookies from 'universal-cookie'
 
-export const BASE_API = process.env.BASE_API
+export const BASE_API = process.env.NEXT_PUBLIC_API_URL
 const cookies = new Cookies()
 
 export default async function callApi({ url, method, data, option }) {

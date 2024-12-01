@@ -64,7 +64,6 @@ function me({ user, isLoading, ...props }) {
       <Helmet>
         <title>Profile</title>
         <meta property="og:image" content="https://yurineko.moe/icons/icon-144.png" />
-
       </Helmet>
       {/* <PageLoading /> */}
       <div className="container xl:px-40 mx-auto h-full min-h-xl">

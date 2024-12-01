@@ -1,1 +1,1 @@
-export * from './add-push-endpoint.dto'
+export * from './add-push-endpoint.dto';

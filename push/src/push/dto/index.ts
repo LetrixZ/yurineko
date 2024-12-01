@@ -1,1 +1,1 @@
-export * from './push.dto'
+export * from './push.dto';

@@ -52,7 +52,9 @@ function LoginForm({ responseFacebook, isLoading, ...props }) {
 
         {/* <div className="h-24 w-full bg-pink my-3"></div> */}
         <Link href="/forgot">
-          <a className="flex mt-4 justify-end ml-auto font-semibold text-gray-dark">Quên mật khẩu?</a>
+          <a className="flex mt-4 justify-end ml-auto font-semibold text-gray-dark">
+            Quên mật khẩu?
+          </a>
         </Link>
         <Form.Item>
           <button

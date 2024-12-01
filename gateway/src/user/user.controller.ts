@@ -5,5 +5,4 @@ import { AuthUser, User } from 'src/auth';
 import { FindByNameRequest, FindByNameResponse } from './user.pb';
 
 @Controller({ version: '1', path: 'user' })
-export class UserController {
-}
+export class UserController {}

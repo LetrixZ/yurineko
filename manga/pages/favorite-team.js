@@ -26,7 +26,6 @@ function favorite() {
       <Helmet>
         <title>Nhóm theo dõi</title>
         <meta property="og:image" content="https://yurineko.moe/icons/icon-144.png" />
-
       </Helmet>
       {!listTeam ? (
         <BlockLoading isLoading={true} />

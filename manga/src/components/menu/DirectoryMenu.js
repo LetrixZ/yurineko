@@ -1,7 +1,7 @@
 import React from 'react'
 import Link from 'next/link'
 
-export default function DirectoryMenu({type}) {
+export default function DirectoryMenu({ type }) {
   return (
     <div className="flex items-center w-full bg-gray py-4 mb-2">
       <div className="container mx-auto xl:px-40">

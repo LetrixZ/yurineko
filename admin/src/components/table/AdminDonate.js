@@ -1,8 +1,8 @@
-import React, { useMemo, useState } from 'react'
-import { Table, Tag, Space, Select, Input, Button } from 'antd'
-import { PlusOutlined } from '@ant-design/icons'
+import React, { useMemo, useState } from "react";
+import { Table, Tag, Space, Select, Input, Button } from "antd";
+import { PlusOutlined } from "@ant-design/icons";
 
-const { Search } = Input
+const { Search } = Input;
 
 function mapFromResultToData(result) {
   return result.map((item) => ({
@@ -13,7 +13,7 @@ function mapFromResultToData(result) {
     createAt: item.time,
     username: item.username,
     email: item.email,
-  }))
+  }));
 }
 
 export default function AdminOriginal({
@@ -28,53 +28,55 @@ export default function AdminOriginal({
     if (text.length > 0) {
       setSearchData(
         allData.filter((item) =>
-          String(item.otherName).toLocaleLowerCase().includes(text.toLocaleLowerCase())
-        )
-      )
-    } else setSearchData([])
-  }
-  const [allData, setData] = useState([])
-  const [searchData, setSearchData] = useState([])
+          String(item.otherName)
+            .toLocaleLowerCase()
+            .includes(text.toLocaleLowerCase()),
+        ),
+      );
+    } else setSearchData([]);
+  };
+  const [allData, setData] = useState([]);
+  const [searchData, setSearchData] = useState([]);
 
-  const handleChange = (value) => {}
+  const handleChange = (value) => {};
 
   useMemo(() => {
-    setData(mapFromResultToData(data.result))
-  }, [data])
+    setData(mapFromResultToData(data.result));
+  }, [data]);
 
   const columns = [
     {
-      title: 'Username',
-      dataIndex: 'username',
-      key: 'username',
+      title: "Username",
+      dataIndex: "username",
+      key: "username",
     },
     {
-      title: 'Tên User',
-      dataIndex: 'name',
-      key: 'name',
+      title: "Tên User",
+      dataIndex: "name",
+      key: "name",
       render: (text) => <a>{text}</a>,
     },
     {
-      title: 'Email',
-      dataIndex: 'email',
-      key: 'email',
+      title: "Email",
+      dataIndex: "email",
+      key: "email",
     },
     {
-      title: 'Số Tiền',
-      dataIndex: 'money',
-      key: 'money',
+      title: "Số Tiền",
+      dataIndex: "money",
+      key: "money",
     },
     {
-      title: 'Phương Thức',
-      dataIndex: 'method',
-      key: 'method',
+      title: "Phương Thức",
+      dataIndex: "method",
+      key: "method",
     },
     {
-      title: 'Ngày Tạo',
-      dataIndex: 'createAt',
-      key: 'createAt',
+      title: "Ngày Tạo",
+      dataIndex: "createAt",
+      key: "createAt",
     },
-  ]
+  ];
 
   return (
     <div>
@@ -90,8 +92,12 @@ export default function AdminOriginal({
         columns={columns}
         dataSource={searchData.length > 0 ? searchData : allData}
         onChange={(pagi) => handleChangePage(pagi)}
-        pagination={{ pageSize: 20, total: data.resultCount, showSizeChanger: false }}
+        pagination={{
+          pageSize: 20,
+          total: data.resultCount,
+          showSizeChanger: false,
+        }}
       />
     </div>
-  )
+  );
 }

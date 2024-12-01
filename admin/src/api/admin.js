@@ -256,7 +256,6 @@ export async function changeOwner({ mangaID, from, to }) {
   });
 }
 
-
 export async function getNovelList({ page = 1, pageSize = 50, query = "" }) {
   return callApi({
     url: `${process.env.REACT_APP_LN_API}/lightnovel/admin?page=${page}&pageSize=${pageSize}&query=${query}`,

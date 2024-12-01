@@ -51,7 +51,7 @@ export default function withConditionalRedirect({
     const componentProps =
       WrappedComponent.getInitialProps && (await WrappedComponent.getInitialProps(ctx))
 
-    return { ...componentProps, "data": {} }
+    return { ...componentProps, data: {} }
   }
 
   return WithConditionalRedirectWrapper

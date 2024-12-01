@@ -1,5 +1,14 @@
-import { IsInt, IsBoolean, IsNotEmpty, IsNotEmptyObject } from "class-validator";
-import { SetUserPreferenceRequest, UserNotificationPreference, UserPreference } from "../user-preference.pb";
+import {
+  IsInt,
+  IsBoolean,
+  IsNotEmpty,
+  IsNotEmptyObject,
+} from 'class-validator';
+import {
+  SetUserPreferenceRequest,
+  UserNotificationPreference,
+  UserPreference,
+} from '../user-preference.pb';
 
 class UserNotificationPreferenceDto implements UserNotificationPreference {
   @IsBoolean()

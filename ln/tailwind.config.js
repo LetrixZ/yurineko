@@ -60,7 +60,7 @@ module.exports = {
           DEFAULT: '#3C3C3C',
           black: '#000000',
           cyan: '#33303c',
-          'dark-gray': "#242526",
+          'dark-gray': '#242526',
           gray: '#383838',
           'gray-light': '#444444',
           'gray-comment': '#2b2b2b',
@@ -74,20 +74,19 @@ module.exports = {
           done: '#3277b2',
           will: '#59bbd8',
           stop: '#d1504c',
-          manga: "#f3808f",
-          ln: "#a382f1",
-          bhtt: "#f18f82",
-          fiction: "#82b9f1"
-          
+          manga: '#f3808f',
+          ln: '#a382f1',
+          bhtt: '#f18f82',
+          fiction: '#82b9f1',
         },
         read: {
           light: '#eae7f1',
           dark: '#242526',
         },
         notif: {
-          read: "#444444",
-          'read-dark': "#c7c7c7"
-        }
+          read: '#444444',
+          'read-dark': '#c7c7c7',
+        },
       },
       maxWidth: {
         screen: '100vw',

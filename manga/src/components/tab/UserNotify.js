@@ -6,16 +6,16 @@ import React, { useEffect, useRef, useState } from 'react'
 import { addPush, getUserPreference, setUserPreference } from '../../../api/general'
 
 export default function UserNotify() {
-  const [notify, setNotify] = useState('');
-  const userPreferenceRef = useRef(null);
-  const [changed, setChanged] = useState(false);
+  const [notify, setNotify] = useState('')
+  const userPreferenceRef = useRef(null)
+  const [changed, setChanged] = useState(false)
 
   useEffect(async () => {
     try {
       const res = await getUserPreference()
       if (res) {
-        userPreferenceRef.current = res;
-        setNotify({ ...res.notification });
+        userPreferenceRef.current = res
+        setNotify({ ...res.notification })
       }
     } catch (err) {
       handleErrorApi(err)
@@ -53,16 +53,16 @@ export default function UserNotify() {
   }
 
   const handleCancel = async () => {
-    setNotify({ ...userPreferenceRef.current.notification });
-    setChanged(false);
+    setNotify({ ...userPreferenceRef.current.notification })
+    setChanged(false)
   }
 
   const handleSave = async () => {
     try {
       await setUserPreference({ notification: notify })
       message.success('Lưu cài đặt thành công!')
-      userPreferenceRef.current = { notification: notify };
-      setChanged(false);
+      userPreferenceRef.current = { notification: notify }
+      setChanged(false)
     } catch (err) {
       handleErrorApi(err)
     }
@@ -173,8 +173,12 @@ export default function UserNotify() {
           )}
           {changed && (
             <div className="flex ml-auto space-x-2">
-              <Button type="default" onClick={handleCancel}>Hủy</Button>
-              <Button type="primary" onClick={handleSave}>Lưu thay đổi</Button>
+              <Button type="default" onClick={handleCancel}>
+                Hủy
+              </Button>
+              <Button type="primary" onClick={handleSave}>
+                Lưu thay đổi
+              </Button>
             </div>
           )}
         </div>

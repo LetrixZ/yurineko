@@ -12,6 +12,7 @@ import { connect } from 'react-redux'
 import useAuth from '@/hooks/useAuth'
 import GoogleAd from '@/components/ads/GGAds'
 import Link from 'next/link'
+import imgLink from '@/utils/imgLink'
 
 function premium({ plan, user }) {
   const [isModalVisible, setIsModalVisible] = useState(false)
@@ -133,7 +134,7 @@ function premium({ plan, user }) {
               <div className="w-full flex items-center justify-center ">
                 <img
                   className="flex-shrink-0 max-w-full max-h-full"
-                  src={plans.banner}
+                  src={imgLink(plans.banner)}
                   alt="features"
                 />
               </div>
@@ -154,7 +155,7 @@ function premium({ plan, user }) {
                         <div className="rounded-2xl flex items-center justify-center w-full overflow-hidden">
                           <ReactImageFallback
                             className="flex-shrink-0 max-w-full max-h-full"
-                            src={item.thumbnail}
+                            src={imgLink(item.thumbnail)}
                             alt="image"
                           />
                         </div>

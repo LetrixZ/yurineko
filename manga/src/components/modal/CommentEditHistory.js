@@ -1,14 +1,14 @@
 import { userLink } from '@/utils/generateLink'
 import handleErrorApi from '@/utils/handleErrorApi'
+import imgLink from '@/utils/imgLink'
 import parseComment from '@/utils/parseComment'
-import { Checkbox, Image, Input, Modal } from 'antd'
-import TextArea from 'antd/lib/input/TextArea'
-import { getCommentEditHistoryV1 } from 'api/general'
-import React, { useEffect, useState } from 'react'
-import ReactImageFallback from 'react-image-fallback'
-import Link from 'next/link'
-import { RoleName } from '../tag/Text'
 import { timeFromNow } from '@/utils/timeUpdate'
+import { Image, Modal } from 'antd'
+import { getCommentEditHistoryV1 } from 'api/general'
+import Link from 'next/link'
+import { useEffect, useState } from 'react'
+import ReactImageFallback from 'react-image-fallback'
+import { RoleName } from '../tag/Text'
 
 export default function CommentEditHistory({ visible, commentID, onCancel }) {
   const [history, setHistory] = useState([])
@@ -79,9 +79,7 @@ export default function CommentEditHistory({ visible, commentID, onCancel }) {
                         isBanned={item.user.isBanned}
                       />
 
-                      <p
-                        className="text-base leading-tight dark:text-dark-text break-words"
-                      >
+                      <p className="text-base leading-tight dark:text-dark-text break-words">
                         {parseComment(item.content, item.mentionUser)}
                       </p>
                     </div>
@@ -91,7 +89,7 @@ export default function CommentEditHistory({ visible, commentID, onCancel }) {
                         <Image
                           preview={false}
                           className="max-w-full max-h-full"
-                          src={item.image}
+                          src={imgLink(item.image)}
                           alt="image"
                         />
                       )}

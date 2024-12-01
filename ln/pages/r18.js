@@ -17,6 +17,7 @@ import withAuth from '@/components/HOC/withAuth'
 import GoogleAd from '@/components/ads/GGAds'
 import PremiumAds from '@/components/ads/PremiumAds'
 import DiscordBanner from '@/components/ads/DiscordAds'
+import imgLink from '@/utils/imgLink'
 
 function index({ rankData, data, user, ...props }) {
   const [isLoading, setIsloading] = useState(false)
@@ -52,7 +53,7 @@ function index({ rankData, data, user, ...props }) {
       </Helmet>
       <GoogleAd />
       <ScrollToTop />
-      <Banner url={process.env.BANNER_R18} />
+      <Banner url={imgLink(process.env.NEXT_PUBLIC_BANNER_R18)} />
       <div className="mb-3">
         <div className="container mx-auto xl:px-40">
           <div className="px-1 py-3">

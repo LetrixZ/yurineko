@@ -1,5 +1,9 @@
 import { Inject, Injectable, OnModuleInit } from '@nestjs/common';
-import { AddPushEndpointRequest, PUSH_SERVICE_NAME, PushServiceClient } from './push.pb';
+import {
+  AddPushEndpointRequest,
+  PUSH_SERVICE_NAME,
+  PushServiceClient,
+} from './push.pb';
 import { firstValueFrom } from 'rxjs';
 import { ClientGrpc } from '@nestjs/microservices';
 

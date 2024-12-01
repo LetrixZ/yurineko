@@ -1,5 +1,5 @@
-import { IsNotEmpty, IsInt, IsPositive } from "class-validator";
-import { FindByIdForAuthRequest } from "../user.pb";
+import { IsNotEmpty, IsInt, IsPositive } from 'class-validator';
+import { FindByIdForAuthRequest } from '../user.pb';
 
 export class FindByIdForAuthRequestDto implements FindByIdForAuthRequest {
   @IsNotEmpty()

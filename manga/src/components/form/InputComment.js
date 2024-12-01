@@ -5,10 +5,11 @@ import { createCommentV1, getMentionSearchAhead, updateCommentV1, uploadImage } 
 import handleErrorApi from '@/utils/handleErrorApi'
 import { Mention, MentionsInput } from 'react-mentions'
 
-const transformMention = (data = []) => data.reduce((prev, curr) => {
-  prev[curr.mId] = curr.mName;
-  return prev;
-}, {});
+const transformMention = (data = []) =>
+  data.reduce((prev, curr) => {
+    prev[curr.mId] = curr.mName
+    return prev
+  }, {})
 
 export default function InputComment({
   mangaID,
@@ -19,7 +20,7 @@ export default function InputComment({
   replyUser = null,
   isEdit = false,
   currentItem = null,
-  onCancelEdit = () => { },
+  onCancelEdit = () => {},
 }) {
   const [isLoading, setLoading] = useState(false)
   const [content, setContent] = useState('')
@@ -30,28 +31,29 @@ export default function InputComment({
   const [mention, setMention] = useState({})
 
   const fetchSuggestions = (query, callback) => {
-    if (!query) return;
+    if (!query) return
     getMentionSearchAhead({ query })
       .then((res) => {
-        setMention({ ...mention, ...transformMention(res) });
-        return res.map((item) => ({ id: item.mId, display: item.mName, image: item.mAvatar }));
-      }).then(callback);
-  };
+        setMention({ ...mention, ...transformMention(res) })
+        return res.map((item) => ({ id: item.mId, display: item.mName, image: item.mAvatar }))
+      })
+      .then(callback)
+  }
 
   const displayTransform = (id) => {
-    if (mention[id]) return `@${mention[id]}`;
-    return `@${id}`;
-  };
+    if (mention[id]) return `@${mention[id]}`
+    return `@${id}`
+  }
 
   const renderSuggestions = (entry, search, highlightedDisplay, index, focused) => {
-    const { id, display, image } = entry;
+    const { id, display, image } = entry
     return (
       <div className="flex p-2 rounded items-center dark:text-gray-50" key={id}>
         <img className="h-12 w-12 rounded-full mr-2" src={image} alt={display} />
         <span className="inline-block font-bold">{display}</span>
       </div>
-    );
-  };
+    )
+  }
 
   const handleKeydown = (event) => {
     if (event.keyCode == 13 && !event.shiftKey) {
@@ -68,7 +70,7 @@ export default function InputComment({
     try {
       const file = event.target.files[0]
       const resUpload = await handleUploadImage(file)
-      setImage(process.env.BASE_STORAGE + '/' + resUpload?.path)
+      setImage(process.env.NEXT_PUBLIC_STORAGE_URL + '/' + resUpload?.path)
       setFile(resUpload)
     } catch (err) {
       handleErrorApi(err)
@@ -88,7 +90,7 @@ export default function InputComment({
 
   const handleSubmit = async (event) => {
     event.preventDefault()
-    const contentToSubmit = content.trim();
+    const contentToSubmit = content.trim()
     if (contentToSubmit.length == 0) {
       return alert('Bạn không thể comment nội dung trống!')
     }
@@ -167,7 +169,7 @@ export default function InputComment({
 
   useEffect(() => {
     if (isEdit == true && currentItem) {
-      setMention({ ...mention, ...transformMention(currentItem.mentionUser) });
+      setMention({ ...mention, ...transformMention(currentItem.mentionUser) })
       setContent(currentItem.content)
       setImage(currentItem.image)
     }
@@ -183,8 +185,8 @@ export default function InputComment({
 
   useEffect(() => {
     if (replyUser) {
-      setMention({ ...mention, [replyUser.id]: replyUser.name });
-      setContent(`<@#${replyUser.id}> `);
+      setMention({ ...mention, [replyUser.id]: replyUser.name })
+      setContent(`<@#${replyUser.id}> `)
     }
   }, [])
 
@@ -196,19 +198,22 @@ export default function InputComment({
           <MentionsInput
             className="mentions flex-grow"
             value={content}
-            onChange={event => setContent(event.target.value)}
+            onChange={(event) => setContent(event.target.value)}
             onKeyDown={handleKeydown}
             allowSuggestionsAboveCursor={true}
             placeholder={isEdit ? 'Sửa bình luận' : 'Viết bình luận'}
-            customSuggestionsContainer={children => <div className="bg-white dark:bg-gray-600 rounded">{children}</div>}
+            customSuggestionsContainer={(children) => (
+              <div className="bg-white dark:bg-gray-600 rounded">{children}</div>
+            )}
           >
             <Mention
               className="bg-blue-400"
-              markup='<@#__id__>'
+              markup="<@#__id__>"
               data={fetchSuggestions}
               displayTransform={displayTransform}
               renderSuggestion={renderSuggestions}
-              appendSpaceOnAdd />
+              appendSpaceOnAdd
+            />
           </MentionsInput>
           <div className="flex w-24 items-center justify-center self-end justify-self-end ml-auto">
             <Dropdown

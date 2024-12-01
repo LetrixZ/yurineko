@@ -1,4 +1,11 @@
-import { Injectable, CanActivate, ExecutionContext, HttpStatus, UnauthorizedException, Inject } from '@nestjs/common';
+import {
+  Injectable,
+  CanActivate,
+  ExecutionContext,
+  HttpStatus,
+  UnauthorizedException,
+  Inject,
+} from '@nestjs/common';
 import { Request } from 'express';
 import { UserService } from 'src/user/user.service';
 import { ValidateResponse } from '../auth.pb';
@@ -6,17 +13,25 @@ import { AuthService } from '../auth.service';
 import { AuthUser } from '../types';
 import { UserRole } from './role.guard';
 
-
 const RoleIntToEnum = [
-  undefined, UserRole.USER, UserRole.UPLOADER, UserRole.ADMIN
-]
+  undefined,
+  UserRole.USER,
+  UserRole.UPLOADER,
+  UserRole.ADMIN,
+];
 
 @Injectable()
 export class AuthGuard implements CanActivate {
   private authService: AuthService;
   private userService: UserService;
 
-  constructor({ authService, userService }: { authService: AuthService, userService: UserService }) {
+  constructor({
+    authService,
+    userService,
+  }: {
+    authService: AuthService;
+    userService: UserService;
+  }) {
     this.authService = authService;
     this.userService = userService;
   }
@@ -31,7 +46,9 @@ export class AuthGuard implements CanActivate {
       return true;
     }
 
-    const { status, data }: ValidateResponse = await this.authService.validate(token);
+    const { status, data }: ValidateResponse = await this.authService.validate(
+      token,
+    );
 
     if (status !== HttpStatus.OK) {
       throw new UnauthorizedException();
@@ -48,7 +65,6 @@ export class AuthGuard implements CanActivate {
     }
 
     req.user = { ...user, mRole: RoleIntToEnum[user.mRole] } as AuthUser;
-
 
     return true;
   }

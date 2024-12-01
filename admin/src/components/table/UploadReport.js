@@ -17,7 +17,7 @@ function mapFromResultToData(result) {
     userID: item.userID,
     content: item.content,
     chapterName: item.chapterName,
-    mangaName: item.mangaName
+    mangaName: item.mangaName,
   }));
 }
 
@@ -29,8 +29,8 @@ function AdminOriginal({ data, handleChangePage, handleDelete, ...props }) {
         allData.filter((item) =>
           String(item.otherName)
             .toLocaleLowerCase()
-            .includes(text.toLocaleLowerCase())
-        )
+            .includes(text.toLocaleLowerCase()),
+        ),
       );
     } else setSearchData([]);
   };

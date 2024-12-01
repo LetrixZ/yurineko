@@ -1,16 +1,21 @@
-import { Menu } from 'antd'
-import React from 'react'
-import { connect } from 'react-redux'
-import { adminLogout } from '../../redux/actions'
+import { Menu } from "antd";
+import React from "react";
+import { connect } from "react-redux";
+import { adminLogout } from "../../redux/actions";
 
 function DropdownUploadUser({ ...props }) {
   const handleLogout = () => {
-    props.adminLogout()
-  }
+    props.adminLogout();
+  };
   return (
     <Menu>
       <Menu.Item>
-        <a target="_blank" rel="noopener noreferrer" href="#" className="text-center text-bold">
+        <a
+          target="_blank"
+          rel="noopener noreferrer"
+          href="#"
+          className="text-center text-bold"
+        >
           YuneYune
         </a>
       </Menu.Item>
@@ -24,13 +29,13 @@ function DropdownUploadUser({ ...props }) {
         <a onClick={handleLogout}>Đăng xuất</a>
       </Menu.Item>
     </Menu>
-  )
+  );
 }
 
-const mapStateToProps = (state) => ({})
+const mapStateToProps = (state) => ({});
 
 const mapDispatchToProps = {
   adminLogout,
-}
+};
 
-export default connect(mapStateToProps, mapDispatchToProps)(DropdownUploadUser)
+export default connect(mapStateToProps, mapDispatchToProps)(DropdownUploadUser);

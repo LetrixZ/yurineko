@@ -7,15 +7,14 @@ const errorHandler = (err, req, res, next) => {
   if (err instanceof DefaultError) {
     return res.status(err.getCode()).json({
       message: err.message,
-      ...(config.env === 'development' && { stack: err.stack })
-    })
-  };
+      ...(config.env === 'development' && { stack: err.stack }),
+    });
+  }
   logger.error(err);
   res.status(STATUS_CODE.INTERNAL_SERVER_ERROR).json({
     message: 'Something wrong! Try again!',
     ...(config.env === 'development' && { stack: err.stack }),
-  })
-
+  });
 };
 
 module.exports = {

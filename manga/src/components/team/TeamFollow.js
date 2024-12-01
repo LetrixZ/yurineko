@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react'
-import ReactImageFallback from 'react-image-fallback'
 import SubscribeTeam from '../button/SubscribeTeam'
 import Link from 'next/link'
 import { teamLink } from '@/utils/generateLink'
+import imgLink from '@/utils/imgLink'
 
 export default function TeamFollow({ item }) {
   const [follower, setFollower] = useState('')
@@ -14,8 +14,7 @@ export default function TeamFollow({ item }) {
       <div className="rounded max-h-32 w-full flex items-center justify-center overflow-hidden shadow ">
         <Link href={teamLink(item.url ? item.url : item.id)}>
           <img
-            src={item.cover ?? process.env.BANNER_TEAM}
-            // fallbackImage={process.env.BANNER_TEAM}
+            src={imgLink(item.cover) ?? imgLink(process.env.NEXT_PUBLIC_BANNER_TEAM)}
             alt="img"
             className="max-w-full max-h-full flex-shrink-0"
           />

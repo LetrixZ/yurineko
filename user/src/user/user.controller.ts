@@ -1,27 +1,41 @@
 import { Controller, HttpStatus } from '@nestjs/common';
 import { GrpcMethod } from '@nestjs/microservices';
 import { FindByNameRequestDto } from './dto';
-import { FindByIdForAuthRequest, FindByIdForAuthResponse, FindByIdsForMentionRequest, FindByIdsForMentionResponse, FindByNameResponse, UserServiceController, USER_SERVICE_NAME, FindByIdsRequest, FindByIdsResponse, FindByIdResponse, FindByIdRequest } from './user.pb';
+import {
+  FindByIdForAuthRequest,
+  FindByIdForAuthResponse,
+  FindByIdRequest,
+  FindByIdResponse,
+  FindByIdsForMentionRequest,
+  FindByIdsForMentionResponse,
+  FindByIdsRequest,
+  FindByIdsResponse,
+  FindByNameResponse,
+  USER_SERVICE_NAME,
+  UserServiceController,
+} from './user.pb';
 import { UserService } from './user.service';
 
 @Controller('user')
 export class UserController implements UserServiceController {
-  constructor(
-    private readonly userService: UserService,
-  ) { }
+  constructor(private readonly userService: UserService) {}
 
   @GrpcMethod(USER_SERVICE_NAME, 'findByIdsForMention')
-  async findByIdsForMention({ mIds }: FindByIdsForMentionRequest): Promise<FindByIdsForMentionResponse> {
+  async findByIdsForMention({
+    mIds,
+  }: FindByIdsForMentionRequest): Promise<FindByIdsForMentionResponse> {
     const users = await this.userService.findByIdsForMentions(mIds);
     return {
       status: HttpStatus.OK,
       error: [],
       data: users,
-    }
+    };
   }
 
   @GrpcMethod(USER_SERVICE_NAME, 'FindByIdForAuth')
-  async findByIdForAuth({ mId }: FindByIdForAuthRequest): Promise<FindByIdForAuthResponse> {
+  async findByIdForAuth({
+    mId,
+  }: FindByIdForAuthRequest): Promise<FindByIdForAuthResponse> {
     const user = await this.userService.findById(mId);
 
     if (!user) {
@@ -42,10 +56,10 @@ export class UserController implements UserServiceController {
   }
 
   @GrpcMethod(USER_SERVICE_NAME, 'FindByName')
-  async findByName({ mName }: FindByNameRequestDto): Promise<FindByNameResponse> {
+  async findByName({
+    mName,
+  }: FindByNameRequestDto): Promise<FindByNameResponse> {
     const users = await this.userService.findByName(mName);
-
-    this.userService._batchCompute_MinUser(users);
 
     return {
       status: HttpStatus.OK,
@@ -61,10 +75,7 @@ export class UserController implements UserServiceController {
     return {
       status: HttpStatus.OK,
       error: [],
-      data: users.map((user) => {
-        this.userService._compute_UserAvatar(user);
-        return user
-      }),
+      data: users,
     };
   }
 
@@ -80,12 +91,10 @@ export class UserController implements UserServiceController {
       };
     }
 
-    this.userService._compute_UserAvatar(user);
-
     return {
       status: HttpStatus.OK,
       error: [],
-      data: user
+      data: user,
     };
   }
 }

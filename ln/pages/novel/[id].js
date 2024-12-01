@@ -36,7 +36,7 @@ function manga({ banner, manga, id, ...props }) {
   const [isLoading, setIsLoading] = useState(false)
   return (
     <LayoutHome>
-      <Banner url={process.env.BANNER_MANGA} />
+      <Banner url={imgLink(process.env.NEXT_PUBLIC_BANNER_MANGA)} />
       <RowAds top />
 
       {isLoading ? (
@@ -70,7 +70,7 @@ function manga({ banner, manga, id, ...props }) {
                     <div className="md:m-0 m-2 mx-auto w-full flex items-center justify-center rounded-xl shadow-lg overflow-hidden">
                       <img
                         className="object-fill max-w-full max-h-full flex-shrink-0"
-                        src={"https://storage.yurineko.moe/" + imgLink(manga.thumbnail)}
+                        src={imgLink(manga.thumbnail)}
                         alt={manga.originalName}
                       />
                     </div>
@@ -271,13 +271,12 @@ manga.getInitialProps = async (ctx) => {
       const header = user ? { Authorization: `Bearer ${user.token}` } : {}
       const res = await axios({
         method: 'get',
-        url: `${process.env.BASE_URL_LN}/lightnovel/${id}`,
+        url: `${process.env.NEXT_PUBLIC_LN_API_URL}/lightnovel/${id}`,
         headers: header,
       })
       return { manga: res.data, id }
     }
   } catch (err) {
-
     return { manga: false, id }
   }
 }

@@ -14,12 +14,14 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
       }),
       inject: [ConfigService],
     }),
-    MongooseModule.forFeature([{
-      name: UserPush.name,
-      schema: UserPushSchema
-    }])
+    MongooseModule.forFeature([
+      {
+        name: UserPush.name,
+        schema: UserPushSchema,
+      },
+    ]),
   ],
   controllers: [PushController],
-  providers: [PushService]
+  providers: [PushService],
 })
-export class PushModule { }
+export class PushModule {}

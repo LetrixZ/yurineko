@@ -18,7 +18,7 @@ export const BidGearAds = () => {
 
   if (!auth?.token || (auth.role == 1 && !auth.isPremium)) {
     return (
-      <div className="w-full" id='ads_slot_bg' ref={adRef}>
+      <div className="w-full" id="ads_slot_bg" ref={adRef}>
         <div id="bg_688127631"></div>
       </div>
     )

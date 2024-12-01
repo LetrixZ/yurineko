@@ -1,0 +1,9 @@
+{
+  "name": "yurineko-microservice-proto",
+  "version": "1.0.0",
+  "description": "Yurineko Proto",
+  "main": "index.js",
+  "repository": "git@github.com:Yurineko-Service/yurineko-microservice-proto.git",
+  "author": "Tran Xuan Son <tranxuanson2013@gmail.com>",
+  "license": "MIT"
+}

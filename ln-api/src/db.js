@@ -1,5 +1,5 @@
-const mysql = require("mysql2");
-const { database } = require("./config/config");
+const mysql = require('mysql2');
+const { database } = require('./config/config');
 
 const pool = mysql.createPool({
   connectionLimit: 300,
@@ -8,13 +8,13 @@ const pool = mysql.createPool({
   password: database.password,
   database: database.name,
   port: database.port,
-  charset: "utf8mb4",
+  charset: 'utf8mb4',
 });
 
 /**
  * Make a query to database
- * @param {String} query 
- * @param {Array} args 
+ * @param {String} query
+ * @param {Array} args
  * @returns {Promise<Array>}
  */
 function queryPlaceholdersAsync(query, args) {

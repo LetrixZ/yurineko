@@ -814,22 +814,6 @@ export class CommentService {
     }
   }
 
-  _compute_UserAvatar(user: any) {
-    if (user.avatar) {
-      user.avatar = `${this.configService.getOrThrow('IMAGE_STORAGE_HOST')}/${
-        user.avatar
-      }`;
-    }
-  }
-
-  _compute_CommentImageUrl(comment: any) {
-    if (comment.image) {
-      comment.image = `${this.configService.getOrThrow('IMAGE_STORAGE_HOST')}/${
-        comment.image
-      }`;
-    }
-  }
-
   _compute_CommentPermission(comment: any, user: JwtPayload, mangaInfo: any) {
     const permission = {
       edit: false,
@@ -876,12 +860,9 @@ export class CommentService {
       delete comment.chapterId;
     }
 
-    this._compute_CommentImageUrl(comment);
-
     if (comment.user) {
       this._compute_PremiumTimeUser(comment.user);
       this._compute_BannedTimeUser(comment.user);
-      this._compute_UserAvatar(comment.user);
     }
 
     if (comment.pinUser) {
@@ -910,7 +891,6 @@ export class CommentService {
     reactions.forEach((reaction) => {
       if (reaction.user) {
         this._compute_BannedTimeUser(reaction.user);
-        this._compute_UserAvatar(reaction.user);
       }
     });
   }
@@ -923,7 +903,6 @@ export class CommentService {
         await this._compute_MentionUser(history);
         this._compute_PremiumTimeUser(history.user);
         this._compute_BannedTimeUser(history.user);
-        this._compute_UserAvatar(history.user);
       }),
     );
   }

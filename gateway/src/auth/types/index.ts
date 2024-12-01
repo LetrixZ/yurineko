@@ -1,1 +1,1 @@
-export * from './auth-user.type'
+export * from './auth-user.type';

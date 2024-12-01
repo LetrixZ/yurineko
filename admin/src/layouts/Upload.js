@@ -1,5 +1,5 @@
-import React, { Children, Component } from 'react'
-import { Helmet } from 'react-helmet'
+import React, { Children, Component } from "react";
+import { Helmet } from "react-helmet";
 
 export default class Upload extends Component {
   render() {
@@ -11,6 +11,6 @@ export default class Upload extends Component {
         </Helmet>
         {this.props.children}
       </>
-    )
+    );
   }
 }

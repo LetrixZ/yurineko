@@ -11,7 +11,7 @@ function EditorPage({ ...props }) {
   const auth = useAuth();
 
   useEffect(() => {
-    if (!auth || !auth.token ) {
+    if (!auth || !auth.token) {
       history.replace("/", "", { shallow: true });
     }
   }, [auth]);

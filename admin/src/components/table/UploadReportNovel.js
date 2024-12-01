@@ -17,7 +17,7 @@ function mapFromResultToData(result) {
     userID: item.userID,
     content: item.content,
     chapterName: item.chapterName,
-    mangaName: item.lightnovelName
+    mangaName: item.lightnovelName,
   }));
 }
 
@@ -29,8 +29,8 @@ function AdminOriginal({ data, handleChangePage, handleDelete, ...props }) {
         allData.filter((item) =>
           String(item.otherName)
             .toLocaleLowerCase()
-            .includes(text.toLocaleLowerCase())
-        )
+            .includes(text.toLocaleLowerCase()),
+        ),
       );
     } else setSearchData([]);
   };
@@ -62,10 +62,7 @@ function AdminOriginal({ data, handleChangePage, handleDelete, ...props }) {
       render: (text, item) => (
         <a
           target="_blank"
-          href={
-            process.env.REACT_APP_LN_URL +
-            `/read/${item.chapter}`
-          }
+          href={process.env.REACT_APP_LN_URL + `/read/${item.chapter}`}
         >
           {item.chapterName}
         </a>

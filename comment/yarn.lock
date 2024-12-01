@@ -1441,10 +1441,8 @@
   resolved "https://registry.yarnpkg.com/@xtuc/long/-/long-4.2.2.tgz#d291c6a4e97989b5c61d9acf396ae4fe133a718d"
   integrity sha512-NuHqBY1PB/D8xU6s/thBgOAiAP7HOYDQ32+BFZILJ8ivkUkAHQnWfn6WhL79Owj1qmUnoN/YPhktdIoucipkAQ==
 
-"@yurineko-service/notification-client@^1.1.3":
+"@yurineko-service/notification-client@file:../packages/@yurineko-service/notification-client":
   version "1.1.3"
-  resolved "https://npm.pkg.github.com/download/@yurineko-service/notification-client/1.1.3/26a0ff5e7ac14750d2948c44f70f3a22c1a7fdb9#26a0ff5e7ac14750d2948c44f70f3a22c1a7fdb9"
-  integrity sha512-QoccVS6v0s9sC7caPflgh3UHk+n7YbvRuONlcUjR7VE9j7KXQIfcLVYFbeHI/jBneIw3nDZdEsFUZqL4sFZXiw==
   dependencies:
     "@nestjs/common" "^9.2.1"
     "@nestjs/core" "^8.0.0"
@@ -2227,6 +2225,11 @@ dotenv@16.0.1:
   version "16.0.1"
   resolved "https://registry.yarnpkg.com/dotenv/-/dotenv-16.0.1.tgz#8f8f9d94876c35dac989876a5d3a82a267fdce1d"
   integrity sha512-1K6hR6wtk2FviQ4kEiSjFiH5rpzEVi8WW0x96aztHVMhEspNpc4DVOUTEHtEva5VThQ8IaBX1Pe4gSzpVVUsKQ==
+
+dotenv@^16.4.5:
+  version "16.4.5"
+  resolved "https://registry.yarnpkg.com/dotenv/-/dotenv-16.4.5.tgz#cdd3b3b604cb327e286b4762e13502f717cb099f"
+  integrity sha512-ZmdL2rui+eB2YwhsWzjInR8LldtZHGDoQ1ugH85ppHKwpUHL7j7rN0Ti9NCnGiQbhaZ11FpR+7ao1dNsmduNUg==
 
 dprint-node@^1.0.7:
   version "1.0.7"
@@ -5370,6 +5373,5 @@ yocto-queue@^0.1.0:
   resolved "https://registry.yarnpkg.com/yocto-queue/-/yocto-queue-0.1.0.tgz#0294eb3dee05028d31ee1a5fa2c556a6aaf10a1b"
   integrity sha512-rVksvsnNCdJ/ohGc6xgPwyN8eheCxsiLM8mxuE/t/mOVqJewPuO1miLpTHQiRgTKCLexL4MeAFVagts7HmNZ2Q==
 
-"yurineko-microservice-proto@git+ssh://git@github.com:Yurineko-Service/yurineko-microservice-proto.git#main":
+"yurineko-microservice-proto@file:../packages/yurineko-microservice-proto":
   version "1.0.0"
-  resolved "git+ssh://git@github.com:Yurineko-Service/yurineko-microservice-proto.git#6328c7020dd21fa03b4abd2e6b73f8ddb8f90c59"

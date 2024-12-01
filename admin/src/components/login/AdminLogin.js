@@ -1,19 +1,17 @@
-import { Form, Input, Button, Checkbox } from 'antd'
+import { Form, Input, Button, Checkbox } from "antd";
 
 const layout = {
   labelCol: { span: 8 },
   wrapperCol: { span: 16 },
-}
+};
 const tailLayout = {
   wrapperCol: { offset: 8, span: 16 },
-}
+};
 
 export default function AdminLogin() {
-  const onFinish = (values) => {
-  }
+  const onFinish = (values) => {};
 
-  const onFinishFailed = (errorInfo) => {
-  }
+  const onFinishFailed = (errorInfo) => {};
 
   return (
     <Form
@@ -26,7 +24,7 @@ export default function AdminLogin() {
       <Form.Item
         label="Username"
         name="username"
-        rules={[{ required: true, message: 'Please input your username!' }]}
+        rules={[{ required: true, message: "Please input your username!" }]}
       >
         <Input />
       </Form.Item>
@@ -34,7 +32,7 @@ export default function AdminLogin() {
       <Form.Item
         label="Password"
         name="password"
-        rules={[{ required: true, message: 'Please input your password!' }]}
+        rules={[{ required: true, message: "Please input your password!" }]}
       >
         <Input.Password />
       </Form.Item>
@@ -49,5 +47,5 @@ export default function AdminLogin() {
         </Button>
       </Form.Item>
     </Form>
-  )
+  );
 }

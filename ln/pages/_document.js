@@ -1,3 +1,4 @@
+import imgLink from '@/utils/imgLink'
 import Document, { Html, Head, Main, NextScript } from 'next/document'
 
 class MyDocument extends Document {
@@ -69,7 +70,7 @@ Chào mừng đến với thiên đường Yuri
 Chào mừng đến với thiên đường Yuri
 © Yunene/Project Yurineko"
           />
-          <meta name="twitter:image" content={process.env.BANNER_MANGA} />
+          <meta name="twitter:image" content={imgLink(process.env.NEXT_PUBLIC_BANNER_MANGA)} />
           <meta name="twitter:creator" content="iHelloWorld.tech" />
           <meta property="og:type" content="website" />
           <meta property="og:image" content="https://yurineko.moe/icons/icon-144.png" />

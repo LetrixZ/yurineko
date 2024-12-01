@@ -1,7 +1,6 @@
 import { handleActions } from 'redux-actions'
 import * as actions from '../constants'
 import Cookies from 'universal-cookie'
-import { data } from 'autoprefixer'
 
 const cookies = new Cookies()
 
@@ -9,7 +8,7 @@ const initialState = {
   auth: '',
   user: '',
   banned: false,
-  notification: { data: [], unSeen: 0, hasMore: true, cursor: "" },
+  notification: { data: [], unSeen: 0, hasMore: true, cursor: '' },
 }
 
 initialState.user = cookies.get('user') ?? ''
@@ -20,9 +19,11 @@ const pageReducer = handleActions(
       cookies.set('user', JSON.stringify(action.payload), {
         maxAge: 60 * 60 * 24 * 10,
         sameSite: true,
-        domain: 'yurineko.moe',
+        domain: process.env.NEXT_PUBLIC_MANGA_DOMAIN,
         path: '/',
       })
+      console.log(cookies.getAll())
+
       return {
         ...state,
         banned: false,
@@ -40,7 +41,7 @@ const pageReducer = handleActions(
       }
     },
     [actions.LOGOUT]: (state, action) => {
-      cookies.remove('user', { domain: 'yurineko.moe', path: '/' })
+      cookies.remove('user', { domain: process.env.NEXT_PUBLIC_MANGA_DOMAIN, path: '/' })
       return {
         ...state,
         auth: '',
@@ -55,14 +56,16 @@ const pageReducer = handleActions(
       }
     },
     [actions.GET_NOTIFICATION]: (state, action) => {
-      let unSeen = 0;
+      let unSeen = 0
       return {
         ...state,
         notification: {
           data: [...state.notification.data, ...(action.payload.data.notification || [])],
           unSeen: action.payload.data.countMissed,
           hasMore: action.payload.data.notification ? true : false,
-          cursor: action.payload.data.notification ? action.payload.data.notification[action.payload.data.notification.length-1].mId : "",
+          cursor: action.payload.data.notification
+            ? action.payload.data.notification[action.payload.data.notification.length - 1].mId
+            : '',
         },
       }
     },

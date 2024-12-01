@@ -14,9 +14,11 @@ import { UserPreferenceService } from './user-preference.service';
       }),
       inject: [ConfigService],
     }),
-    MongooseModule.forFeature([{ name: UserPreference.name, schema: UserPreferenceSchema }]),
+    MongooseModule.forFeature([
+      { name: UserPreference.name, schema: UserPreferenceSchema },
+    ]),
   ],
   controllers: [UserPreferenceController],
-  providers: [UserPreferenceService]
+  providers: [UserPreferenceService],
 })
-export class UserPreferenceModule { }
+export class UserPreferenceModule {}

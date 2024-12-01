@@ -1,7 +1,12 @@
 import { Inject, Injectable, OnModuleInit } from '@nestjs/common';
 import { ClientGrpc } from '@nestjs/microservices';
 import { firstValueFrom } from 'rxjs';
-import { AuthUserData, FindByNameUserData, UserServiceClient, USER_SERVICE_NAME } from './user.pb';
+import {
+  AuthUserData,
+  FindByNameUserData,
+  UserServiceClient,
+  USER_SERVICE_NAME,
+} from './user.pb';
 
 @Injectable()
 export class UserService implements OnModuleInit {
@@ -15,12 +20,16 @@ export class UserService implements OnModuleInit {
   }
 
   public async findUserByIdForAuth(id: number): Promise<AuthUserData> {
-    const response = await firstValueFrom(this.svc.findByIdForAuth({ mId: id }));
+    const response = await firstValueFrom(
+      this.svc.findByIdForAuth({ mId: id }),
+    );
     return response.data;
   }
 
   public async findByName(query: string): Promise<FindByNameUserData[]> {
-    const response = await firstValueFrom(this.svc.findByName({ mName: query }));
+    const response = await firstValueFrom(
+      this.svc.findByName({ mName: query }),
+    );
     return response.data || [];
   }
 }

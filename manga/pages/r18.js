@@ -12,14 +12,15 @@ import { connect } from 'react-redux'
 import _ from 'lodash'
 import { getR18Ranking } from 'api/general'
 import CustomBanner from '@/components/ads/CustomAds'
+import imgLink from '@/utils/imgLink'
 
 function Index({ rankData, data, user, ...props }) {
   const [isLoading, setIsloading] = useState(false)
 
   const getNextNewList = async (page) => {
     try {
-      await props.getNewR18MangaList(parseInt(page) + 1, () => { })
-    } catch { }
+      await props.getNewR18MangaList(parseInt(page) + 1, () => {})
+    } catch {}
   }
   const getNewList = async (page) => {
     if (_.isEmpty(data[page])) {
@@ -46,7 +47,7 @@ function Index({ rankData, data, user, ...props }) {
         <meta property="og:image" content="https://yurineko.moe/icons/icon-144.png" />
       </Helmet>
       <ScrollToTop />
-      <Banner url={process.env.BANNER_R18} />
+      <Banner url={imgLink(process.env.NEXT_PUBLIC_BANNER_R18)} />
       <div className="mb-3">
         <div className="container mx-auto xl:px-40">
           <div className="px-1 py-3">

@@ -155,7 +155,7 @@ function Menu({ user, ...props }) {
             <Divider className="my-2" />
             <Link href={`/team/${user.team.url || user.team.id}`}>
               <li className="text-xl font-semibold my-1 cursor-pointer hover:bg-gray-100 p-1 hover:text-pink">
-              <i class="fas fa-pager"></i> <span>{user.team.name}</span>
+                <i class="fas fa-pager"></i> <span>{user.team.name}</span>
               </li>
             </Link>
             <a target="_blank" href="https://admin.yurineko.moe" rel="noreferrer">

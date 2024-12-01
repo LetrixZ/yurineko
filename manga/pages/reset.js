@@ -44,7 +44,6 @@ function Reset() {
       <Helmet>
         <title>Quên mật khẩu</title>
         <meta property="og:image" content="https://yurineko.moe/icons/icon-144.png" />
-
       </Helmet>
       <PageLoading isLoading={isLoading} />
       <div className="container mx-auto xl:px-40 mt-4">
@@ -69,21 +68,11 @@ function Reset() {
                 {/* <p className="text-red-500 border-l-2 border-red-500 px-2 py-1 leading-none">
                   Vui lòng nhập email của bạn
                 </p> */}
-                <FormWithCaptcha
-                  onSubmitCapture={handleSubmit}
-                  action={
-                    <button
-                      htmlType="submit"
-                      className=" bg-pink w-full block p-2 uppercase text-xl font-semibold text-white rounded flex items-center justify-center"
-                    >
-                      Xác nhận
-                    </button>
-                  }
-                >
+                <Form onSubmitCapture={handleSubmit}>
                   <Form.Item
                     name="password"
                     minLength="6"
-                    title='Tối thiểu tám ký tự, ít nhất một chữ cái, một số, một ký tự đặc biệt'
+                    title="Tối thiểu tám ký tự, ít nhất một chữ cái, một số, một ký tự đặc biệt"
                   >
                     <div>
                       <p className="text-gray text-md font-semibold">Mật khẩu</p>
@@ -92,7 +81,7 @@ function Reset() {
                         required
                         placeholder="Nhập mật khẩu"
                         minLength="6"
-                        title='Tối thiểu tám ký tự, ít nhất một chữ cái, một số, một ký tự đặc biệt'
+                        title="Tối thiểu tám ký tự, ít nhất một chữ cái, một số, một ký tự đặc biệt"
                         className="my-2 p-2 rounded focus:border-pink hover:border-pink focus:shadow-none"
                         onChange={(e) => setPassword(e.target.value)}
                       />
@@ -101,7 +90,7 @@ function Reset() {
                   <Form.Item
                     name="re_password"
                     minLength="6"
-                    title='Tối thiểu tám ký tự, ít nhất một chữ cái, một số, một ký tự đặc biệt'
+                    title="Tối thiểu tám ký tự, ít nhất một chữ cái, một số, một ký tự đặc biệt"
                   >
                     <div>
                       <p className="text-gray text-md font-semibold">Xác nhận</p>
@@ -111,13 +100,20 @@ function Reset() {
                         required
                         placeholder="Xác nhận mật khẩu"
                         minLength="6"
-                        title='Tối thiểu tám ký tự, ít nhất một chữ cái, một số, một ký tự đặc biệt'
+                        title="Tối thiểu tám ký tự, ít nhất một chữ cái, một số, một ký tự đặc biệt"
                         className="my-2 p-2 rounded focus:border-pink hover:border-pink focus:shadow-none"
                         onChange={(e) => setRepass(e.target.value)}
                       />
                     </div>
                   </Form.Item>
-                </FormWithCaptcha>
+
+                  <button
+                    htmlType="submit"
+                    className=" bg-pink w-full block p-2 uppercase text-xl font-semibold text-white rounded flex items-center justify-center"
+                  >
+                    Xác nhận
+                  </button>
+                </Form>
               </div>
             </div>
           </Col>

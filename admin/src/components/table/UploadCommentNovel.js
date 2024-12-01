@@ -1,10 +1,10 @@
-import React, { useMemo, useState } from 'react'
-import { Table, Tag, Space, Select, Input, Button } from 'antd'
-import { PlusOutlined } from '@ant-design/icons'
-import { connect } from 'react-redux'
-import { banUser } from '../../redux/actions'
+import React, { useMemo, useState } from "react";
+import { Table, Tag, Space, Select, Input, Button } from "antd";
+import { PlusOutlined } from "@ant-design/icons";
+import { connect } from "react-redux";
+import { banUser } from "../../redux/actions";
 
-const { Search } = Input
+const { Search } = Input;
 
 function mapFromResultToData(result) {
   return result.map((item) => ({
@@ -16,7 +16,7 @@ function mapFromResultToData(result) {
     createAt: item.createAt,
     userID: item.userID,
     ...item,
-  }))
+  }));
 }
 
 function AdminOriginal({ data, handleChangePage, handleDelete, ...props }) {
@@ -25,29 +25,31 @@ function AdminOriginal({ data, handleChangePage, handleDelete, ...props }) {
     if (text.length > 0) {
       setSearchData(
         allData.filter((item) =>
-          String(item.otherName).toLocaleLowerCase().includes(text.toLocaleLowerCase())
-        )
-      )
-    } else setSearchData([])
-  }
-  const [allData, setData] = useState([])
-  const [searchData, setSearchData] = useState([])
+          String(item.otherName)
+            .toLocaleLowerCase()
+            .includes(text.toLocaleLowerCase()),
+        ),
+      );
+    } else setSearchData([]);
+  };
+  const [allData, setData] = useState([]);
+  const [searchData, setSearchData] = useState([]);
 
   useMemo(() => {
-    setData(mapFromResultToData(data.result))
-  }, [data])
+    setData(mapFromResultToData(data.result));
+  }, [data]);
 
   const columns = [
     {
-      title: 'Tên User',
-      dataIndex: 'name',
-      key: 'name',
+      title: "Tên User",
+      dataIndex: "name",
+      key: "name",
       render: (text) => <a>{text}</a>,
     },
     {
-      title: 'Tên Manga',
-      dataIndex: 'mangaName',
-      key: 'mangaName',
+      title: "Tên Manga",
+      dataIndex: "mangaName",
+      key: "mangaName",
       render: (text, item) => {
         return (
           <a
@@ -57,33 +59,37 @@ function AdminOriginal({ data, handleChangePage, handleDelete, ...props }) {
               String(
                 item.chapterID == 0
                   ? `/novel/${item.mangaID}`
-                  : `/read/${item.chapterID}`
+                  : `/read/${item.chapterID}`,
               )
             }
           >
             {text}
           </a>
-        )
+        );
       },
     },
     {
-      title: 'Nội Dung',
-      dataIndex: 'detail',
-      key: 'detail',
+      title: "Nội Dung",
+      dataIndex: "detail",
+      key: "detail",
       render: (text) => <p>{text}</p>,
     },
     {
-      title: 'Ngày Tạo',
-      dataIndex: 'createAt',
-      key: 'createAt',
+      title: "Ngày Tạo",
+      dataIndex: "createAt",
+      key: "createAt",
       render: (time) => {
-        let date = new Date(time)
+        let date = new Date(time);
         return (
-          <span>{date.toLocaleDateString('vi-VN') + ' ' + date.toLocaleTimeString('vi-VN')}</span>
-        )
+          <span>
+            {date.toLocaleDateString("vi-VN") +
+              " " +
+              date.toLocaleTimeString("vi-VN")}
+          </span>
+        );
       },
     },
-  ]
+  ];
 
   return (
     <div>
@@ -92,14 +98,18 @@ function AdminOriginal({ data, handleChangePage, handleDelete, ...props }) {
         columns={columns}
         dataSource={searchData.length > 0 ? searchData : allData}
         onChange={(pagi) => handleChangePage(pagi)}
-        pagination={{ pageSize: 20, total: data.resultCount, showSizeChanger: false }}
+        pagination={{
+          pageSize: 20,
+          total: data.resultCount,
+          showSizeChanger: false,
+        }}
       />
     </div>
-  )
+  );
 }
 
 const mapDispatchToProps = {
   banUser,
-}
+};
 
-export default connect(null, mapDispatchToProps)(AdminOriginal)
+export default connect(null, mapDispatchToProps)(AdminOriginal);

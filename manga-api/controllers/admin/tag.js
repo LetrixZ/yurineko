@@ -16,7 +16,7 @@ const listTag = AsyncCatch(async (req, res, next) => {
   //logic
   const result = await db.queryPlaceholdersAsync(
     "SELECT * FROM tag ORDER BY id DESC LIMIT ?, ?",
-    [SKIP, PAGE_SIZE]
+    [SKIP, PAGE_SIZE],
   );
 
   // for(const key in result){
@@ -30,15 +30,15 @@ const listTag = AsyncCatch(async (req, res, next) => {
       const id = e.id;
       const mangaCount = await db.queryPlaceholdersAsync(
         "SELECT COUNT(1) AS mangaCount FROM manga_tag WHERE tagID = ?",
-        [id]
+        [id],
       );
       e.mangaCount = mangaCount[0].mangaCount;
-    })
+    }),
   );
 
   // count rows
   const resultCount = await db.queryPlaceholdersAsync(
-    "SELECT COUNT(1) AS resultCount FROM tag"
+    "SELECT COUNT(1) AS resultCount FROM tag",
   );
 
   // send result
@@ -51,18 +51,18 @@ const listTag = AsyncCatch(async (req, res, next) => {
 const addTag = AsyncCatch(async (req, res, next) => {
   const { name, url, description } = validator(
     tagValidator(["name", "url", "description"]),
-    req.body
+    req.body,
   );
 
   const checkUrl = await db.queryPlaceholdersAsync(
     "SELECT * FROM tag WHERE url = ?",
-    [url]
+    [url],
   );
   if (checkUrl.length != 0) throw new BadRequest("URL vừa nhập đã bị trùng!");
 
   await db.queryPlaceholdersAsync(
     "INSERT INTO tag (url, name, description) VALUES (?, ?, ?)",
-    [url, name, description]
+    [url, name, description],
   );
   res.send("Success!");
 });
@@ -71,7 +71,7 @@ const editTag = AsyncCatch(async (req, res, next) => {
   const { id } = validator(tagValidator(["id"]), req.params);
   const currentTag = await db.queryPlaceholdersAsync(
     "SELECT name, description, url FROM tag WHERE id = ?",
-    [id]
+    [id],
   );
   if (currentTag.length === 0) throw new BadRequest("Tag không tồn tại!");
 
@@ -81,19 +81,19 @@ const editTag = AsyncCatch(async (req, res, next) => {
   body.url = body.url || currentTag.url;
   const { name, url, description } = validator(
     tagValidator(["name", "url", "description"]),
-    body
+    body,
   );
 
   const checkUrl = await db.queryPlaceholdersAsync(
     "SELECT id FROM tag WHERE url = ?",
-    [url]
+    [url],
   );
   if (checkUrl.length > 1 || (checkUrl.length === 1 && checkUrl[0].id !== id))
     throw new BadRequest("Url đã bị trùng!");
 
   await db.queryPlaceholdersAsync(
     "UPDATE tag SET url = ?, name = ?, description = ? WHERE id = ?",
-    [url, name, description, id]
+    [url, name, description, id],
   );
 
   res.send("Success!");
@@ -114,8 +114,11 @@ const deleteTag = AsyncCatch(async (req, res, next) => {
 });
 
 const findTag = AsyncCatch(async (req, res, next) => {
-  const query = req.query.query.concat('%') ?? "";
-  const result = await db.queryPlaceholdersAsync("SELECT t.*, COUNT(mt.mangaID) mangaCount FROM tag t LEFT JOIN manga_tag mt ON mt.tagID = t.id WHERE name LIKE ? GROUP BY t.id", [query]);
+  const query = req.query.query.concat("%") ?? "";
+  const result = await db.queryPlaceholdersAsync(
+    "SELECT t.*, COUNT(mt.mangaID) mangaCount FROM tag t LEFT JOIN manga_tag mt ON mt.tagID = t.id WHERE name LIKE ? GROUP BY t.id",
+    [query],
+  );
   res.send(result);
 });
 

@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start -p $PORT",
+    "start": "PORT=3001 next start",
     "deploy": "yarn run build && pm2 start ecosystem.config.js --only yurineko-ln-client"
   },
   "dependencies": {
@@ -48,6 +48,7 @@
     "redux-actions": "^2.6.5",
     "redux-persist": "^6.0.0",
     "redux-thunk": "^2.3.0",
+    "serve": "^14.2.4",
     "slick-carousel": "^1.8.1",
     "tailwindcss": "^2.0.2",
     "web-push": "^3.4.4"

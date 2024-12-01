@@ -10,7 +10,9 @@ export default function MyFooter() {
       <div className="flex flex-col justify-center items-center">
         <img src="/img/logo-footer.png" alt="logo" className="w-48" />
         <p className="text-white">Project Yurineko ver 2.0</p>
-        <p className="text-white">© Copyright {currentDate.getFullYear()} Yunene - <a href="/policy">Privacy Policy</a></p>
+        <p className="text-white">
+          © Copyright {currentDate.getFullYear()} Yunene - <a href="/policy">Privacy Policy</a>
+        </p>
         <p className="text-white">Email: info@yurineko.net</p>
       </div>
     </Footer>

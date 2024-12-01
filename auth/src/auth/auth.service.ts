@@ -3,14 +3,12 @@ import { JwtService } from '@nestjs/jwt';
 
 @Injectable()
 export class AuthService {
-  constructor(
-    private readonly jwtService: JwtService
-  ) { }
+  constructor(private readonly jwtService: JwtService) {}
 
   async verify(token: string) {
     try {
       return this.jwtService.verify(token);
-    } catch (error) { 
+    } catch (error) {
       // console.error(error);
       /**
        * Often, the error is: Invalid token :)

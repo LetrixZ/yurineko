@@ -11,8 +11,18 @@ html,
 body {
   padding: 0;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
-    Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    Segoe UI,
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    Fira Sans,
+    Droid Sans,
+    Helvetica Neue,
+    sans-serif;
 }
 
 a {
@@ -65,28 +75,28 @@ button:focus {
   margin: 0 auto;
 }
 
-#editorjs h1{
+#editorjs h1 {
   font-size: 1.5rem;
   font-weight: bold;
 }
-#editorjs h2{
+#editorjs h2 {
   font-size: 1.3rem;
   font-weight: bold;
 }
-#editorjs h3{
+#editorjs h3 {
   font-size: 1.1rem;
   font-weight: bold;
 }
-#editorjs h4{
+#editorjs h4 {
   font-size: 1rem;
   font-weight: bold;
 }
-#editorjs h5{
+#editorjs h5 {
   font-size: 0.9rem;
   font-weight: bold;
 }
 
-#editorjs h6{
+#editorjs h6 {
   font-size: 0.8rem;
   font-weight: bold;
 }
@@ -107,14 +117,14 @@ button:focus {
   max-width: 100% !important; /* example value, adjust for your own use case */
 }
 
-.align-center{
+.align-center {
   text-align: center;
 }
 
-.align-left{
+.align-left {
   text-align: left;
 }
 
-.align-right{
+.align-right {
   text-align: right;
 }

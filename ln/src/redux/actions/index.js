@@ -205,5 +205,3 @@ export const getNewR18MangaList = (page, callback) => {
       .catch((err) => dispatch(handleErr(err)))
   }
 }
-
-

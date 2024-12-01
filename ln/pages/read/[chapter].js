@@ -95,7 +95,9 @@ function Read(props) {
 
   const changeChapter = (e) => {
     if (e.target) {
-      window.location.replace(lightnovelReadLink({ mangaID: lightnovelInfo.id, chapterID: e.target.value }))
+      window.location.replace(
+        lightnovelReadLink({ mangaID: lightnovelInfo.id, chapterID: e.target.value })
+      )
     } else {
       window.location.replace(lightnovelReadLink({ mangaID: lightnovelInfo.id, chapterID: e }))
     }
@@ -411,7 +413,7 @@ Read.getInitialProps = async (ctx) => {
       const header = user ? { Authorization: `Bearer ${user.token}` } : {}
       const res = await axios({
         method: 'get',
-        url: `${process.env.BASE_URL_LN}/chapter/${chapter}`,
+        url: `${process.env.NEXT_PUBLIC_LN_API_URL}/chapter/${chapter}`,
         headers: header,
       })
       return { chapterData: res.data }

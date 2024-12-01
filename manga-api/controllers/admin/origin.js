@@ -16,7 +16,7 @@ const listOrigin = AsyncCatch(async (req, res, next) => {
   //logic
   const result = await db.queryPlaceholdersAsync(
     "SELECT * FROM origin ORDER BY id DESC LIMIT ?, ?",
-    [SKIP, PAGE_SIZE]
+    [SKIP, PAGE_SIZE],
   );
 
   // for(const key in result){
@@ -30,15 +30,15 @@ const listOrigin = AsyncCatch(async (req, res, next) => {
       const id = e.id;
       const mangaCount = await db.queryPlaceholdersAsync(
         "SELECT COUNT(*) AS mangaCount FROM manga_origin WHERE originID = ?",
-        [id]
+        [id],
       );
       e.mangaCount = mangaCount[0].mangaCount;
-    })
+    }),
   );
 
   // count rows
   const resultCount = await db.queryPlaceholdersAsync(
-    "SELECT COUNT(id) AS resultCount FROM origin"
+    "SELECT COUNT(id) AS resultCount FROM origin",
   );
 
   // send result
@@ -51,18 +51,18 @@ const listOrigin = AsyncCatch(async (req, res, next) => {
 const addOrigin = AsyncCatch(async (req, res, next) => {
   const { name, url, description } = validator(
     originValidator(["name", "url", "description"]),
-    req.body
+    req.body,
   );
 
   const checkUrl = await db.queryPlaceholdersAsync(
     "SELECT * FROM origin WHERE url = ?",
-    [url]
+    [url],
   );
   if (checkUrl.length != 0) throw new BadRequest("URL vừa nhập đã bị trùng!");
 
   await db.queryPlaceholdersAsync(
     "INSERT INTO origin (url, name, description) VALUES (?, ?, ?)",
-    [url, name, description]
+    [url, name, description],
   );
   res.send("Success!");
 });
@@ -71,7 +71,7 @@ const editOrigin = AsyncCatch(async (req, res, next) => {
   const { id } = validator(originValidator(["id"]), req.params);
   const currentOrigin = await db.queryPlaceholdersAsync(
     "SELECT name, description, url FROM origin WHERE id = ?",
-    [id]
+    [id],
   );
   if (currentOrigin.length === 0)
     throw new BadRequest("Truyện gốc không tồn tại!");
@@ -82,19 +82,19 @@ const editOrigin = AsyncCatch(async (req, res, next) => {
   body.url = body.url || currentOrigin[0].url;
   const { name, url, description } = validator(
     originValidator(["name", "url", "description"]),
-    body
+    body,
   );
 
   const checkUrl = await db.queryPlaceholdersAsync(
     "SELECT id FROM team WHERE url = ?",
-    [url]
+    [url],
   );
   if (checkUrl.length > 1 || (checkUrl.length === 1 && checkUrl[0].id !== id))
     throw new BadRequest("Url đã bị trùng!");
 
   await db.queryPlaceholdersAsync(
     "UPDATE origin SET url = ?, name = ?, description = ? WHERE id = ?",
-    [url, name, description, id]
+    [url, name, description, id],
   );
 
   res.send("Success!");
@@ -105,11 +105,11 @@ const deleteOrigin = AsyncCatch(async (req, res, next) => {
 
   const checkFK = await db.queryPlaceholdersAsync(
     "SELECT COUNT(*) as originCount FROM manga_origin WHERE originID = ?",
-    [id]
+    [id],
   );
   if (checkFK[0].originCount !== 0)
     throw new BadRequest(
-      "Không thể xoá truyện gốc đang liên kết đến Doujin khác!"
+      "Không thể xoá truyện gốc đang liên kết đến Doujin khác!",
     );
 
   const query = deleteQueryHelper("origin");
@@ -124,8 +124,11 @@ const deleteOrigin = AsyncCatch(async (req, res, next) => {
 });
 
 const findOrigin = AsyncCatch(async (req, res, next) => {
-  const query = req.query.query.concat('%') ?? "";
-  const result = await db.queryPlaceholdersAsync("SELECT o.*, COUNT(mo.mangaID) mangaCount FROM origin o LEFT JOIN manga_origin mo ON mo.originID = o.id WHERE name LIKE ? GROUP BY o.id", [query]);
+  const query = req.query.query.concat("%") ?? "";
+  const result = await db.queryPlaceholdersAsync(
+    "SELECT o.*, COUNT(mo.mangaID) mangaCount FROM origin o LEFT JOIN manga_origin mo ON mo.originID = o.id WHERE name LIKE ? GROUP BY o.id",
+    [query],
+  );
   res.send(result);
 });
 
@@ -134,5 +137,5 @@ module.exports = {
   list: listOrigin,
   edit: editOrigin,
   delete: deleteOrigin,
-  find: findOrigin
+  find: findOrigin,
 };

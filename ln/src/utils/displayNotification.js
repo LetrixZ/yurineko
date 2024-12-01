@@ -1,5 +1,5 @@
-export default function displayNotification() { 
-    //check devices suport to each type of notification
+export default function displayNotification() {
+  //check devices suport to each type of notification
   if (Notification.permission == 'granted') {
     navigator.serviceWorker.getRegistration().then(function (reg) {
       var options = {

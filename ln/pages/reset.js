@@ -46,7 +46,6 @@ function Reset() {
       <Helmet>
         <title>Quên mật khẩu</title>
         <meta property="og:image" content="https://yurineko.moe/icons/icon-144.png" />
-
       </Helmet>
       <PageLoading isLoading={isLoading} />
       <div className="container mx-auto xl:px-40 mt-4">
@@ -85,7 +84,7 @@ function Reset() {
                   <Form.Item
                     name="password"
                     minLength="6"
-                    title='Tối thiểu tám ký tự, ít nhất một chữ cái, một số, một ký tự đặc biệt'
+                    title="Tối thiểu tám ký tự, ít nhất một chữ cái, một số, một ký tự đặc biệt"
                   >
                     <div>
                       <p className="text-gray text-md font-semibold">Mật khẩu</p>
@@ -94,7 +93,7 @@ function Reset() {
                         required
                         placeholder="Nhập mật khẩu"
                         minLength="6"
-                        title='Tối thiểu tám ký tự, ít nhất một chữ cái, một số, một ký tự đặc biệt'
+                        title="Tối thiểu tám ký tự, ít nhất một chữ cái, một số, một ký tự đặc biệt"
                         className="my-2 p-2 rounded focus:border-pink hover:border-pink focus:shadow-none"
                         onChange={(e) => setPassword(e.target.value)}
                       />
@@ -103,7 +102,7 @@ function Reset() {
                   <Form.Item
                     name="re_password"
                     minLength="6"
-                    title='Tối thiểu tám ký tự, ít nhất một chữ cái, một số, một ký tự đặc biệt'
+                    title="Tối thiểu tám ký tự, ít nhất một chữ cái, một số, một ký tự đặc biệt"
                   >
                     <div>
                       <p className="text-gray text-md font-semibold">Xác nhận</p>
@@ -113,7 +112,7 @@ function Reset() {
                         required
                         placeholder="Xác nhận mật khẩu"
                         minLength="6"
-                        title='Tối thiểu tám ký tự, ít nhất một chữ cái, một số, một ký tự đặc biệt'
+                        title="Tối thiểu tám ký tự, ít nhất một chữ cái, một số, một ký tự đặc biệt"
                         className="my-2 p-2 rounded focus:border-pink hover:border-pink focus:shadow-none"
                         onChange={(e) => setRepass(e.target.value)}
                       />

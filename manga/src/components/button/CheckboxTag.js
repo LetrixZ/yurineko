@@ -5,7 +5,7 @@ export default function CheckboxTag({ defaultStatus = 0, item, handlePickTag }) 
   const [status, setStatus] = useState(defaultStatus)
 
   const handleClick = () => {
-    setStatus(status == 0 ? 1 : status == 1 ? 2 : 0);
+    setStatus(status == 0 ? 1 : status == 1 ? 2 : 0)
     handlePickTag(item.id, status == 0 ? 1 : status == 1 ? 2 : 0)
   }
   return (

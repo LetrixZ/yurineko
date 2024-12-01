@@ -4,6 +4,7 @@ import CheckboxTag from '@/components/button/CheckboxTag'
 import MangaSection from '@/components/section/MangaSection'
 import LayoutHome from '@/layouts/Home'
 import handleErrorApi from '@/utils/handleErrorApi'
+import imgLink from '@/utils/imgLink'
 import { Form, Input, Tabs, Row, Col, Select, Checkbox, Button } from 'antd'
 import { advSearch, getTag } from 'api/general'
 import _ from 'lodash'
@@ -84,34 +85,34 @@ export default function advanced() {
 
   const getNewList = async (page) => {
     // if (_.isEmpty(data[page])) {
-      setIsloading(true)
-      try {
-        const selectStr = Array.from(selectList)
-          .map((item) => item.toString())
-          .join(',')
-        const exceptStr = Array.from(exceptList)
-          .map((item) => item.toString())
-          .join(',')
+    setIsloading(true)
+    try {
+      const selectStr = Array.from(selectList)
+        .map((item) => item.toString())
+        .join(',')
+      const exceptStr = Array.from(exceptList)
+        .map((item) => item.toString())
+        .join(',')
 
-        const res = await advSearch({
-          genre: selectStr,
-          notGenre: exceptStr,
-          status: status,
-          minChapter: numChapter,
-          sort: sort,
-          page: page,
-        })
-        const { resultCount } = res
+      const res = await advSearch({
+        genre: selectStr,
+        notGenre: exceptStr,
+        status: status,
+        minChapter: numChapter,
+        sort: sort,
+        page: page,
+      })
+      const { resultCount } = res
 
-        setData({
-          ...data,
-          resultCount,
-          [page]: { ...res },
-        })
-        setIsloading(false)
-      } catch {
-        setIsloading(false)
-      }
+      setData({
+        ...data,
+        resultCount,
+        [page]: { ...res },
+      })
+      setIsloading(false)
+    } catch {
+      setIsloading(false)
+    }
     // }
     // if (_.isEmpty(data[parseInt(page) + 1])) {
     //   getNextNewList(page)
@@ -125,7 +126,7 @@ export default function advanced() {
         <title>Tìm kiếm nâng cao</title>
         <meta property="og:image" content="https://yurineko.moe/icons/icon-144.png" />
       </Helmet>
-      <Banner url={process.env.BANNER_HOMEPAGE} />
+      <Banner url={imgLink(process.env.NEXT_PUBLIC_BANNER_HOMEPAGE)} />
       <h2 className="text-center text-4xl text-pink font-semibold mt-4 dark:text-dark-text">
         Tìm kiếm nâng cao
       </h2>

@@ -5,11 +5,7 @@ export function AdminTag() {
     // <span className="select-none p-2 px-2  mr-1 inline-block leading-none font-semibold rounded bg-blue text-white">
     //   Admin
     // </span>
-    <img
-      className="mr-1 w-16 inline"
-      src="/img/admin-icon.png"
-      alt="admin"
-    />
+    <img className="mr-1 w-16 inline" src="/img/admin-icon.png" alt="admin" />
   )
 }
 
@@ -41,8 +37,10 @@ export function PremiumTag() {
     //   P
     // </span>
     <img
-    style={{ width: '1.2rem' }}
-    
-    className="mr-1 inline" src="/img/premium-icon.png" alt="premium" />
+      style={{ width: '1.2rem' }}
+      className="mr-1 inline"
+      src="/img/premium-icon.png"
+      alt="premium"
+    />
   )
 }

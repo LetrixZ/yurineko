@@ -16,7 +16,7 @@ const vapidKeys = {
 webpush.setVapidDetails(
   "mailto:yurineko20tr@gmail.com",
   vapidKeys.publicKey,
-  vapidKeys.privateKey
+  vapidKeys.privateKey,
 );
 
 module.exports = webpush;

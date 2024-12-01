@@ -12,7 +12,7 @@ async function bootstrap() {
 
   const configService = app.get(ConfigService);
 
-  const microserviceGRPC: INestMicroservice = app.connectMicroservice<MicroserviceOptions>({
+  app.connectMicroservice<MicroserviceOptions>({
     transport: Transport.GRPC,
     options: {
       url: '0.0.0.0:50056',
@@ -24,21 +24,19 @@ async function bootstrap() {
   const rabbitMQUrl = configService.getOrThrow('RABBITMQ_URL');
   const rabbitMQQueueName = configService.getOrThrow('RABBITMQ_QUEUE_NAME');
 
-  const microserviceRabbitMq: INestMicroservice = app.connectMicroservice<MicroserviceOptions>({
+  app.connectMicroservice<MicroserviceOptions>({
     transport: Transport.RMQ,
     options: {
       urls: [rabbitMQUrl],
       queue: rabbitMQQueueName,
       queueOptions: {
-        durable: true
+        durable: true,
       },
     },
   });
 
-  app.useGlobalFilters(new HttpExceptionFilter())
+  app.useGlobalFilters(new HttpExceptionFilter());
 
   await app.startAllMicroservices();
-
-  process.send('ready');
 }
 bootstrap();

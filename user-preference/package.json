@@ -21,7 +21,7 @@
     "test:e2e": "jest --config ./test/jest-e2e.json",
     "proto:install": "yarn add --dev git+ssh://git@github.com:Yurineko-Service/yurineko-microservice-proto.git#main",
     "proto:user-preference": "protoc --plugin=node_modules/.bin/protoc-gen-ts_proto.cmd -I=./node_modules/yurineko-microservice-proto/proto --ts_proto_out=src/user-preference/ node_modules/yurineko-microservice-proto/proto/user-preference.proto --ts_proto_opt=nestJs=true --ts_proto_opt=fileSuffix=.pb",
-    "proto": "yarn proto:install && yarn proto:user-preference"
+    "proto": "yarn proto:user-preference"
   },
   "dependencies": {
     "@grpc/grpc-js": "^1.7.3",
@@ -63,7 +63,7 @@
     "ts-proto": "^1.132.1",
     "tsconfig-paths": "4.1.0",
     "typescript": "^4.9.3",
-    "yurineko-microservice-proto": "git+ssh://git@github.com:Yurineko-Service/yurineko-microservice-proto.git#main"
+    "yurineko-microservice-proto": "file:../packages/yurineko-microservice-proto"
   },
   "jest": {
     "moduleFileExtensions": [

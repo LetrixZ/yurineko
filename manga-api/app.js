@@ -4,42 +4,36 @@ var cookieParser = require("cookie-parser");
 var logger = require("morgan");
 const cors = require("cors");
 const helmet = require("helmet");
-const schedule = require('node-schedule');
+const schedule = require("node-schedule");
 var indexRouter = require("./routes/");
 const { handleError } = require("./helpers/utilities");
 const reset = require("./helpers/reset");
 const authMiddleware = require("./middlewares/auth");
+const dotenv = require("dotenv");
+
+dotenv.config();
 
 var app = express();
 
 // 3 A.M every day
-const dailyJob = schedule.scheduleJob('0 3 * * *', async (fireDate) => {
+const dailyJob = schedule.scheduleJob("0 3 * * *", async (fireDate) => {
   await reset.daily();
 });
 
 // 3 A.M day 1 every week
-const weeklyJob = schedule.scheduleJob('0 3 * * 1', async (fireDate) => {
+const weeklyJob = schedule.scheduleJob("0 3 * * 1", async (fireDate) => {
   await reset.weekly();
 });
 
 // 3 A.M day 1 every month
-const monthlyJob = schedule.scheduleJob('0 3 1 * *', async (fireDate) => {
+const monthlyJob = schedule.scheduleJob("0 3 1 * *", async (fireDate) => {
   await reset.monthly();
 });
-
 
 // view engine setup
 // app.set('views', path.join(__dirname, 'views'));
 // // app.set('view engine', 'jade');
-var allowlist = [
-  "https://yurineko.moe",
-  "https://admin.yurineko.moe",
-  "https://www.yurineko.moe",
-  "https://ln.yurineko.moe",
-  "http://localhost:3000",
-  "http://103.48.194.108:3003",
-  "http://103.48.194.108:3004"
-];
+var allowlist = process.env.ALLOW_ORIGIN.split(",").map((s) => s.trim());
 
 app.use(function (req, res, next) {
   // Website you wish to allow to connect
@@ -47,17 +41,17 @@ app.use(function (req, res, next) {
   // if (allowlist.includes(origin)) {
   //   res.setHeader("Access-Control-Allow-Origin", origin);
   // }
-    res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Origin", "*");
   // Request methods you wish to allow
   res.setHeader(
     "Access-Control-Allow-Methods",
-    "GET, POST, OPTIONS, PUT, PATCH, DELETE"
+    "GET, POST, OPTIONS, PUT, PATCH, DELETE",
   );
 
   // Request headers you wish to allow
   res.setHeader(
     "Access-Control-Allow-Headers",
-    "X-Requested-With,content-type"
+    "X-Requested-With,content-type",
   );
 
   // Set to true if you need the website to include cookies in the requests sent
@@ -83,7 +77,7 @@ app.use(helmet());
 app.use(logger("dev"));
 app.use(express.json({ limit: "50mb" }));
 app.use(
-  express.urlencoded({ limit: "50mb", extended: true, parameterLimit: 50000 })
+  express.urlencoded({ limit: "50mb", extended: true, parameterLimit: 50000 }),
 );
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, "public")));

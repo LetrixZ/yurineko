@@ -10,7 +10,7 @@ import { linkParser, readLinkParser } from '@/utils/generateLink'
 import parseListColor from '@/utils/parseListColor'
 import parseListText from '@/utils/parseListText'
 
-export default function MangaBoxList({ manga, list = null, type="lightnovel" }) {
+export default function MangaBoxList({ manga, list = null, type = 'lightnovel' }) {
   return (
     <div className="h-full rounded dark:border-dark-white p-3 overflow-hidden flex dark:bg-dark-gray-light manga-list-box mb-2 mx-1 md:mx-0">
       <div className="w-1/4">
@@ -34,7 +34,7 @@ export default function MangaBoxList({ manga, list = null, type="lightnovel" }) 
         </Link>
       </div>
       <div className="pl-2 w-3/4">
-        <a target="_blank" href={linkParser(type, manga.id)}  rel="noreferrer">
+        <a target="_blank" href={linkParser(type, manga.id)} rel="noreferrer">
           <p className="dark:text-dark-text hover:text-pink cursor-pointer manga-list-box__name">
             {manga.originalName}
           </p>

@@ -12,20 +12,34 @@ const router = express.Router();
 const commentUploadMiddleware = upload.single('image');
 
 router
-    .route('/')
-    .get(validate(commentValidation.get), commentController.get)
-    .post(rateLimiter.shortSingleTimeLimiter, userMiddleware, commentUploadMiddleware, validate(commentValidation.create), commentController.create)
+  .route('/')
+  .get(validate(commentValidation.get), commentController.get)
+  .post(
+    rateLimiter.shortSingleTimeLimiter,
+    userMiddleware,
+    commentUploadMiddleware,
+    validate(commentValidation.create),
+    commentController.create
+  );
 
 router.get('/all', uploaderMiddleware, validate(queryValidation.queryWithOnlyPagination), commentController.getAll);
 
-router
-    .route('/:id')
-    .delete(uploaderMiddleware, validate(commentValidation.delete), commentController.delete)
+router.route('/:id').delete(uploaderMiddleware, validate(commentValidation.delete), commentController.delete);
 
-router
-    .post('/:id/like', rateLimiter.shortSingleTimeLimiter, userMiddleware, validate(queryValidation.queryWithOnlyParamId), commentController.like);
-router
-    .delete('/:id/unlike', rateLimiter.shortSingleTimeLimiter, userMiddleware, validate(queryValidation.queryWithOnlyParamId), commentController.unlike);
+router.post(
+  '/:id/like',
+  rateLimiter.shortSingleTimeLimiter,
+  userMiddleware,
+  validate(queryValidation.queryWithOnlyParamId),
+  commentController.like
+);
+router.delete(
+  '/:id/unlike',
+  rateLimiter.shortSingleTimeLimiter,
+  userMiddleware,
+  validate(queryValidation.queryWithOnlyParamId),
+  commentController.unlike
+);
 
 /**
  * @swagger
@@ -112,6 +126,6 @@ router
  *         name: id
  *         schema:
  *           type: integer
- * 
+ *
  */
 module.exports = router;

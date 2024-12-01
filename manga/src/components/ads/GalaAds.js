@@ -6,7 +6,12 @@ export function GalaFloatingButtonAds() {
   return (
     <Helmet>
       {!auth || !auth.token || (auth.role == 1 && auth.isPremium == false) ? (
-        <script data-cfasync="false" async type="text/javascript" src="//pyxiscablese.com/tKvzAfWbypvYxzvh/56936"></script>
+        <script
+          data-cfasync="false"
+          async
+          type="text/javascript"
+          src="//pyxiscablese.com/tKvzAfWbypvYxzvh/56936"
+        ></script>
       ) : (
         ''
       )}

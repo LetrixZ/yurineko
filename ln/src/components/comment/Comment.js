@@ -58,7 +58,7 @@ export default function Comment({ mangaID, chapterID }) {
 
   const onDeleteComment = async (id) => {
     try {
-      if (confirm("Bạn muốn xóa comment này?") == true) {
+      if (confirm('Bạn muốn xóa comment này?') == true) {
         deleteComment(id).then((res) => {
           let indexOfComment = data.result.findIndex((item) => item.id == id)
           if (indexOfComment > -1) {

@@ -1,10 +1,5 @@
-const LIST_ENUM = [
-    "follow",
-    "list",
-    "will",
-    "stop"
-  ];
+const LIST_ENUM = ["follow", "list", "will", "stop"];
 
 module.exports = {
-    LIST_ENUM
+  LIST_ENUM,
 };

@@ -1,9 +1,9 @@
 import axios from 'axios'
 import Cookies from 'universal-cookie'
 
-export const BASE_API = process.env.BASE_API
+export const BASE_API = process.env.NEXT_PUBLIC_API_URL
 export const BASE_LN_API = 'https://api-ln.yurineko.moe'
-export const BASE_API_GATEWAY= process.env.BASE_API_GATEWAY
+export const BASE_API_GATEWAY = process.env.NEXT_PUBLIC_GATEWAY_URL
 const cookies = new Cookies()
 
 export default async function callApi({ url, method, data, option, baseUrl }) {
@@ -11,7 +11,7 @@ export default async function callApi({ url, method, data, option, baseUrl }) {
   const user = cookies.get('user')
   const token = user ? user.token : ''
 
-  const hostname = baseUrl || BASE_API;
+  const hostname = baseUrl || BASE_API
 
   return new Promise((resolve, reject) => {
     axios({
@@ -19,14 +19,13 @@ export default async function callApi({ url, method, data, option, baseUrl }) {
       url: `${hostname}${url}`,
       data,
       headers: { ...option?.headers, Authorization: `Bearer ${token}` },
-      // ...option,
     })
       .then((res) => resolve(res.data))
       .catch((err) => reject(err))
   })
 }
 
-export async function callApiGateway({ url, method, data, option}) {
+export async function callApiGateway({ url, method, data, option }) {
   const user = cookies.get('user')
   const token = user ? user.token : ''
 

@@ -12,6 +12,7 @@ import Banner from '@/components/banner/Banner'
 import GoogleAd from '@/components/ads/GGAds'
 import FrameAds from '@/components/ads/FrameAds'
 import RowAds from '@/components/ads/RowAds'
+import imgLink from '@/utils/imgLink'
 
 function Show({ ...props }) {
   const route = useRouter()
@@ -70,7 +71,7 @@ function Show({ ...props }) {
       <LayoutHome>
         <GoogleAd />
         <ScrollToTop />
-        <Banner url={process.env.BANNER_HOMEPAGE} />
+        <Banner url={imgLink(process.env.NEXT_PUBLIC_BANNER_HOMEPAGE)} />
         <RowAds top />
         <div className="container mx-auto xl:px-40 mt-2">
           {typeDetail && (
@@ -80,12 +81,12 @@ function Show({ ...props }) {
                   type == 'tag'
                     ? 'Tag'
                     : type == 'author'
-                    ? 'Author'
-                    : type == 'couple'
-                    ? 'Couple'
-                    : type == 'origin'
-                    ? 'Doujin'
-                    : ''
+                      ? 'Author'
+                      : type == 'couple'
+                        ? 'Couple'
+                        : type == 'origin'
+                          ? 'Doujin'
+                          : ''
                 } > ${typeDetail.name}`}
               </p>
               <p

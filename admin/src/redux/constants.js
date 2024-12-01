@@ -37,4 +37,4 @@ export const UPLOAD_INIT_EDITOR = "upoad_init_editor";
 export const UPLOAD_UPDATE_EDITOR = "upoad_update_editor";
 export const CREATE_NOVEL_CHAPTER = "create_novel_chapter";
 export const SAVE_NOVEL_CHAPTER = "save_novel_chapter";
-export const UPLOAD_GET_NOVELLIST = "upload_get_novellist"
+export const UPLOAD_GET_NOVELLIST = "upload_get_novellist";

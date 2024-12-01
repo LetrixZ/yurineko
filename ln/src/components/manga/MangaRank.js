@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { linkParser } from '@/utils/generateLink'
 import imgLink from '@/utils/imgLink'
 
-export default function MangaRank({ item, index, type, mangaType = "lightnovel" }) {
+export default function MangaRank({ item, index, type, mangaType = 'lightnovel' }) {
   return (
     <Link href={linkParser(mangaType, item.id)}>
       <div className="flex items-center p-1 cursor-pointer">
@@ -30,8 +30,9 @@ export default function MangaRank({ item, index, type, mangaType = "lightnovel" 
               {item.originalName}
             </p>
           </a>
-          <p className="text-base italic text-gray dark:text-dark-text">{`${type == 'view' ? 'Lượt xem' : type == 'list' ? 'Lượt list' : 'Số like'
-            }: ${item.counter}`}</p>
+          <p className="text-base italic text-gray dark:text-dark-text">{`${
+            type == 'view' ? 'Lượt xem' : type == 'list' ? 'Lượt list' : 'Số like'
+          }: ${item.counter}`}</p>
           <p className="text-base italic text-gray dark:text-dark-text">
             Tác giả/Họa sĩ:{' '}
             {item.author.length > 0

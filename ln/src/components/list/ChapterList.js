@@ -44,9 +44,7 @@ export default function ChapterList({ chapters, mangaID }) {
                 href={readLink(mangaID, item.id)}
                 className="link-chapter text-gray-darkness visited:text-gray-300 visited:bg-opacity-30 cursor-pointer mb-3 p-2 flex items-center justify-between bg-gray-100 dark:bg-dark-gray active:bg-green-700"
               >
-                <span className="text-md dark:text-dark-text font-normal clamp-1">
-                  {item.name}
-                </span>
+                <span className="text-md dark:text-dark-text font-normal clamp-1">{item.name}</span>
                 <span className="text-base text-gray dark:text-dark-text">
                   {timeFromNow(item.updateAt)}
                 </span>

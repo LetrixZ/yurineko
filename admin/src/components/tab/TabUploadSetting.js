@@ -1,6 +1,16 @@
 import useAuth from "hooks/useAuth";
-import { Button, Col, Divider, Form, Input, message, Select, Space, Upload } from "antd";
-import { MinusCircleOutlined, PlusOutlined } from '@ant-design/icons';
+import {
+  Button,
+  Col,
+  Divider,
+  Form,
+  Input,
+  message,
+  Select,
+  Space,
+  Upload,
+} from "antd";
+import { MinusCircleOutlined, PlusOutlined } from "@ant-design/icons";
 import ImgCrop from "antd-img-crop";
 import React, { Component, useEffect, useState } from "react";
 import { connect } from "react-redux";
@@ -27,11 +37,13 @@ function TabUploadSetting({ isLoading, ...props }) {
     },
     {
       name: ["social"],
-      value: [{
-        type: "",
-        link: ""
-      }]
-    }
+      value: [
+        {
+          type: "",
+          link: "",
+        },
+      ],
+    },
   ]);
 
   useEffect(async () => {
@@ -49,7 +61,7 @@ function TabUploadSetting({ isLoading, ...props }) {
         });
         setDefault(newFields);
       }
-    } catch (err) { }
+    } catch (err) {}
   }, []);
 
   const handleSubmit = async (data) => {
@@ -118,7 +130,15 @@ function TabUploadSetting({ isLoading, ...props }) {
   return (
     <div>
       <h3 className="text-center font-bold text-3xl p-3">
-        Thông tin nhóm dịch - <a target="_blank" rel="noreferrer" href={`https://yurineko.moe/team/${url}`} className="text-lg font-medium align-middle text-blue-600 hover:text-blue-600">Đến trang team</a>
+        Thông tin nhóm dịch -{" "}
+        <a
+          target="_blank"
+          rel="noreferrer"
+          href={`https://yurineko.moe/team/${url}`}
+          className="text-lg font-medium align-middle text-blue-600 hover:text-blue-600"
+        >
+          Đến trang team
+        </a>
       </h3>
       <div className="max-w-5xl mx-auto">
         <Form
@@ -148,7 +168,11 @@ function TabUploadSetting({ isLoading, ...props }) {
               >
                 <div className="w-32 h-32 border-dotted border border-blue-500 rounded-md flex items-center justify-center overflow-hidden">
                   <img
-                    src={avatar ? avatar : "https://via.placeholder.com/150.webp?text=Avatar"}
+                    src={
+                      avatar
+                        ? avatar
+                        : "https://via.placeholder.com/150.webp?text=Avatar"
+                    }
                     alt="Team avatar "
                     className="min-w-full min-h-full flex-shrink-0"
                   />
@@ -169,7 +193,11 @@ function TabUploadSetting({ isLoading, ...props }) {
               >
                 <div className="min-w-full h-32 border-dotted border border-blue-500 rounded-md flex items-center justify-center overflow-hidden">
                   <img
-                    src={cover ? cover : "https://via.placeholder.com/1350x300.webp?text=Cover"}
+                    src={
+                      cover
+                        ? cover
+                        : "https://via.placeholder.com/1350x300.webp?text=Cover"
+                    }
                     alt="Team banner "
                     className="min-w-full min-h-full flex-shrink-0"
                   />
@@ -181,26 +209,38 @@ function TabUploadSetting({ isLoading, ...props }) {
             <Form.List name="social">
               {(fields, { add, remove }) => (
                 <>
-                  {fields.map(field => (
+                  {fields.map((field) => (
                     <Space key={field.key} align="start">
-                      <Form.Item
-                        noStyle
-                        shouldUpdate
-                      >
+                      <Form.Item noStyle shouldUpdate>
                         {() => (
                           <Form.Item
                             {...field}
                             label="Loại"
-                            name={[field.name, 'type']}
-                            fieldKey={[field.fieldKey, 'type']}
-                            rules={[{ required: true, message: 'Chọn thể loại link!' }]}
+                            name={[field.name, "type"]}
+                            fieldKey={[field.fieldKey, "type"]}
+                            rules={[
+                              {
+                                required: true,
+                                message: "Chọn thể loại link!",
+                              },
+                            ]}
                           >
                             <Select style={{ width: 130 }}>
-                              <Option key="link" value="link">Custom Link</Option>
-                              <Option key="facebook" value="facebook" >Facebook</Option>
-                              <Option key="discord" value="discord" >Discord</Option>
-                              <Option key="wordpress" value="wordpress" >Wordpress</Option>
-                              <Option key="blogger" value="blogger" >Blogger</Option>
+                              <Option key="link" value="link">
+                                Custom Link
+                              </Option>
+                              <Option key="facebook" value="facebook">
+                                Facebook
+                              </Option>
+                              <Option key="discord" value="discord">
+                                Discord
+                              </Option>
+                              <Option key="wordpress" value="wordpress">
+                                Wordpress
+                              </Option>
+                              <Option key="blogger" value="blogger">
+                                Blogger
+                              </Option>
                             </Select>
                           </Form.Item>
                         )}
@@ -208,11 +248,11 @@ function TabUploadSetting({ isLoading, ...props }) {
                       <Form.Item
                         {...field}
                         label="Link"
-                        name={[field.name, 'link']}
-                        fieldKey={[field.fieldKey, 'link']}
-                        rules={[{ required: true, message: 'Link còn thiếu!' }]}
+                        name={[field.name, "link"]}
+                        fieldKey={[field.fieldKey, "link"]}
+                        rules={[{ required: true, message: "Link còn thiếu!" }]}
                       >
-                        <Input type="url" style={{ width: 300 }}/>
+                        <Input type="url" style={{ width: 300 }} />
                       </Form.Item>
 
                       <MinusCircleOutlined onClick={() => remove(field.name)} />

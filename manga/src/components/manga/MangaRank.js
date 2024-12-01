@@ -4,7 +4,7 @@ import Link from 'next/link'
 import imgLink from '@/utils/imgLink'
 import { linkParser } from '@/utils/generateLink'
 
-export default function MangaRank({ item, index, type, mangaType="manga" }) {
+export default function MangaRank({ item, index, type, mangaType = 'manga' }) {
   return (
     <Link href={linkParser(mangaType, item.id)}>
       <div className="flex items-center p-1 cursor-pointer">

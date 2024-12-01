@@ -1,17 +1,17 @@
-const LN_HOST = "https://ln.yurineko.moe";
+const LN_HOST = 'https://ln.yurineko.moe'
 
-export function linkParser(type = "manga", param) {
+export function linkParser(type = 'manga', param) {
   switch (type) {
-    case "lightnovel":
+    case 'lightnovel':
       return lightnovelLink(param)
     default:
       return mangaLink(param)
   }
 }
 
-export function readLinkParser(type = "manga", { mangaID, chapterID }) {
+export function readLinkParser(type = 'manga', { mangaID, chapterID }) {
   switch (type) {
-    case "lightnovel":
+    case 'lightnovel':
       return lightnovelReadLink(chapterID)
     default:
       return mangaReadLink({ mangaID, chapterID })

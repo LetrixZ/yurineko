@@ -8,12 +8,12 @@ const getChapterInfoForEdit = require('./getInfoForEdit');
 const changeSequence = require('./changeSequence');
 
 module.exports = {
-    create: createChapter,
-    edit: editChapter,
-    delete: deleteChapter,
-    getChapterInfoForEdit,
-    read: readChapter,
-    like: likeChapter,
-    unlike: unlikeChapter,
-    changeSequence
-}
+  create: createChapter,
+  edit: editChapter,
+  delete: deleteChapter,
+  getChapterInfoForEdit,
+  read: readChapter,
+  like: likeChapter,
+  unlike: unlikeChapter,
+  changeSequence,
+};

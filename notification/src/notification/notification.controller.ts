@@ -88,15 +88,19 @@ export class NotificationController implements NotificationServiceController {
         break;
     }
 
-    Promise.all(createNotificationDto.receiptentId.map(receiptentId => this.pushService.sendPushNotification({
-        mUserId: receiptentId,
-        data: {
-          title: createNotificationDto.mTitle,
-          body: createNotificationDto.mBody,
-          url: createNotificationDto.mUrl,
-          thumbnail: createNotificationDto.mImage,
-        },
-      })));
+    Promise.all(
+      createNotificationDto.receiptentId.map((receiptentId) =>
+        this.pushService.sendPushNotification({
+          mUserId: receiptentId,
+          data: {
+            title: createNotificationDto.mTitle,
+            body: createNotificationDto.mBody,
+            url: createNotificationDto.mUrl,
+            thumbnail: createNotificationDto.mImage,
+          },
+        }),
+      ),
+    );
   }
 
   @GrpcMethod(NOTIFICATION_SERVICE_NAME, 'GetNotification')

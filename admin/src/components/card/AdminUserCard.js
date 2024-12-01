@@ -1,6 +1,5 @@
-import React from 'react'
-import { EyeOutlined } from '@ant-design/icons'
-import { Avatar, Skeleton } from 'antd'
+import { Avatar, Skeleton } from "antd";
+import imgLink from "utils/imgLink";
 
 export default function AdminUserCard({ value, isLoading }) {
   return (
@@ -10,7 +9,7 @@ export default function AdminUserCard({ value, isLoading }) {
       ) : (
         <>
           <div>
-            <Avatar src={`${value.avatar}`} />
+            <Avatar src={`${imgLink(value.avatar)}`} />
           </div>
           <div className="ml-3">
             <p className="text-md">{value.name}</p>
@@ -24,5 +23,5 @@ export default function AdminUserCard({ value, isLoading }) {
         </>
       )}
     </div>
-  )
+  );
 }

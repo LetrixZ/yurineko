@@ -13,6 +13,7 @@ import _ from 'lodash'
 import GroupPlatformButton from '@/components/button/GroupPlatformButton'
 import { getRanking } from 'api/general'
 import { ClickAduBanner } from '@/components/ads/ClickAdu'
+import imgLink from '@/utils/imgLink'
 
 function index({ rankData, data, ...props }) {
   const [isLoading, setIsloading] = useState(false)
@@ -49,7 +50,7 @@ function index({ rankData, data, ...props }) {
         <title>Yuri Neko - Sự dịu dàng cuối cùng</title>
         <meta property="og:image" content="https://yurineko.moe/icons/icon-144.png" />
       </Helmet>
-      <Banner url={process.env.BANNER_HOMEPAGE} />
+      <Banner url={imgLink(process.env.NEXT_PUBLIC_BANNER_HOMEPAGE)} />
       <GroupPlatformButton />
 
       <div className="mb-3">

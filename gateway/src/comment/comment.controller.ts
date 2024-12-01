@@ -10,15 +10,17 @@ import { CommentService } from './comment.service';
 export class CommentController {
   constructor(
     private readonly commentService: CommentService,
-    private readonly userService: UserService
-  ) { }
+    private readonly userService: UserService,
+  ) {}
 
   @Get('mention-search-ahead')
   @ApiOperation({ summary: 'Tìm kiếm user cho mention' })
   @ApiBearerAuth()
   @UseGuards(RolesGuard)
   @Roles(UserRole.USER, UserRole.UPLOADER, UserRole.ADMIN)
-  async mentionSearchAhead(@Query('q') query: string): Promise<FindByNameUserData[]> {
+  async mentionSearchAhead(
+    @Query('q') query: string,
+  ): Promise<FindByNameUserData[]> {
     const response = await this.userService.findByName(query);
     return response;
   }

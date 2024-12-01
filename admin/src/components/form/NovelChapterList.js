@@ -130,7 +130,7 @@ function NovelChapterList({ mangaID, ...props }) {
                       onClick={() => {
                         window.open(
                           `/novel-editor/${mangaID}/${selectChapter.id}`,
-                          "_blank"
+                          "_blank",
                         );
                       }}
                       className="block ml-auto p-1 "

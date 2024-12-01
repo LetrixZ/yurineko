@@ -1,0 +1,60 @@
+syntax = "proto3";
+
+package user;
+
+service UserService {
+  rpc FindByIdForAuth(FindByIdForAuthRequest) returns (FindByIdForAuthResponse) {}
+  rpc FindByIdsForMention(FindByIdsForMentionRequest) returns (FindByIdsForMentionResponse) {}
+  rpc FindByName(FindByNameRequest) returns (FindByNameResponse) {}
+}
+
+message AuthUserData {
+  int32 mId = 1;
+  string mName = 2;
+  int32 mRole = 3;
+  int32 mTeamId = 4;
+  bool isBanned = 5;
+  bool isPremium = 6;
+}
+
+message FindByNameUserData {
+  int32 mId = 1;
+  string mName = 2;
+  string mAvatar = 3;
+}
+
+message FindByIdForAuthRequest {
+  int32 mId = 1;
+}
+
+message FindByIdForAuthResponse {
+  int32 status = 1;
+  repeated string error = 2;
+  AuthUserData data = 3;
+}
+
+message FindByIdsForMentionUserData {
+  int32 mId = 1;
+  string mName = 2;
+  string mUsername = 3;
+}
+
+message FindByIdsForMentionRequest {
+  repeated int32 mIds = 1;
+}
+
+message FindByIdsForMentionResponse {
+  int32 status = 1;
+  repeated string error = 2;
+  repeated FindByIdsForMentionUserData data = 3;
+}
+
+message FindByNameRequest {
+  string mName = 1;
+}
+
+message FindByNameResponse {
+  int32 status = 1;
+  repeated string error = 2;
+  repeated FindByNameUserData data = 3;
+}

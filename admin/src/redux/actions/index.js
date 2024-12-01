@@ -8,29 +8,28 @@ const cookies = new Cookies();
 
 export const getMangaListSuccess = createAction(constants.ADMIN_GET_MANGALIST);
 export const getOriginalListSuccess = createAction(
-  constants.ADMIN_GET_ORIGINAL
+  constants.ADMIN_GET_ORIGINAL,
 );
 export const getTeamListSuccess = createAction(constants.ADMIN_GET_TEAMLIST);
 export const getUserListSuccess = createAction(constants.ADMIN_GET_USERLIST);
 export const getTagListSuccess = createAction(constants.ADMIN_GET_TAGLIST);
 export const getCoupleListSuccess = createAction(
-  constants.ADMIN_GET_COUPLELIST
+  constants.ADMIN_GET_COUPLELIST,
 );
 export const getAuthorListSuccess = createAction(
-  constants.ADMIN_GET_AUTHORLIST
+  constants.ADMIN_GET_AUTHORLIST,
 );
 export const getCommentListSuccess = createAction(
-  constants.ADMIN_GET_COMMENTLIST
+  constants.ADMIN_GET_COMMENTLIST,
 );
 export const getDonateListSuccess = createAction(
-  constants.ADMIN_GET_DONATELIST
+  constants.ADMIN_GET_DONATELIST,
 );
 export const getDashboardSuccess = createAction(constants.ADMIN_GET_DASHBOARD);
 export const adminLoginSuccess = createAction(constants.ADMIN_POST_LOGIN);
 export const adminLoginFailed = createAction(constants.ADMIN_POST_LOGIN_FAIL);
 export const adminLogout = createAction(constants.ADMIN_LOGOUT);
 export const getListNovelSuccess = createAction(constants.UPLOAD_GET_NOVELLIST);
-
 
 export const setLoading = createAction(constants.SET_LOADING);
 export const offLoading = createAction(constants.OFF_LOADING);

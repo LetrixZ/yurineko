@@ -6,9 +6,9 @@ const { reportValidation, queryValidation } = require('../validations');
 const uploaderAuth = require('../middlewares/uploader');
 const router = express.Router();
 router
-    .route('/')
-    .get(uploaderAuth, validate(queryValidation.queryWithOnlyPagination), reportController.get)
-    .post(userAuth, validate(reportValidation.create), reportController.create);
+  .route('/')
+  .get(uploaderAuth, validate(queryValidation.queryWithOnlyPagination), reportController.get)
+  .post(userAuth, validate(reportValidation.create), reportController.create);
 
 module.exports = router;
 
@@ -25,7 +25,7 @@ module.exports = router;
  *       parameters:
  *         - in: query
  *           name: page
- *           schema: 
+ *           schema:
  *             type: integer
  *             minimum: 1
  *         - in: query
@@ -56,7 +56,7 @@ module.exports = router;
  *                   type: integer
  *                 detail:
  *                   type: string
- *              
- *         
- * 
+ *
+ *
+ *
  */

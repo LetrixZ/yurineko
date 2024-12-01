@@ -7,7 +7,12 @@ export default function GalaInPagePush() {
   return (
     <Helmet>
       {!auth || !auth.token || (auth.role == 1 && !auth.isPremium) ? (
-        <script data-cfasync="false" async type="text/javascript" src="//thulrlidos.com/f1GfVm7KF5rO/61711"></script>
+        <script
+          data-cfasync="false"
+          async
+          type="text/javascript"
+          src="//thulrlidos.com/f1GfVm7KF5rO/61711"
+        ></script>
       ) : (
         ''
       )}

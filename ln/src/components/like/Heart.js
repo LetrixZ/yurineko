@@ -25,13 +25,7 @@ export default function Heart({ id, defaultLike = false, likeCount }) {
     <>
       <button className="text-md mr-2 cursor-pointer">
         <div>
-          <input
-            type="checkbox"
-            checked={isLike}
-            onChange={handleLike}
-            hidden
-            id={`like-${id}`}
-          />
+          <input type="checkbox" checked={isLike} onChange={handleLike} hidden id={`like-${id}`} />
           <label htmlFor={`like-${id}`}>
             {isLike == true ? (
               <i className="fas fa-heart text-pink"></i>

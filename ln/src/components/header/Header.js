@@ -104,7 +104,12 @@ function Header({ user, showDrawer, unSeen, ...props }) {
           <div className="flex w-24 items-center justify-between hidden md:flex">
             {user ? (
               <>
-                <Dropdown className="ml-2" overlay={<Notify />} trigger={['click']} placement="bottomRight">
+                <Dropdown
+                  className="ml-2"
+                  overlay={<Notify />}
+                  trigger={['click']}
+                  placement="bottomRight"
+                >
                   <button onClick={handleSeenNotification} className="relative">
                     <i className="far fa-bell text-3xl" />
                     {unSeen != 0 && (
@@ -140,9 +145,7 @@ function Header({ user, showDrawer, unSeen, ...props }) {
                 </Dropdown>
               </>
             ) : (
-              <a
-               href={`/account?url=${path}`}
-              >
+              <a href={`/account?url=${path}`}>
                 <button className="relative">
                   <i className="fas fa-sign-in-alt text-3xl"></i>
                 </button>

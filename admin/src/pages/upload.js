@@ -178,9 +178,13 @@ function Upload({ ...props }) {
               <div className="leading-5 text-base">
                 <p style={{ color: "#eb19ad" }}>
                   Quy định
-                  <a href="https://docs.google.com/document/d/19Rf5CoA8LM-7knciE1wCY6oia-9wRQS1-cyxv98vRDk/edit"
-                    target="_blank" rel="noreferrer"
-                    className="ml-1 underline" style={{ color: "#1263d1" }}>
+                  <a
+                    href="https://docs.google.com/document/d/19Rf5CoA8LM-7knciE1wCY6oia-9wRQS1-cyxv98vRDk/edit"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="ml-1 underline"
+                    style={{ color: "#1263d1" }}
+                  >
                     Đọc chi tiết
                   </a>
                 </p>

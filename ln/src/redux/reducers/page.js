@@ -37,7 +37,7 @@ const pageReducer = handleActions(
         ...state,
         newR18List: {
           ...state.newR18List,
-          resultCount,  
+          resultCount,
           [page]: { ...action.payload },
         },
       }

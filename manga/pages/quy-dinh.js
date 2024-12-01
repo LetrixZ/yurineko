@@ -40,10 +40,18 @@ export default function rule() {
               4. Không giới thiệu bản dịch hoặc truyện của nhóm khác nằm ngoài phạm vi yurineko.
             </li>
             <li classNamae="mb-1">5. Không spoil, làm ảnh hưởng đến trải nghiệm của người khác.</li>
-            <li classNamae="mb-1">6. Không pr, share, mời gọi vào các nhóm chat 18+, chat s*x, fwb.</li>
-            <li classNamae="mb-1">7. Không bình luận ảnh kinh dị, kinh tởm, gây ám ảnh cho người khác.</li>
-            <li classNamae="mb-1">8. Không bình luận ảnh, nội dung 18+ ở những truyện không có tag R18.</li>
-            <li classNamae="mb-1">9. Không chửi bới, xúc phạm nhân vật truyện nếu họ không làm gì sai.</li>
+            <li classNamae="mb-1">
+              6. Không pr, share, mời gọi vào các nhóm chat 18+, chat s*x, fwb.
+            </li>
+            <li classNamae="mb-1">
+              7. Không bình luận ảnh kinh dị, kinh tởm, gây ám ảnh cho người khác.
+            </li>
+            <li classNamae="mb-1">
+              8. Không bình luận ảnh, nội dung 18+ ở những truyện không có tag R18.
+            </li>
+            <li classNamae="mb-1">
+              9. Không chửi bới, xúc phạm nhân vật truyện nếu họ không làm gì sai.
+            </li>
             <li classNamae="mb-1">
               10. Không spam emoji, kí tự, văn bản vô nghĩa, làm loãng web và gây khó chịu cho người
               khác.
@@ -61,8 +69,8 @@ export default function rule() {
             </li>
           </ol>
           <p className="mb-2">
-            Vi phạm nhẹ bị ban 3-7 ngày, nặng có thể sẽ là vĩnh viễn. Lặp lại lỗi nhiều lần sẽ
-            tăng thời gian phạt.
+            Vi phạm nhẹ bị ban 3-7 ngày, nặng có thể sẽ là vĩnh viễn. Lặp lại lỗi nhiều lần sẽ tăng
+            thời gian phạt.
           </p>
           <p className="mb-2">Note: Quy định phiên bản 1.0 - Có hiệu lực từ ngày 15/7/2022.</p>
           <p className="mb-2">

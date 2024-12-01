@@ -85,6 +85,6 @@ const uploadReducer = handleActions(
       };
     },
   },
-  initialState
+  initialState,
 );
 export default uploadReducer;

@@ -6,17 +6,20 @@ import { AddPushEndpointDto } from './dto';
 
 @Controller({ version: '1', path: 'push' })
 export class PushController {
-  constructor(private readonly pushService: PushService) { }
+  constructor(private readonly pushService: PushService) {}
 
-  @Post("/endpoint")
-  @ApiOperation({ summary: "Thêm web push notification endpoint" })
+  @Post('/endpoint')
+  @ApiOperation({ summary: 'Thêm web push notification endpoint' })
   @ApiBearerAuth()
   @UseGuards(RolesGuard)
   @Roles(UserRole.USER, UserRole.UPLOADER, UserRole.ADMIN)
-  async addPushEndpoint(@User() user: AuthUser, @Body() payload: AddPushEndpointDto) {
+  async addPushEndpoint(
+    @User() user: AuthUser,
+    @Body() payload: AddPushEndpointDto,
+  ) {
     return this.pushService.addPushEndpoint({
       mUserId: user.mId,
-      mData: payload.mData
+      mData: payload.mData,
     });
   }
 }

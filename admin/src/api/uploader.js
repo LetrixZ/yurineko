@@ -87,7 +87,6 @@ export async function getAllComments(page = 1) {
   });
 }
 
-
 export async function getAllCommentsNovel(page = 1) {
   return callApi({
     url: `${process.env.REACT_APP_LN_API}/comment/all?page=${page}`,

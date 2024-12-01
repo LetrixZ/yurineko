@@ -14,7 +14,6 @@ export function ClickAduPops() {
           type="text/javascript"
           src="//appointeeivyspongy.com/aas/r45d/vki/1908365/deb8ef29.js"
           async
-          onerror="vnsvfru()"
         />
       </Helmet>
     )

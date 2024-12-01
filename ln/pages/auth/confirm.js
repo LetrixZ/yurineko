@@ -30,7 +30,7 @@ function confirm({ ...props }) {
 
   return (
     <>
-    <GoogleAd />
+      <GoogleAd />
       <div className="w-full h-full bg-gray-100 bg-opacity flex items-center justify-center overflow-hidden fixed top-0 left-0">
         <div className="w-48 h-48 flex items-center justify-center overflow-hidden">
           <img src="/img/cat-loading.svg" className="flex-shrink-0 max-w-full max-h-full" />

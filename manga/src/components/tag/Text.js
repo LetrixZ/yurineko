@@ -59,12 +59,12 @@ export function RoleName({ text, role, teamName, teamID, username, userID, premi
           premium == true && role != 2
             ? 'text-tag-premium'
             : role == 1
-            ? 'text-tag-user'
-            : role == 2
-            ? 'text-tag-uploader'
-            : role == 3
-            ? 'text-tag-admin'
-            : 'text-pink'
+              ? 'text-tag-user'
+              : role == 2
+                ? 'text-tag-uploader'
+                : role == 3
+                  ? 'text-tag-admin'
+                  : 'text-pink'
         } text-base font-bold leading-tight flex items-end`}
       >
         <Link href={userLink(username ? username : userID)}>

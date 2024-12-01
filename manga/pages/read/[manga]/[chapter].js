@@ -25,6 +25,7 @@ import { Helmet } from 'react-helmet'
 import { BASE_API } from '../../../api'
 import LikeChapterButton from '../../../src/components/button/LikeChapterButton'
 import dynamic from 'next/dynamic'
+import imgLink from '@/utils/imgLink'
 
 const BidGearAdsDynamic = dynamic(
   import('../../../src/components/ads/BidGear').then((mod) => mod.BidGearAds),
@@ -241,7 +242,7 @@ function Read(props) {
       <div className=" mx-auto w-full">
         <div className="mt-3 w-full">
           <div style={{ maxWidth: 1200 }} className="flex items-center justify-center mx-auto">
-            <BidGearAdsDynamic />
+            {/* <BidGearAdsDynamic /> */}
           </div>
           {url
             .sort((b, a) => {
@@ -258,14 +259,12 @@ function Read(props) {
                 className=" flex items-center justify-center  mx-auto"
               >
                 <img
-                  src={item}
+                  src={imgLink(item)}
                   alt={`Hình ảnh ${index}`}
                   className="min-h-full max-w-full"
                   fallBack="Không thể load ảnh này"
                   preview={false}
-                  // fallbackImage="https://images.unsplash.com/photo-1613524952841-d630936f6388?ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80"
                 />
-                {/* </LazyLoad> */}
               </div>
             ))}
         </div>

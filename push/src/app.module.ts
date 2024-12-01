@@ -11,11 +11,12 @@ import { MongooseModule } from '@nestjs/mongoose';
     MongooseModule.forRootAsync({
       imports: [ConfigModule],
       useFactory: async (configService: ConfigService) => ({
-        uri: configService.getOrThrow("MONGODB_URI")
+        uri: configService.getOrThrow('MONGODB_URI'),
+        dbName: 'yurineko',
       }),
-      inject: [ConfigService]
+      inject: [ConfigService],
     }),
-    PushModule
+    PushModule,
   ],
 })
-export class AppModule { }
+export class AppModule {}

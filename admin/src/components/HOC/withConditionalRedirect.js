@@ -1,7 +1,7 @@
-import { useRouter } from 'next/router'
+import { useRouter } from "next/router";
 
 function isBrowser() {
-  return typeof window !== 'undefined'
+  return typeof window !== "undefined";
 }
 
 /**
@@ -31,28 +31,29 @@ export default function withConditionalRedirect({
   location,
 }) {
   const WithConditionalRedirectWrapper = (props) => {
-    const router = useRouter()
-    const redirectCondition = clientCondition()
+    const router = useRouter();
+    const redirectCondition = clientCondition();
     if (isBrowser() && redirectCondition) {
-      router.push(location)
-      return <></>
+      router.push(location);
+      return <></>;
     }
-    return <WrappedComponent {...props} />
-  }
+    return <WrappedComponent {...props} />;
+  };
 
   WithConditionalRedirectWrapper.getInitialProps = async (ctx) => {
     if (!isBrowser() && ctx.res) {
       if (await serverCondition(ctx)) {
-        ctx.res.writeHead(302, { Location: location })
-        ctx.res.end()
+        ctx.res.writeHead(302, { Location: location });
+        ctx.res.end();
       }
     }
 
     const componentProps =
-      WrappedComponent.getInitialProps && (await WrappedComponent.getInitialProps(ctx))
+      WrappedComponent.getInitialProps &&
+      (await WrappedComponent.getInitialProps(ctx));
 
-    return { ...componentProps }
-  }
+    return { ...componentProps };
+  };
 
-  return WithConditionalRedirectWrapper
+  return WithConditionalRedirectWrapper;
 }

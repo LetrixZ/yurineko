@@ -44,23 +44,7 @@ export default function Report({ visible, setShowReportModal, mangaID, chapterID
       {isSubmit ? (
         <Result status="success" title="Báo lỗi thành công!" subTitle="Cảm ơn bạn đã báo lỗi." />
       ) : (
-        <FormWithCaptcha
-          onSubmitCapture={handleSubmit}
-          action={
-            <Form.Item className="flex items-center justify-end text-right">
-              <Button
-                htmlType="submit"
-                type="primary"
-                className="bg-pink text-white border-none hover:bg-pink-dark ml-auto "
-              >
-                Gửi
-              </Button>
-              <Button htmlType="button" style={{ margin: '0 8px' }} onClick={handleCancel}>
-                Đóng
-              </Button>
-            </Form.Item>
-          }
-        >
+        <Form onSubmitCapture={handleSubmit}>
           <Form.Item>
             <Select
               name="type"
@@ -80,7 +64,20 @@ export default function Report({ visible, setShowReportModal, mangaID, chapterID
             <label>Mô tả</label>
             <TextArea onChange={(e) => setDetail(e.target.value)} />
           </Form.Item>
-        </FormWithCaptcha>
+
+          <Form.Item className="flex items-center justify-end text-right">
+            <Button
+              htmlType="submit"
+              type="primary"
+              className="bg-pink text-white border-none hover:bg-pink-dark ml-auto "
+            >
+              Gửi
+            </Button>
+            <Button htmlType="button" style={{ margin: '0 8px' }} onClick={handleCancel}>
+              Đóng
+            </Button>
+          </Form.Item>
+        </Form>
       )}
     </Modal>
   )

@@ -6054,6 +6054,5 @@ yocto-queue@^0.1.0:
   resolved "https://registry.yarnpkg.com/yocto-queue/-/yocto-queue-0.1.0.tgz#0294eb3dee05028d31ee1a5fa2c556a6aaf10a1b"
   integrity sha512-rVksvsnNCdJ/ohGc6xgPwyN8eheCxsiLM8mxuE/t/mOVqJewPuO1miLpTHQiRgTKCLexL4MeAFVagts7HmNZ2Q==
 
-"yurineko-microservice-proto@git+ssh://git@github.com:Yurineko-Service/yurineko-microservice-proto.git#main":
+"yurineko-microservice-proto@file:../packages/yurineko-microservice-proto":
   version "1.0.0"
-  resolved "git+ssh://git@github.com:Yurineko-Service/yurineko-microservice-proto.git#106c9ca99961e4a30cf68384754bf53cab30f7b3"

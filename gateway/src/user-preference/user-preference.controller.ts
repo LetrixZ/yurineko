@@ -1,11 +1,19 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+} from '@nestjs/common';
 import { AuthUser, User } from 'src/auth';
 import { UserPreference } from './user-preference.pb';
 import { UserPreferenceService } from './user-preference.service';
 
 @Controller({ version: '1', path: 'user-preference' })
 export class UserPreferenceController {
-  constructor(private readonly userPreferenceService: UserPreferenceService) { }
+  constructor(private readonly userPreferenceService: UserPreferenceService) {}
 
   @Post(':id')
   initUserPreference(@Param('id') id: number) {

@@ -95,14 +95,14 @@ export default function directory() {
                           type == 'tag'
                             ? tagLink(child.id)
                             : type == 'doujin'
-                            ? originLink(child.id)
-                            : type == 'author'
-                            ? authorLink(child.id)
-                            : type == 'couple'
-                            ? coupleLink(child.id)
-                            : type == 'team'
-                            ? teamLink(child.id)
-                            : ''
+                              ? originLink(child.id)
+                              : type == 'author'
+                                ? authorLink(child.id)
+                                : type == 'couple'
+                                  ? coupleLink(child.id)
+                                  : type == 'team'
+                                    ? teamLink(child.id)
+                                    : ''
                         }
                       >
                         <a className="text-base text-blue block w-full underline">{child.name}</a>

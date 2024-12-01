@@ -1,5 +1,4 @@
 import { Module } from '@nestjs/common';
-import { CacheModule } from '@nestjs/common/cache';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
 import { UserPreferenceModule } from './user-preference/user-preference.module';
@@ -12,11 +11,12 @@ import { UserPreferenceModule } from './user-preference/user-preference.module';
     MongooseModule.forRootAsync({
       imports: [ConfigModule],
       useFactory: async (configService: ConfigService) => ({
-        uri: configService.getOrThrow("MONGODB_URI")
+        uri: configService.getOrThrow('MONGODB_URI'),
+        dbName: 'yurineko',
       }),
-      inject: [ConfigService]
+      inject: [ConfigService],
     }),
-    UserPreferenceModule
+    UserPreferenceModule,
   ],
 })
-export class AppModule { }
+export class AppModule {}

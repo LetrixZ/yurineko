@@ -1,3 +1,3 @@
 module.exports = function isNumeric(value) {
-    return /^\d+$/.test(value);
-}
+  return /^\d+$/.test(value);
+};

@@ -1,0 +1,64 @@
+syntax = "proto3";
+
+package user_preference;
+
+service UserPreferenceService {
+  rpc InitUserPreference (InitUserPreferenceRequest) returns (InitUserPreferenceResponse) {}
+  rpc GetUserPreference (GetUserPreferenceRequest) returns (GetUserPreferenceResponse) {}
+  rpc BatchGetUserPreference (BatchGetUserPreferenceRequest) returns (BatchGetUserPreferenceResponse) {}
+  rpc SetUserPreference (SetUserPreferenceRequest) returns (SetUserPreferenceResponse) {}
+}
+
+message InitUserPreferenceRequest {
+  int32 mUserId = 1;
+}
+
+message InitUserPreferenceResponse {
+  int32 status = 1;
+  repeated string error = 2;
+}
+
+message UserNotificationPreference {
+  bool generalMessage = 1;
+  bool mangaFollowingNewChapter = 2;
+  bool teamFollowingNewManga = 3;
+  bool teamMangaNewComment = 4;
+  bool commentReply = 5;
+  bool commentReaction = 6;
+  bool commentMention = 7;
+  bool teamNewReport = 8;
+}
+
+message UserPreference {
+  UserNotificationPreference notification = 1;
+}
+
+message GetUserPreferenceRequest {
+  int32 mUserId = 1;
+}
+
+message GetUserPreferenceResponse {
+  int32 status = 1;
+  repeated string error = 2;
+  UserPreference data = 3;
+}
+
+message SetUserPreferenceRequest {
+  int32 mUserId = 1;
+  UserPreference mUserReference = 2;
+}
+
+message SetUserPreferenceResponse {
+  int32 status = 1;
+  repeated string error = 2;
+}
+
+message BatchGetUserPreferenceRequest {
+  repeated int32 mUserIds = 1;
+}
+
+message BatchGetUserPreferenceResponse {
+  int32 status = 1;
+  repeated string error = 2;
+  map<int32, UserPreference> data = 3;
+}

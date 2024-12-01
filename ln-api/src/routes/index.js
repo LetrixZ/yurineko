@@ -19,12 +19,12 @@ const defaultRoutes = [
   },
   {
     path: '/comment',
-    route: commentRoute
+    route: commentRoute,
   },
   {
     path: '/report',
-    route: reportRoute
-  }
+    route: reportRoute,
+  },
 ];
 
 const devRoutes = [
@@ -33,7 +33,6 @@ const devRoutes = [
     path: '/docs',
     route: docsRoute,
   },
-
 ];
 
 defaultRoutes.forEach((route) => {

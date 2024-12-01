@@ -1,8 +1,8 @@
 /* eslint-disable */
-import { GrpcMethod, GrpcStreamMethod } from '@nestjs/microservices';
-import { Observable } from 'rxjs';
+import { GrpcMethod, GrpcStreamMethod } from "@nestjs/microservices";
+import { Observable } from "rxjs";
 
-export const protobufPackage = 'notification';
+export const protobufPackage = "notification";
 
 export interface GetNotificationRequest {
   mUserId: number;
@@ -59,88 +59,49 @@ export interface ReadAllNotificationResponse {
   error: string[];
 }
 
-export const NOTIFICATION_PACKAGE_NAME = 'notification';
+export const NOTIFICATION_PACKAGE_NAME = "notification";
 
 export interface NotificationServiceClient {
-  getNotification(
-    request: GetNotificationRequest,
-  ): Observable<GetNotificationResponse>;
+  getNotification(request: GetNotificationRequest): Observable<GetNotificationResponse>;
 
-  readNotification(
-    request: ReadNotificationRequest,
-  ): Observable<ReadNotificationResponse>;
+  readNotification(request: ReadNotificationRequest): Observable<ReadNotificationResponse>;
 
-  readAllNotification(
-    request: ReadAllNotificationRequest,
-  ): Observable<ReadAllNotificationResponse>;
+  readAllNotification(request: ReadAllNotificationRequest): Observable<ReadAllNotificationResponse>;
 
-  viewAllNotification(
-    request: ViewNotificationRequest,
-  ): Observable<ViewNotificationResponse>;
+  viewAllNotification(request: ViewNotificationRequest): Observable<ViewNotificationResponse>;
 }
 
 export interface NotificationServiceController {
   getNotification(
     request: GetNotificationRequest,
-  ):
-    | Promise<GetNotificationResponse>
-    | Observable<GetNotificationResponse>
-    | GetNotificationResponse;
+  ): Promise<GetNotificationResponse> | Observable<GetNotificationResponse> | GetNotificationResponse;
 
   readNotification(
     request: ReadNotificationRequest,
-  ):
-    | Promise<ReadNotificationResponse>
-    | Observable<ReadNotificationResponse>
-    | ReadNotificationResponse;
+  ): Promise<ReadNotificationResponse> | Observable<ReadNotificationResponse> | ReadNotificationResponse;
 
   readAllNotification(
     request: ReadAllNotificationRequest,
-  ):
-    | Promise<ReadAllNotificationResponse>
-    | Observable<ReadAllNotificationResponse>
-    | ReadAllNotificationResponse;
+  ): Promise<ReadAllNotificationResponse> | Observable<ReadAllNotificationResponse> | ReadAllNotificationResponse;
 
   viewAllNotification(
     request: ViewNotificationRequest,
-  ):
-    | Promise<ViewNotificationResponse>
-    | Observable<ViewNotificationResponse>
-    | ViewNotificationResponse;
+  ): Promise<ViewNotificationResponse> | Observable<ViewNotificationResponse> | ViewNotificationResponse;
 }
 
 export function NotificationServiceControllerMethods() {
   return function (constructor: Function) {
-    const grpcMethods: string[] = [
-      'getNotification',
-      'readNotification',
-      'readAllNotification',
-      'viewAllNotification',
-    ];
+    const grpcMethods: string[] = ["getNotification", "readNotification", "readAllNotification", "viewAllNotification"];
     for (const method of grpcMethods) {
-      const descriptor: any = Reflect.getOwnPropertyDescriptor(
-        constructor.prototype,
-        method,
-      );
-      GrpcMethod('NotificationService', method)(
-        constructor.prototype[method],
-        method,
-        descriptor,
-      );
+      const descriptor: any = Reflect.getOwnPropertyDescriptor(constructor.prototype, method);
+      GrpcMethod("NotificationService", method)(constructor.prototype[method], method, descriptor);
     }
     const grpcStreamMethods: string[] = [];
     for (const method of grpcStreamMethods) {
-      const descriptor: any = Reflect.getOwnPropertyDescriptor(
-        constructor.prototype,
-        method,
-      );
-      GrpcStreamMethod('NotificationService', method)(
-        constructor.prototype[method],
-        method,
-        descriptor,
-      );
+      const descriptor: any = Reflect.getOwnPropertyDescriptor(constructor.prototype, method);
+      GrpcStreamMethod("NotificationService", method)(constructor.prototype[method], method, descriptor);
     }
   };
 }
 
-export const NOTIFICATION_SERVICE_NAME = 'NotificationService';
+export const NOTIFICATION_SERVICE_NAME = "NotificationService";

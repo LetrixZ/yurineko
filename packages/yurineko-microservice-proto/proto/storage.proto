@@ -1,0 +1,85 @@
+syntax = "proto3";
+
+package storage;
+
+service StorageService {
+  rpc CreateSignedUrl(CreateSignedUrlRequest) returns (CreateSignedUrlResponse) {}
+  rpc CheckFileExists(CheckFileExistsRequest) returns (CheckFileExistsResponse) {}
+  rpc InsertFileEntry(InsertFileEntryRequest) returns (InsertFileEntryResponse) {}
+  rpc GetFileEntry(GetFileEntryRequest) returns (GetFileEntryResponse) {}
+  // rpc UpdateFileEntry(UpdateFileEntryRequest) returns (UpdateFileEntryResponse) {}
+  rpc DeleteFileEntry(DeleteFileEntryRequest) returns (DeleteFileEntryResponse) {}
+}
+
+message CreateSignedUrlRequest {
+  string mKey = 1;
+  string mMime = 2;
+  int32 mSize = 3;
+}
+
+message CreateSignedUrlResponseData {
+  string mUrl = 1;
+  string mKey = 2;
+}
+
+message CreateSignedUrlResponse {
+  int32 status = 1;
+  repeated string error = 2;
+  CreateSignedUrlResponseData data = 3;
+}
+
+message CheckFileExistsRequest {
+  string mKey = 1;
+}
+
+message CheckFileExistsResponseData {
+  bool fileExists = 1;
+}
+
+message CheckFileExistsResponse {
+  int32 status = 1;
+  repeated string error = 2;
+  CheckFileExistsResponseData data = 3;
+}
+
+message InsertFileEntryRequestData {
+  string mKey = 1;
+}
+
+message InsertFileEntryRequest {
+  string mRelatedType = 1;
+  int32 mRelatedId = 2;
+  string mField = 3;
+  repeated InsertFileEntryRequestData data = 4;
+}
+
+message InsertFileEntryResponse {
+  int32 status = 1;
+  repeated string error = 2;
+}
+
+message GetFileEntryRequest {
+  string mRelatedType = 1;
+  int32 mRelatedId = 2;
+}
+
+message GetFileEntryResponseData {
+  string mField = 1;
+  string mUrl = 2;
+}
+
+message GetFileEntryResponse {
+  int32 status = 1;
+  repeated string error = 2;
+  repeated GetFileEntryResponseData data = 3;
+}
+
+message DeleteFileEntryRequest {
+  string mRelatedType = 1;
+  int32 mRelatedId = 2;
+}
+
+message DeleteFileEntryResponse {
+  int32 status = 1;
+  repeated string error = 2;
+}

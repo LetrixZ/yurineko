@@ -7,22 +7,35 @@ const { chapterValidation, queryValidation } = require('../validations');
 const chapterController = require('../controllers/chapter');
 const router = express.Router();
 
+router.route('/').post(uploaderAuth, validate(chapterValidation.create), chapterController.create);
+
+router.get(
+  '/fullInfo/:id',
+  uploaderAuth,
+  validate(queryValidation.queryWithOnlyParamId),
+  chapterController.getChapterInfoForEdit
+);
+
 router
-    .route('/')
-    .post(uploaderAuth, validate(chapterValidation.create), chapterController.create);
+  .route('/:id')
+  .get(validate(queryValidation.queryWithOnlyParamId), chapterController.read)
+  .patch(uploaderAuth, validate(chapterValidation.edit), chapterController.edit)
+  .delete(uploaderAuth, validate(queryValidation.queryWithOnlyParamId), chapterController.delete);
 
-
-router.get('/fullInfo/:id', uploaderAuth, validate(queryValidation.queryWithOnlyParamId), chapterController.getChapterInfoForEdit);
-
-
-router
-    .route('/:id')
-    .get(validate(queryValidation.queryWithOnlyParamId), chapterController.read)
-    .patch(uploaderAuth, validate(chapterValidation.edit), chapterController.edit)
-    .delete(uploaderAuth, validate(queryValidation.queryWithOnlyParamId), chapterController.delete)
-
-router.post('/:id/like', rateLimiter.shortSingleTimeLimiter, userAuth, validate(queryValidation.queryWithOnlyParamId), chapterController.like);
-router.delete('/:id/unlike', rateLimiter.shortSingleTimeLimiter, userAuth, validate(queryValidation.queryWithOnlyParamId), chapterController.unlike);
+router.post(
+  '/:id/like',
+  rateLimiter.shortSingleTimeLimiter,
+  userAuth,
+  validate(queryValidation.queryWithOnlyParamId),
+  chapterController.like
+);
+router.delete(
+  '/:id/unlike',
+  rateLimiter.shortSingleTimeLimiter,
+  userAuth,
+  validate(queryValidation.queryWithOnlyParamId),
+  chapterController.unlike
+);
 router.patch('/:id/sequence', uploaderAuth, validate(chapterValidation.changeSequence), chapterController.changeSequence);
 
 module.exports = router;

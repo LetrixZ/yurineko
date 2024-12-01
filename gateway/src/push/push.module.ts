@@ -3,20 +3,28 @@ import { PushService } from './push.service';
 import { PushController } from './push.controller';
 import { ClientsModule, Transport } from '@nestjs/microservices';
 import { PUSH_PACKAGE_NAME, PUSH_SERVICE_NAME } from './push.pb';
+import { ConfigModule, ConfigService } from '@nestjs/config';
 
 @Module({
   imports: [
-    ClientsModule.register([{
-      name: PUSH_SERVICE_NAME,
-      transport: Transport.GRPC,
-      options: {
-        url: '103.48.194.108:50056',
-        package: PUSH_PACKAGE_NAME,
-        protoPath: 'node_modules/yurineko-microservice-proto/proto/push.proto',
-      }
-    }])
+    ClientsModule.registerAsync([
+      {
+        imports: [ConfigModule],
+        name: PUSH_SERVICE_NAME,
+        useFactory: async (configServie: ConfigService) => ({
+          transport: Transport.GRPC,
+          options: {
+            url: configServie.getOrThrow('PUSH_URL'),
+            package: PUSH_PACKAGE_NAME,
+            protoPath:
+              'node_modules/yurineko-microservice-proto/proto/push.proto',
+          },
+        }),
+        inject: [ConfigService],
+      },
+    ]),
   ],
   controllers: [PushController],
-  providers: [PushService]
+  providers: [PushService],
 })
-export class PushModule { }
+export class PushModule {}

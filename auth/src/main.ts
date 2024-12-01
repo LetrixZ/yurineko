@@ -7,17 +7,22 @@ import { protobufPackage } from './auth/auth.pb';
 import { HttpExceptionFilter } from './filter/http-exception.filter';
 
 async function bootstrap() {
-  const app: INestMicroservice = await NestFactory.createMicroservice(AppModule, {
-    transport: Transport.GRPC,
-    options: {
-      url: '0.0.0.0:50051',
-      package: protobufPackage,
-      protoPath: join('node_modules/yurineko-microservice-proto/proto/auth.proto')
-    }
-  });
-  app.useGlobalFilters(new HttpExceptionFilter())
+  const app: INestMicroservice = await NestFactory.createMicroservice(
+    AppModule,
+    {
+      transport: Transport.GRPC,
+      options: {
+        url: '0.0.0.0:50051',
+        package: protobufPackage,
+        protoPath: join(
+          'node_modules/yurineko-microservice-proto/proto/auth.proto',
+        ),
+      },
+    },
+  );
+  app.useGlobalFilters(new HttpExceptionFilter());
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
-  
+
   await app.listen();
 }
 bootstrap();
