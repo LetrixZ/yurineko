@@ -12,6 +12,10 @@ Port `13306`
 2. Restore database: `mysql --host=127.0.0.1 --port=13306 --user=yurineko --password=yurineko --database=yurimanga < manga-api-dump.sql`
 3. Restore procedures: `mysql --host=127.0.0.1 --port=13306 --user=root --password=yurineko --database=yurimanga < procedures.sql`
 
+Structure and procedures only: `yurineko.sql`
+
+Dumped with: `mariadb-dump --host=127.0.0.1 --port=13306 --user=root --password=yurineko --no-data -R yurimanga > yurineko.sql`
+
 ### Server
 
 1. Install dependenicies: `yarn`
@@ -41,8 +45,12 @@ Port `50055`
 
 Port `15432`
 
-1. Start databaseL `docker compose up notification-db -d`
-2. Restore databaseL `psql -h 127.0.0.1 -p 15432 -U yurineko_notification -d yurineko_notification -1 -f ../notification-dump.sql`
+1. Start database: `docker compose up notification-db -d`
+2. Restore database: `psql -h 127.0.0.1 -p 15432 -U yurineko_notification -d yurineko_notification -1 -f ../notification-dump.sql`
+
+Structure only: `notification.sql`
+
+Dumped with: `pg_dump -h 127.0.0.1 -p 15432 -U yurineko_notification -d yurineko_notification -s -c -f notification.sql`
 
 ### Server
 
