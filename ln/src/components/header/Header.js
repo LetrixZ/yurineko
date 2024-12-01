@@ -12,6 +12,7 @@ import ReactImageFallback from 'react-image-fallback'
 import { connect } from 'react-redux'
 import { getProfile, getNotification, seenNotification } from '../../redux/actions'
 import { useRouter } from 'next/router'
+import imgLink from '@/utils/imgLink'
 
 function Header({ user, showDrawer, unSeen, ...props }) {
   const auth = useAuth()
@@ -137,7 +138,7 @@ function Header({ user, showDrawer, unSeen, ...props }) {
                   >
                     <ReactImageFallback
                       className="min-w-full min-h-full block flex-shrink-0"
-                      src={user.avatar}
+                      src={imgLink(user.avatar)}
                       alt="logo"
                       fallbackImage="/img/defaultAvatar.jpg"
                     />

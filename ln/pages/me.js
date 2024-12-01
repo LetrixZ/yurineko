@@ -16,6 +16,7 @@ import UserBadge from '@/components/list/UserBadge'
 import ReactImageFallback from 'react-image-fallback'
 import BlockLoading from '@/components/loading/BlockLoading'
 import GoogleAd from '@/components/ads/GGAds'
+import imgLink from '@/utils/imgLink'
 
 const menu = [
   {
@@ -87,7 +88,7 @@ function me({ user, isLoading, ...props }) {
                     >
                       <ReactImageFallback
                         className="min-w-full min-h-full block flex-shrink-0"
-                        src={user.avatar}
+                        src={imgLink(user.avatar)}
                         alt="logo"
                         fallbackImage="/img/defaultAvatar.jpg"
                       />

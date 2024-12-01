@@ -27,7 +27,7 @@ function GuestInfo({ user }) {
             >
               <ReactImageFallback
                 className="min-w-full min-h-full block flex-shrink-0"
-                src={user.avatar}
+                src={imgLink(item.user?.avatar)}
                 alt="logo"
                 fallbackImage="/img/defaultAvatar.jpg"
               />

@@ -37,7 +37,7 @@ function UserInfo({ user, ...props }) {
           >
             <ReactImageFallback
               className="min-w-full min-h-full block flex-shrink-0"
-              src={user.avatar}
+              src={imgLink(user.avatar)}
               alt="logo"
               fallbackImage="/img/defaultAvatar.jpg"
             />

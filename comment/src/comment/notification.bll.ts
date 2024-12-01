@@ -247,7 +247,7 @@ export class NotificationBll {
 
   generateUrl(commentId: number, mangaId: number, chapterId?: number) {
     return (
-      this.configService.getOrThrow('HOST') +
+      this.configService.getOrThrow('MANGA_URL') +
       (chapterId ? `/read/${mangaId}/${chapterId}` : `/manga/${mangaId}`) +
       `?highlightComment=${commentId}`
     );

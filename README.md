@@ -1,5 +1,12 @@
 # YuriNeko
 
+Requirements:
+- Node v14 for Manga and Light Novel sites
+- Node v16 for the services and APIs
+- MariaDB 10, PostgreSQL 16 and a MongoDB database. Already provided in Docker Compose.
+
+Important to check the `.env` files for every project.
+
 ## Manga API
 
 Port `8080`

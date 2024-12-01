@@ -10,6 +10,7 @@ import Heart from '../like/Heart'
 import { RoleName } from '../tag/Text'
 import Link from 'next/link'
 import { userLink } from '@/utils/generateLink'
+import imgLink from '@/utils/imgLink'
 
 export default function Comment({ mangaID, chapterID }) {
   const [isLoading, setLoading] = useState(true)
@@ -167,7 +168,7 @@ export function MainComment({
         <Link href={userLink(item.username ? item.username : item.userID)}>
           <ReactImageFallback
             className="min-w-full min-h-full block flex-shrink-0"
-            src={item.avatar}
+            src={imgLink(item.avatar)}
             fallbackImage="/img/defaultAvatar.jpg"
             alt="logo"
           />
@@ -313,7 +314,7 @@ export function AnswerComment({ hanldeClickReply, item, deleteAble, onDeleteComm
             <Link href={userLink(item.username ? item.username : item.userID)}>
               <ReactImageFallback
                 className="min-w-full min-h-full block flex-shrink-0"
-                src={item.avatar}
+                src={imgLink(item.avatar)}
                 fallbackImage="/img/defaultAvatar.jpg"
                 alt="logo"
               />

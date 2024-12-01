@@ -427,7 +427,7 @@ export function MainComment({
         <Link href={userLink(item.username ? item.username : item.user.id)}>
           <ReactImageFallback
             className="min-w-full min-h-full block flex-shrink-0"
-            src={item.user?.avatar}
+            src={imgLink(item.user?.avatar)}
             fallbackImage="/img/defaultAvatar.jpg"
             alt="logo"
           />
@@ -657,7 +657,7 @@ export function AnswerComment({
             <Link href={userLink(item.username ? item.username : item.user.id)}>
               <ReactImageFallback
                 className="min-w-full min-h-full block flex-shrink-0"
-                src={item.user?.avatar}
+                src={imgLink(item.user?.avatar)}
                 fallbackImage="/img/defaultAvatar.jpg"
                 alt="logo"
               />

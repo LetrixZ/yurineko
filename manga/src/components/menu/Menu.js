@@ -14,6 +14,7 @@ import Deposit from '../../components/form/Deposit'
 import { useRouter } from 'next/router'
 import Cookies from 'universal-cookie'
 import { ProfileOutlined } from '@ant-design/icons'
+import imgLink from '@/utils/imgLink'
 
 function Menu({ user, ...props }) {
   user = user ? user : useAuth()
@@ -38,7 +39,7 @@ function Menu({ user, ...props }) {
             >
               <ReactImageFallback
                 className="min-w-full min-h-full block flex-shrink-0"
-                src={user.avatar}
+                src={imgLink(user.avatar)}
                 alt="logo"
                 fallbackImage="/img/defaultAvatar.jpg"
               />
